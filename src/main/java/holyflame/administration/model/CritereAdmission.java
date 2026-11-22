@@ -33,8 +33,16 @@ public class CritereAdmission {
     @Column(nullable = false)
     private String libelle;
 
-    /** Ce que le jury doit regarder. Facultatif, mais il evite que chacun note autre chose. */
-    @Column(length = 500)
+    /**
+     * Ce que le jury doit regarder. Facultatif, mais il evite que chacun note autre chose.
+     *
+     * Le nom de colonne est force : PRECISION est un mot reserve de MySQL, et sans cet
+     * alias le CREATE TABLE echouait. Hibernate journalisait l'echec puis demarrait quand
+     * meme, si bien que la table n'existait pas et que l'ecran de la grille renvoyait 500
+     * a chaque ouverture — sans que rien, au demarrage, ne dise que la fonctionnalite
+     * etait morte. H2 ne reserve pas ce mot : le defaut ne se voyait donc pas en test.
+     */
+    @Column(name = "precision_critere", length = 500)
     private String precision;
 
     /** Coefficient du critere dans la note finale. */
