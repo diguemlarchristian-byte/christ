@@ -53,6 +53,9 @@ public class MarketingController {
 
     private static final java.util.Set<String> POLICES_VALIDES = java.util.Set.of("CLASSIQUE", "MODERNE", "ELEGANTE");
 
+    /** Compositions du haut de page proposees a l ecole. Voir SiteVitrine.composition. */
+    private static final java.util.Set<String> COMPOSITIONS_VALIDES = java.util.Set.of("PHOTO", "AFFICHE", "INSTITUTION");
+
     @GetMapping
     public String tableauDeBord(Model model) {
         Long etabId = etablissementService.getCurrentEtablissementId();
@@ -181,6 +184,7 @@ public class MarketingController {
             @RequestParam(required = false) String heroVideoUrl,
             @RequestParam(required = false) String couleurSecondaire,
             @RequestParam(required = false) String police,
+            @RequestParam(required = false) String composition,
             @RequestParam(required = false) Boolean supprimerHeroImage,
             RedirectAttributes ra) throws IOException {
         Long etabId = etablissementService.getCurrentEtablissementId();
@@ -198,6 +202,11 @@ public class MarketingController {
         site.setCouleurSecondaire(couleurSecondaire != null && !couleurSecondaire.isBlank() ? couleurSecondaire.trim() : null);
         if (police != null && POLICES_VALIDES.contains(police)) {
             site.setPolice(police);
+        }
+        // Une valeur inconnue est ignoree plutot que rejetee : le site garde sa composition
+        // actuelle, et un formulaire bricole ne casse pas la page publique de l'ecole.
+        if (composition != null && COMPOSITIONS_VALIDES.contains(composition)) {
+            site.setComposition(composition);
         }
         siteVitrineRepository.save(site);
         journalService.log("SITE_VITRINE_DESIGN_MODIFIE", "MARKETING", "Apparence du site mise à jour.");

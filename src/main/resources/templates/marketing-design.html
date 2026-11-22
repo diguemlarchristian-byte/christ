@@ -104,6 +104,27 @@ Retirer l'image de couverture actuelle
 </label>
 </div>
 </div>
+<div class="flex flex-col gap-sm">
+<label class="font-label-md text-label-md text-on-surface-variant">Composition du haut de page</label>
+<p class="text-xs text-on-surface-variant -mt-1">Ce que verra une famille en arrivant sur votre site.</p>
+<div class="grid grid-cols-1 gap-sm composition-group" id="composition-group-mobile">
+<label class="composition-option flex flex-col gap-xs p-md border-2 border-outline-variant rounded-xl cursor-pointer transition-colors" data-value="PHOTO">
+<input class="hidden" name="composition" th:checked="${site.composition == null or site.composition == 'PHOTO'}" type="radio" value="PHOTO"/>
+<span class="font-label-md text-label-md">La photo en grand</span>
+<span class="text-xs text-on-surface-variant">Votre photo occupe tout le haut, le nom se pose dessus. Demande une photo de couverture.</span>
+</label>
+<label class="composition-option flex flex-col gap-xs p-md border-2 border-outline-variant rounded-xl cursor-pointer transition-colors" data-value="AFFICHE">
+<input class="hidden" name="composition" th:checked="${site.composition == 'AFFICHE'}" type="radio" value="AFFICHE"/>
+<span class="font-label-md text-label-md">Le nom en grand</span>
+<span class="text-xs text-on-surface-variant">Pas de photo : le nom de l'ecole en tres grand, sur votre couleur.</span>
+</label>
+<label class="composition-option flex flex-col gap-xs p-md border-2 border-outline-variant rounded-xl cursor-pointer transition-colors" data-value="INSTITUTION">
+<input class="hidden" name="composition" th:checked="${site.composition == 'INSTITUTION'}" type="radio" value="INSTITUTION"/>
+<span class="font-label-md text-label-md">Classique et centre</span>
+<span class="text-xs text-on-surface-variant">Logo puis nom au centre, larges marges. Pour un etablissement formel.</span>
+</label>
+</div>
+</div>
 <button class="bg-primary text-on-primary py-3 rounded-xl font-label-md" type="submit">Enregistrer</button>
 </form>
 </section>
@@ -266,6 +287,27 @@ Retirer l'image de couverture actuelle
 <input class="hidden" name="police" th:checked="${site.police == 'ELEGANTE'}" type="radio" value="ELEGANTE"/>
 <span class="font-label-md text-label-md">Élégante</span>
 <span class="text-label-sm text-on-surface-variant">Style raffiné</span>
+</label>
+</div>
+</div>
+<div class="flex flex-col gap-sm">
+<label class="font-label-md text-label-md text-on-surface-variant">Composition du haut de page</label>
+<p class="text-xs text-on-surface-variant -mt-1">Ce que verra une famille en arrivant sur votre site.</p>
+<div class="grid grid-cols-1 gap-sm composition-group" id="composition-group-desktop">
+<label class="composition-option flex flex-col gap-xs p-md border-2 border-outline-variant rounded-xl cursor-pointer transition-colors" data-value="PHOTO">
+<input class="hidden" name="composition" th:checked="${site.composition == null or site.composition == 'PHOTO'}" type="radio" value="PHOTO"/>
+<span class="font-label-md text-label-md">La photo en grand</span>
+<span class="text-xs text-on-surface-variant">Votre photo occupe tout le haut, le nom se pose dessus. Demande une photo de couverture.</span>
+</label>
+<label class="composition-option flex flex-col gap-xs p-md border-2 border-outline-variant rounded-xl cursor-pointer transition-colors" data-value="AFFICHE">
+<input class="hidden" name="composition" th:checked="${site.composition == 'AFFICHE'}" type="radio" value="AFFICHE"/>
+<span class="font-label-md text-label-md">Le nom en grand</span>
+<span class="text-xs text-on-surface-variant">Pas de photo : le nom de l'ecole en tres grand, sur votre couleur.</span>
+</label>
+<label class="composition-option flex flex-col gap-xs p-md border-2 border-outline-variant rounded-xl cursor-pointer transition-colors" data-value="INSTITUTION">
+<input class="hidden" name="composition" th:checked="${site.composition == 'INSTITUTION'}" type="radio" value="INSTITUTION"/>
+<span class="font-label-md text-label-md">Classique et centre</span>
+<span class="text-xs text-on-surface-variant">Logo puis nom au centre, larges marges. Pour un etablissement formel.</span>
 </label>
 </div>
 </div>

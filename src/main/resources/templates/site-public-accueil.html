@@ -15,6 +15,15 @@ body { font-family: 'Inter', sans-serif; background: #fffdf9; }
 .bg-accent-soft { background-color: color-mix(in srgb, var(--accent) 10%, white); }
 .bg-accent-dark { background-color: color-mix(in srgb, var(--accent) 80%, black); }
 .hero-accent { background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 65%, black)); }
+/* Sans photo, l'aplat de la couleur de l'ecole est lui-meme l'identite. */
+.hero-aplat { background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 88%, black), var(--accent)); }
+/* Le voile ne densifie que le bas : la photographie reste visible, le texte reste lisible. */
+.voile-bas { background: linear-gradient(to top,
+    color-mix(in srgb, var(--accent) 92%, black) 0%,
+    color-mix(in srgb, var(--accent) 78%, black) 32%,
+    color-mix(in srgb, var(--accent) 45%, transparent) 70%,
+    color-mix(in srgb, var(--accent) 18%, transparent) 100%); }
+.text-accent-fonce { color: color-mix(in srgb, var(--accent) 82%, black); }
 .text-accent-2 { color: var(--accent-2); }
 .bg-accent-2 { background-color: var(--accent-2); }
 .border-accent-2 { border-color: var(--accent-2); }
@@ -58,59 +67,96 @@ body { font-family: 'Inter', sans-serif; background: #fffdf9; }
 </div>
 </header>
 
-<section class="text-white relative overflow-hidden" th:classappend="${(site.heroVideoUrl == null or #strings.isEmpty(site.heroVideoUrl)) and (site.heroImagePath == null or #strings.isEmpty(site.heroImagePath))} ? 'hero-accent' : ''">
-<div class="absolute inset-0 overflow-hidden" th:if="${site.heroVideoUrl != null and !#strings.isEmpty(site.heroVideoUrl)}"
-     th:with="ytId=${#strings.contains(site.heroVideoUrl,'youtu.be/') ? #strings.substringBefore(#strings.substringAfter(site.heroVideoUrl,'youtu.be/'),'?') : (#strings.contains(site.heroVideoUrl,'v=') ? #strings.substringBefore(#strings.substringAfter(site.heroVideoUrl,'v='),'&') : (#strings.contains(site.heroVideoUrl,'embed/') ? #strings.substringBefore(#strings.substringAfter(site.heroVideoUrl,'embed/'),'?') : ''))}">
-<iframe th:if="${!#strings.isEmpty(ytId)}" class="absolute top-1/2 left-1/2 w-[178vh] h-[56.25vw] min-w-full min-h-full -translate-x-1/2 -translate-y-1/2 pointer-events-none" frameborder="0" allow="autoplay; encrypted-media" th:src="'https://www.youtube.com/embed/' + ${ytId} + '?autoplay=1&mute=1&loop=1&playlist=' + ${ytId} + '&controls=0&showinfo=0&modestbranding=1'"></iframe>
-<video th:if="${#strings.isEmpty(ytId)}" autoplay="autoplay" muted="muted" loop="loop" playsinline="playsinline" class="absolute inset-0 w-full h-full object-cover" th:src="${site.heroVideoUrl}"></video>
-<div class="absolute inset-0 hero-accent opacity-75"></div>
-</div>
-<div class="absolute inset-0" th:if="${(site.heroVideoUrl == null or #strings.isEmpty(site.heroVideoUrl)) and site.heroImagePath != null and !#strings.isEmpty(site.heroImagePath)}">
-<img class="absolute inset-0 w-full h-full object-cover" th:src="@{'/uploads/' + ${site.heroImagePath}}" alt=""/>
-<div class="absolute inset-0 hero-accent opacity-75"></div>
-</div>
-<div class="max-w-6xl mx-auto px-5 md:px-8 py-20 md:py-28 flex flex-col items-center text-center gap-6 relative z-10">
-<img th:if="${etablissement.logoPath != null and !#strings.isEmpty(etablissement.logoPath)}" th:src="@{'/uploads/' + ${etablissement.logoPath}}" class="w-24 h-24 rounded-full object-cover border-4 border-white/70 shadow-lg" alt="Logo"/>
-<span th:unless="${etablissement.logoPath != null and !#strings.isEmpty(etablissement.logoPath)}" class="w-24 h-24 rounded-full bg-white/15 border-4 border-white/70 flex items-center justify-center">
-<span class="material-symbols-outlined text-white text-[48px]">school</span>
-</span>
-<h1 class="font-heading text-3xl md:text-5xl font-extrabold leading-tight max-w-3xl" th:text="${etablissement.nom}">Nom de l'établissement</h1>
-<p class="font-body text-lg md:text-xl text-white/90 max-w-2xl" th:if="${site.accroche != null and !#strings.isEmpty(site.accroche)}" th:text="${site.accroche}">Accroche de l'établissement</p>
-<p class="text-white/80 flex items-center gap-2" th:if="${etablissement.ville != null and !#strings.isEmpty(etablissement.ville)}">
-<span class="material-symbols-outlined text-[20px]">location_on</span>
-<span th:text="${etablissement.ville}">Ville</span>
-</p>
-<div class="flex flex-wrap justify-center gap-4 mt-2">
-<a class="bg-white text-accent font-bold px-6 py-3 rounded-xl shadow-md hover:scale-105 transition-transform" th:href="@{/ecole/{slug}/a-propos(slug=${site.slug})}">Découvrir l'établissement</a>
-<a class="border-2 border-white/70 text-white font-bold px-6 py-3 rounded-xl hover:bg-white/10 transition" th:href="@{/ecole/{slug}/actualites(slug=${site.slug})}">Voir les actualités</a>
-</div>
-</div>
-<svg class="absolute bottom-0 left-0 w-full text-[#fffdf9]" viewBox="0 0 1440 80" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
-<path fill="currentColor" d="M0,32 C240,80 480,80 720,48 C960,16 1200,16 1440,48 L1440,80 L0,80 Z"></path>
-</svg>
+<!--
+  Le haut de page appartient a l'ecole, pas au logiciel. Sa photo, son nom, sa couleur.
+  Deux etablissements qui televersent deux photos et choisissent deux couleurs obtiennent
+  deux pages qui ne se ressemblent pas.
+-->
+<section class="relative isolate overflow-hidden" th:classappend="${site.compositionEffective != 'PHOTO'} ? 'hero-aplat' : ''">
+
+  <!-- La photographie, en clair. Le degrade ne densifie que le bas, la ou le texte se pose. -->
+  <div class="absolute inset-0 -z-10" th:if="${site.compositionEffective == 'PHOTO'}">
+    <img class="w-full h-full object-cover" th:src="@{'/uploads/' + ${site.heroImagePath}}" alt=""/>
+    <div class="absolute inset-0 voile-bas"></div>
+  </div>
+
+  <div class="max-w-6xl mx-auto px-5 md:px-8 relative"
+       th:classappend="${site.compositionEffective == 'INSTITUTION'} ? 'pt-24 pb-20 md:pt-36 md:pb-28 text-center' : 'pt-28 pb-14 md:pt-44 md:pb-20'">
+    <div class="flex items-end gap-5 flex-wrap"
+         th:classappend="${site.compositionEffective == 'INSTITUTION'} ? 'flex-col items-center gap-3' : ''">
+      <img th:if="${etablissement.logoPath != null and !#strings.isEmpty(etablissement.logoPath)}"
+           th:src="@{'/uploads/' + ${etablissement.logoPath}}"
+           class="w-20 h-20 md:w-24 md:h-24 rounded-full object-cover ring-4 ring-white/85 shadow-xl shrink-0" alt=""/>
+      <div class="min-w-0">
+        <p class="text-white/85 text-sm md:text-base mb-1"
+           th:if="${etablissement.ville != null and !#strings.isEmpty(etablissement.ville)}"
+           th:text="${etablissement.ville}">Ville</p>
+        <!--
+          AFFICHE pousse le nom plus loin que les deux autres : sans photographie, c'est lui
+          qui doit porter la page. INSTITUTION le garde mesure, parce qu'un etablissement
+          formel se presente, il ne crie pas.
+        -->
+        <h1 class="font-heading text-white font-semibold tracking-tight leading-[1.05]"
+            th:classappend="${site.compositionEffective == 'AFFICHE'}
+                              ? 'text-5xl md:text-7xl lg:text-8xl'
+                              : (${site.compositionEffective == 'INSTITUTION'}
+                                  ? 'text-3xl md:text-5xl font-normal'
+                                  : 'text-4xl md:text-6xl lg:text-7xl')"
+            th:text="${etablissement.nom}">Nom de l'établissement</h1>
+      </div>
+    </div>
+
+    <p class="font-body text-white/90 text-lg md:text-2xl font-light mt-6 max-w-[34ch] leading-snug"
+       th:if="${site.accroche != null and !#strings.isEmpty(site.accroche)}"
+       th:text="${site.accroche}">Accroche de l'établissement</p>
+
+    <div class="flex flex-wrap items-center gap-3 mt-9"
+         th:classappend="${site.compositionEffective == 'INSTITUTION'} ? 'justify-center' : ''">
+      <a class="bg-white font-semibold px-7 py-3.5 rounded-full shadow-lg hover:shadow-xl transition-shadow"
+         style="color: color-mix(in srgb, var(--accent) 82%, black);"
+         th:if="${site.preinscriptionActive}"
+         th:href="@{/ecole/{slug}/pre-inscription(slug=${site.slug})}">Inscrire mon enfant</a>
+      <!--
+        Deux elements plutot qu'une bascule de classes : « text-white » de Tailwind et une
+        classe maison se valent en specificite, et c'est l'ordre des feuilles qui tranche.
+        Tailwind etant injecte apres le style de la page, il gagnait — le bouton sortait
+        blanc sur blanc, illisible.
+      -->
+      <a th:if="${site.preinscriptionActive}"
+         class="font-semibold px-7 py-3.5 rounded-full border-2 border-white/80 text-white hover:bg-white/15 transition-colors"
+         th:href="@{/ecole/{slug}/a-propos(slug=${site.slug})}">Découvrir l'école</a>
+      <a th:unless="${site.preinscriptionActive}"
+         class="bg-white font-semibold px-7 py-3.5 rounded-full shadow-lg hover:shadow-xl transition-shadow"
+         style="color: color-mix(in srgb, var(--accent) 82%, black);"
+         th:href="@{/ecole/{slug}/a-propos(slug=${site.slug})}">Découvrir l'école</a>
+
+      <!--
+        La video ne se lance plus d'elle-meme : elle s'ouvre sur un clic. Une video YouTube
+        lancee d'office coute plusieurs megaoctets a une famille connectee en 2G, et quand
+        elle echoue, c'est son echec que le visiteur voit en arrivant.
+      -->
+      <a th:if="${site.heroVideoUrl != null and !#strings.isEmpty(site.heroVideoUrl)}"
+         th:href="${site.heroVideoUrl}" target="_blank" rel="noopener"
+         class="inline-flex items-center gap-2 text-white/90 hover:text-white font-medium px-3 py-3.5">
+        <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1;">play_circle</span>
+        <span>Voir la vidéo</span>
+      </a>
+    </div>
+
+    <!--
+      Les chiffres de l'ecole, sur une ligne. Ils rassurent un parent qui veut savoir si la
+      classe de son enfant sera chargee ; ils ne meritent pas trois tuiles de la hauteur
+      d'un ecran.
+    -->
+    <p class="mt-10 text-white/80 text-sm md:text-base flex flex-wrap gap-x-6 gap-y-1"
+       th:if="${chiffresCles != null and chiffresCles.eleves != null and chiffresCles.eleves > 0}">
+      <span><span class="font-semibold text-white" th:text="${chiffresCles.eleves}">0</span> élèves</span>
+      <span><span class="font-semibold text-white" th:text="${chiffresCles.classes}">0</span> classes</span>
+      <span><span class="font-semibold text-white" th:text="${chiffresCles.personnel}">0</span> enseignants et personnel</span>
+    </p>
+  </div>
 </section>
 
-<section class="bg-white" th:if="${chiffresCles != null and chiffresCles.eleves != null and chiffresCles.eleves > 0}">
-<div class="max-w-6xl mx-auto px-5 md:px-8 -mt-1 pb-16">
-<div class="grid grid-cols-1 sm:grid-cols-3 rounded-3xl overflow-hidden shadow-xl border border-stone-100">
-<div class="bg-accent-soft px-8 py-10 text-center border-b sm:border-b-0 sm:border-r border-stone-100">
-<span class="material-symbols-outlined text-accent text-[32px] mb-2 inline-block">groups</span>
-<p class="font-heading text-4xl md:text-5xl font-extrabold text-accent" th:text="${chiffresCles.eleves}">0</p>
-<p class="mt-2 text-sm font-semibold uppercase tracking-wide text-stone-500">Élèves</p>
-</div>
-<div class="bg-accent-2-soft px-8 py-10 text-center border-b sm:border-b-0 sm:border-r border-stone-100">
-<span class="material-symbols-outlined text-accent-2 text-[32px] mb-2 inline-block">apartment</span>
-<p class="font-heading text-4xl md:text-5xl font-extrabold text-accent-2" th:text="${chiffresCles.classes}">0</p>
-<p class="mt-2 text-sm font-semibold uppercase tracking-wide text-stone-500">Classes</p>
-</div>
-<div class="bg-accent-soft px-8 py-10 text-center">
-<span class="material-symbols-outlined text-accent text-[32px] mb-2 inline-block">badge</span>
-<p class="font-heading text-4xl md:text-5xl font-extrabold text-accent" th:text="${chiffresCles.personnel}">0</p>
-<p class="mt-2 text-sm font-semibold uppercase tracking-wide text-stone-500">Membres du personnel</p>
-</div>
-</div>
-</div>
-</section>
 
 <main>
 <section class="max-w-6xl mx-auto px-5 md:px-8 py-16" th:if="${site.aPropos != null and !#strings.isEmpty(site.aPropos)}">
@@ -130,96 +176,131 @@ En savoir plus <span class="material-symbols-outlined text-[18px]">arrow_forward
 </div>
 </section>
 
-<section class="bg-white border-y border-stone-100 py-16" th:if="${actualites != null and !#lists.isEmpty(actualites)}">
-<div class="max-w-6xl mx-auto px-5 md:px-8">
-<div class="flex items-end justify-between mb-10 gap-4 flex-wrap">
-<div>
-<span class="inline-flex items-center gap-2 text-accent font-bold uppercase text-sm tracking-wide">
-<span class="material-symbols-outlined">campaign</span> Actualités
-</span>
-<h2 class="font-heading text-2xl md:text-3xl font-extrabold text-stone-900 mt-2">Ce qui se passe chez nous</h2>
-</div>
-<a class="text-accent font-semibold hover:underline hidden sm:inline-flex items-center gap-1" th:href="@{/ecole/{slug}/actualites(slug=${site.slug})}">
-Toutes les actualités <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
-</a>
-</div>
-<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-<a class="group block rounded-2xl border border-stone-200 overflow-hidden hover:shadow-xl transition-shadow bg-white"
-   th:each="a : ${actualites}"
-   th:href="@{/ecole/{slug}/actualites/{id}(slug=${site.slug},id=${a.id})}">
-<div class="h-44 bg-accent-soft overflow-hidden" th:if="${a.imagePath != null and !#strings.isEmpty(a.imagePath)}">
-<img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" th:src="@{'/uploads/' + ${a.imagePath}}" alt=""/>
-</div>
-<div class="p-5">
-<p class="text-xs font-semibold text-stone-400 mb-2" th:if="${a.datePublication != null}" th:text="${#temporals.format(a.datePublication, 'dd MMMM yyyy')}">Date</p>
-<h3 class="font-heading font-bold text-stone-900 mb-2 group-hover:text-accent transition-colors" th:text="${a.titre}">Titre de l'actualité</h3>
-<p class="text-sm text-stone-500 leading-relaxed" th:text="${#strings.abbreviate(a.contenu, 110)}">Extrait de l'actualité.</p>
-</div>
-</a>
-</div>
-</div>
+<!-- ════════ Actualites ════════ -->
+<section class="bg-white border-y border-stone-100 py-16 md:py-20" th:if="${actualites != null and !#lists.isEmpty(actualites)}">
+  <div class="max-w-6xl mx-auto px-5 md:px-8">
+    <div class="flex items-baseline justify-between gap-4 flex-wrap mb-10">
+      <h2 class="font-heading text-3xl md:text-4xl font-semibold tracking-tight text-stone-900">Ce qui se passe chez nous</h2>
+      <a class="text-accent font-medium hover:underline" th:href="@{/ecole/{slug}/actualites(slug=${site.slug})}">Toutes les actualités</a>
+    </div>
+
+    <!--
+      La premiere actualite est traitee en une, les suivantes en liste. Une ecole qui n'a
+      publie qu'un article obtient un article bien presente, pas une grille aux deux tiers
+      vide.
+    -->
+    <div class="grid lg:grid-cols-5 gap-8 lg:gap-12">
+      <a class="group lg:col-span-3 block" th:each="a, s : ${actualites}" th:if="${s.index == 0}"
+         th:href="@{/ecole/{slug}/actualites/{id}(slug=${site.slug},id=${a.id})}">
+        <div class="overflow-hidden rounded-2xl bg-accent-soft aspect-[16/10] mb-5"
+             th:if="${a.imagePath != null and !#strings.isEmpty(a.imagePath)}">
+          <img class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+               th:src="@{'/uploads/' + ${a.imagePath}}" alt=""/>
+        </div>
+        <p class="text-sm text-stone-400 mb-2" th:if="${a.datePublication != null}"
+           th:text="${#temporals.format(a.datePublication, 'd MMMM yyyy')}">Date</p>
+        <h3 class="font-heading text-2xl md:text-3xl font-semibold leading-tight text-stone-900 group-hover:text-accent transition-colors"
+            th:text="${a.titre}">Titre</h3>
+        <p class="text-stone-600 leading-relaxed mt-3 max-w-[60ch]"
+           th:text="${#strings.abbreviate(a.contenu, 220)}">Extrait</p>
+      </a>
+
+      <div class="lg:col-span-2 flex flex-col divide-y divide-stone-200" th:if="${#lists.size(actualites) > 1}">
+        <a class="group py-5 first:pt-0 flex gap-4 items-start" th:each="a, s : ${actualites}" th:if="${s.index > 0}"
+           th:href="@{/ecole/{slug}/actualites/{id}(slug=${site.slug},id=${a.id})}">
+          <div class="w-20 h-20 shrink-0 rounded-xl overflow-hidden bg-accent-soft"
+               th:if="${a.imagePath != null and !#strings.isEmpty(a.imagePath)}">
+            <img class="w-full h-full object-cover" th:src="@{'/uploads/' + ${a.imagePath}}" alt=""/>
+          </div>
+          <div class="min-w-0">
+            <p class="text-xs text-stone-400 mb-1" th:if="${a.datePublication != null}"
+               th:text="${#temporals.format(a.datePublication, 'd MMMM yyyy')}">Date</p>
+            <h3 class="font-heading font-semibold text-stone-900 leading-snug group-hover:text-accent transition-colors"
+                th:text="${a.titre}">Titre</h3>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section class="max-w-6xl mx-auto px-5 md:px-8 py-16" th:if="${photos != null and !#lists.isEmpty(photos)}">
-<div class="flex items-end justify-between mb-10 gap-4 flex-wrap">
-<div>
-<span class="inline-flex items-center gap-2 text-accent font-bold uppercase text-sm tracking-wide">
-<span class="material-symbols-outlined">photo_library</span> Galerie
-</span>
-<h2 class="font-heading text-2xl md:text-3xl font-extrabold text-stone-900 mt-2">La vie à l'école en images</h2>
-</div>
-<a class="text-accent font-semibold hover:underline hidden sm:inline-flex items-center gap-1" th:href="@{/ecole/{slug}/galerie(slug=${site.slug})}">
-Toute la galerie <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
-</a>
-</div>
-<div class="grid grid-cols-2 md:grid-cols-3 gap-4">
-<div class="aspect-square rounded-2xl overflow-hidden bg-accent-soft" th:each="p : ${photos}" th:if="${p.imagePath != null and !#strings.isEmpty(p.imagePath)}">
-<img class="w-full h-full object-cover hover:scale-105 transition-transform duration-300" th:src="@{'/uploads/' + ${p.imagePath}}" th:alt="${p.legende}"/>
-</div>
-</div>
+<!-- ════════ Galerie ════════ -->
+<section class="max-w-6xl mx-auto px-5 md:px-8 py-16 md:py-20" th:if="${photos != null and !#lists.isEmpty(photos)}">
+  <div class="flex items-baseline justify-between gap-4 flex-wrap mb-10">
+    <h2 class="font-heading text-3xl md:text-4xl font-semibold tracking-tight text-stone-900">La vie à l'école en images</h2>
+    <a class="text-accent font-medium hover:underline" th:href="@{/ecole/{slug}/galerie(slug=${site.slug})}">Toute la galerie</a>
+  </div>
+
+  <!--
+    La mosaique suit le nombre de photos. Une photo occupe toute la largeur ; deux se
+    partagent la ligne ; au-dela, la premiere tient deux cases et les autres suivent. Une
+    grille fixe a trois colonnes laissait deux tiers de blanc aux ecoles qui demarrent.
+  -->
+  <div class="grid gap-3 md:gap-4"
+       th:classappend="${#lists.size(photos) == 1} ? 'grid-cols-1' : (${#lists.size(photos) == 2} ? 'grid-cols-2' : 'grid-cols-2 md:grid-cols-4')">
+    <figure th:each="p, s : ${photos}" th:if="${p.imagePath != null and !#strings.isEmpty(p.imagePath)}"
+            class="relative overflow-hidden rounded-2xl bg-accent-soft group"
+            th:classappend="${#lists.size(photos) == 1} ? 'aspect-[16/9]' : (${#lists.size(photos) > 2 and s.index == 0} ? 'col-span-2 row-span-2 aspect-square' : 'aspect-square')">
+      <img class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
+           th:src="@{'/uploads/' + ${p.imagePath}}" th:alt="${p.legende}"/>
+      <figcaption class="absolute inset-x-0 bottom-0 p-3 text-white text-sm bg-gradient-to-t from-black/70 to-transparent"
+                  th:if="${p.legende != null and !#strings.isEmpty(p.legende)}" th:text="${p.legende}">Légende</figcaption>
+    </figure>
+  </div>
 </section>
 
-<section class="bg-white border-y border-stone-100 py-16" th:if="${equipe != null and !#lists.isEmpty(equipe)}">
-<div class="max-w-6xl mx-auto px-5 md:px-8">
-<div class="mb-10">
-<span class="inline-flex items-center gap-2 text-accent font-bold uppercase text-sm tracking-wide">
-<span class="material-symbols-outlined">diversity_3</span> Équipe pédagogique
-</span>
-<h2 class="font-heading text-2xl md:text-3xl font-extrabold text-stone-900 mt-2">Celles et ceux qui font l'établissement</h2>
-</div>
-<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-<div class="rounded-2xl border border-stone-200 bg-white p-6 text-center hover:shadow-lg hover:-translate-y-1 transition-all" th:each="m : ${equipe}">
-<img th:if="${m.photoPath != null and !#strings.isEmpty(m.photoPath)}" th:src="@{'/uploads/' + ${m.photoPath}}" class="w-24 h-24 rounded-full object-cover border-2 border-accent-2 mx-auto mb-4" alt=""/>
-<span th:unless="${m.photoPath != null and !#strings.isEmpty(m.photoPath)}" class="w-24 h-24 rounded-full bg-accent-2-soft border-2 border-accent-2 flex items-center justify-center mx-auto mb-4">
-<span class="material-symbols-outlined text-accent-2 text-[40px]">person</span>
-</span>
-<h3 class="font-heading font-bold text-stone-900" th:text="${m.nom}">Nom du membre</h3>
-<p class="text-accent-2 text-sm font-semibold mt-1" th:if="${m.fonction != null and !#strings.isEmpty(m.fonction)}" th:text="${m.fonction}">Fonction</p>
-<p class="text-stone-500 text-sm mt-3 leading-relaxed" th:if="${m.bio != null and !#strings.isEmpty(m.bio)}" th:text="${m.bio}">Bio</p>
-</div>
-</div>
-</div>
+<!-- ════════ Equipe ════════ -->
+<section class="bg-white border-y border-stone-100 py-16 md:py-20" th:if="${equipe != null and !#lists.isEmpty(equipe)}">
+  <div class="max-w-6xl mx-auto px-5 md:px-8">
+    <h2 class="font-heading text-3xl md:text-4xl font-semibold tracking-tight text-stone-900 mb-10">Celles et ceux qui font l'école</h2>
+
+    <!--
+      Portraits horizontaux : le visage a gauche, le texte a droite. A un seul membre, la
+      fiche reste pleine ; a six, elles s'alignent sur deux colonnes. L'ancienne carte
+      centree laissait un enseignant seul au milieu d'une grille de trois.
+    -->
+    <div class="grid gap-x-10 gap-y-8" th:classappend="${#lists.size(equipe) == 1} ? 'md:grid-cols-1' : 'md:grid-cols-2'">
+      <div class="flex gap-5 items-start" th:each="m : ${equipe}">
+        <img th:if="${m.photoPath != null and !#strings.isEmpty(m.photoPath)}" th:src="@{'/uploads/' + ${m.photoPath}}"
+             class="w-24 h-24 md:w-28 md:h-28 rounded-2xl object-cover shrink-0" alt=""/>
+        <span th:unless="${m.photoPath != null and !#strings.isEmpty(m.photoPath)}"
+              class="w-24 h-24 md:w-28 md:h-28 rounded-2xl bg-accent-soft flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-accent text-[40px]">person</span>
+        </span>
+        <div class="min-w-0 pt-1">
+          <h3 class="font-heading text-lg font-semibold text-stone-900" th:text="${m.nom}">Nom</h3>
+          <p class="text-accent font-medium text-sm mt-0.5"
+             th:if="${m.fonction != null and !#strings.isEmpty(m.fonction)}" th:text="${m.fonction}">Fonction</p>
+          <p class="text-stone-600 text-sm leading-relaxed mt-2 max-w-[52ch]"
+             th:if="${m.bio != null and !#strings.isEmpty(m.bio)}" th:text="${m.bio}">Biographie</p>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 
-<section class="max-w-6xl mx-auto px-5 md:px-8 py-16" th:if="${temoignages != null and !#lists.isEmpty(temoignages)}">
-<div class="mb-10 text-center">
-<span class="inline-flex items-center gap-2 text-accent font-bold uppercase text-sm tracking-wide">
-<span class="material-symbols-outlined">format_quote</span> Témoignages
-</span>
-<h2 class="font-heading text-2xl md:text-3xl font-extrabold text-stone-900 mt-2">Ce qu'ils disent de nous</h2>
-</div>
-<div class="grid md:grid-cols-3 gap-6">
-<div class="rounded-2xl border border-stone-200 bg-white p-6 flex flex-col gap-4 hover:shadow-lg transition-shadow" th:each="t : ${temoignages.size() > 3 ? temoignages.subList(0,3) : temoignages}">
-<span class="material-symbols-outlined text-accent-2 text-[32px]">format_quote</span>
-<p class="text-stone-600 leading-relaxed flex-1" th:text="${#strings.abbreviate(t.contenu, 220)}">Contenu du témoignage.</p>
-<div>
-<p class="font-heading font-bold text-stone-900" th:text="${t.auteur}">Auteur</p>
-<p class="text-accent text-sm font-semibold" th:if="${t.role != null and !#strings.isEmpty(t.role)}" th:text="${t.role}">Rôle</p>
-</div>
-</div>
-</div>
-<p class="text-center text-stone-400 text-sm mt-8" th:if="${temoignages.size() > 3}" th:text="'+ ' + ${temoignages.size() - 3} + ' autres témoignages'">+ N autres témoignages</p>
+<!-- ════════ Temoignages ════════ -->
+<section class="max-w-6xl mx-auto px-5 md:px-8 py-16 md:py-24" th:if="${temoignages != null and !#lists.isEmpty(temoignages)}">
+  <h2 class="font-heading text-3xl md:text-4xl font-semibold tracking-tight text-stone-900 mb-12">Ce que disent les familles</h2>
+
+  <!--
+    Les mots d'un parent sont ce qui convainc un autre parent : ils sont poses en grand,
+    pas ranges dans une carte comme une fonctionnalite de logiciel.
+  -->
+  <div class="grid gap-12" th:classappend="${#lists.size(temoignages) == 1} ? 'md:grid-cols-1' : 'md:grid-cols-2'">
+    <blockquote class="border-l-2 border-accent pl-6 md:pl-8"
+                th:each="t : ${temoignages.size() > 4 ? temoignages.subList(0,4) : temoignages}">
+      <p class="font-heading text-xl md:text-2xl font-light leading-snug text-stone-800 max-w-[42ch]"
+         th:text="${#strings.abbreviate(t.contenu, 260)}">Contenu du témoignage.</p>
+      <footer class="mt-5 text-sm">
+        <span class="font-semibold text-stone-900" th:text="${t.auteur}">Auteur</span>
+        <span class="text-stone-500" th:if="${t.role != null and !#strings.isEmpty(t.role)}"
+              th:text="' — ' + ${t.role}">role</span>
+      </footer>
+    </blockquote>
+  </div>
 </section>
+
 
 <section class="bg-white border-y border-stone-100 py-16" th:if="${evenements != null and !#lists.isEmpty(evenements)}">
 <div class="max-w-6xl mx-auto px-5 md:px-8">

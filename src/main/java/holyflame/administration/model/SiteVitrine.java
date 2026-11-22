@@ -63,6 +63,22 @@ public class SiteVitrine {
     /** CLASSIQUE, MODERNE ou ELEGANTE — determine la paire de polices chargee sur le site public. */
     private String police = "MODERNE";
 
+    /**
+     * PHOTO, AFFICHE ou INSTITUTION — la composition du haut de page.
+     *
+     * Deux couleurs et une police ne suffisaient pas a distinguer deux ecoles : la structure
+     * restait la meme, et toutes se ressemblaient a la silhouette. Ce reglage-ci change ce
+     * que le visiteur voit en arrivant, pas seulement sa teinte.
+     *
+     *   PHOTO       la photographie occupe tout le haut, le nom se pose dessus
+     *   AFFICHE     pas de photo : le nom en tres grand sur la couleur de l'ecole
+     *   INSTITUTION logo puis nom centres, larges marges, pour un etablissement formel
+     *
+     * PHOTO par defaut, mais une ecole sans photographie televersee retombe d'elle-meme sur
+     * AFFICHE : mieux vaut un aplat assume qu'un cadre vide.
+     */
+    private String composition = "PHOTO";
+
     private LocalDateTime dateActivation;
 
     public Long getId() { return id; }
@@ -115,4 +131,20 @@ public class SiteVitrine {
 
     public String getPolice() { return police; }
     public void setPolice(String police) { this.police = police; }
+
+    public String getComposition() { return composition; }
+    public void setComposition(String composition) { this.composition = composition; }
+
+    /**
+     * La composition reellement appliquee, une fois verifie qu'elle est tenable.
+     *
+     * PHOTO sans photographie televersee donnerait un cadre vide : on retombe sur AFFICHE.
+     * Le gabarit interroge cette methode, jamais le champ brut.
+     */
+    @jakarta.persistence.Transient
+    public String getCompositionEffective() {
+        String choisie = composition == null || composition.isBlank() ? "PHOTO" : composition;
+        boolean aUnePhoto = heroImagePath != null && !heroImagePath.isBlank();
+        return "PHOTO".equals(choisie) && !aUnePhoto ? "AFFICHE" : choisie;
+    }
 }
