@@ -81,7 +81,11 @@ body { font-family: 'Inter', sans-serif; background: #fffdf9; }
   </div>
 
   <div class="max-w-6xl mx-auto px-5 md:px-8 relative"
-       th:classappend="${site.compositionEffective == 'INSTITUTION'} ? 'pt-24 pb-20 md:pt-36 md:pb-28 text-center' : 'pt-28 pb-14 md:pt-44 md:pb-20'">
+       th:classappend="${site.compositionEffective == 'INSTITUTION'}
+                         ? 'pt-24 pb-20 md:pt-36 md:pb-28 text-center'
+                         : (${site.compositionEffective == 'AFFICHE'}
+                             ? 'pt-20 pb-16 md:pt-28 md:pb-24'
+                             : 'pt-28 pb-14 md:pt-44 md:pb-20')">
     <div class="flex items-end gap-5 flex-wrap"
          th:classappend="${site.compositionEffective == 'INSTITUTION'} ? 'flex-col items-center gap-3' : ''">
       <img th:if="${etablissement.logoPath != null and !#strings.isEmpty(etablissement.logoPath)}"
@@ -107,6 +111,7 @@ body { font-family: 'Inter', sans-serif; background: #fffdf9; }
     </div>
 
     <p class="font-body text-white/90 text-lg md:text-2xl font-light mt-6 max-w-[34ch] leading-snug"
+       th:classappend="${site.compositionEffective == 'INSTITUTION'} ? 'mx-auto' : ''"
        th:if="${site.accroche != null and !#strings.isEmpty(site.accroche)}"
        th:text="${site.accroche}">Accroche de l'établissement</p>
 
@@ -149,6 +154,7 @@ body { font-family: 'Inter', sans-serif; background: #fffdf9; }
       d'un ecran.
     -->
     <p class="mt-10 text-white/80 text-sm md:text-base flex flex-wrap gap-x-6 gap-y-1"
+       th:classappend="${site.compositionEffective == 'INSTITUTION'} ? 'justify-center' : ''"
        th:if="${chiffresCles != null and chiffresCles.eleves != null and chiffresCles.eleves > 0}">
       <span><span class="font-semibold text-white" th:text="${chiffresCles.eleves}">0</span> élèves</span>
       <span><span class="font-semibold text-white" th:text="${chiffresCles.classes}">0</span> classes</span>
