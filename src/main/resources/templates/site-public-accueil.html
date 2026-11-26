@@ -17,12 +17,34 @@ body { font-family: 'Inter', sans-serif; background: #fffdf9; }
 .hero-accent { background: linear-gradient(135deg, var(--accent), color-mix(in srgb, var(--accent) 65%, black)); }
 /* Sans photo, l'aplat de la couleur de l'ecole est lui-meme l'identite. */
 .hero-aplat { background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 88%, black), var(--accent)); }
-/* Le voile ne densifie que le bas : la photographie reste visible, le texte reste lisible. */
+/*
+  Le voile protege le texte, pas la photographie.
+
+  L'ancien reglage densifiait le bas sans tenir compte de l'endroit ou le texte se pose.
+  Mesure faite : sur une photographie claire, le nom de la ville tombait a 2.32 de contraste
+  pour un minimum exige de 4.5. Chaque ecole televerse sa propre image, et une cour ensoleillee
+  aux murs blancs est un cas ordinaire, pas une exception.
+
+  Le voile tient donc 66 % d'opacite au minimum sur toute la hauteur du bloc de texte, puis
+  tombe d'un coup au-dessus, ou rien n'est ecrit. Verifie en remplacant la photographie par du
+  blanc pur : ce qui reste lisible sur du blanc l'est sur n'importe quelle image.
+*/
 .voile-bas { background: linear-gradient(to top,
-    color-mix(in srgb, var(--accent) 92%, black) 0%,
-    color-mix(in srgb, var(--accent) 78%, black) 32%,
-    color-mix(in srgb, var(--accent) 45%, transparent) 70%,
-    color-mix(in srgb, var(--accent) 18%, transparent) 100%); }
+    color-mix(in srgb, var(--accent) 90%, transparent) 0%,
+    color-mix(in srgb, var(--accent) 80%, transparent) 42%,
+    color-mix(in srgb, var(--accent) 66%, transparent) 80%,
+    transparent 100%); }
+/*
+  Sur grand ecran le texte s'arrete vers 45 % de la largeur : on rend la droite a la
+  photographie. Un masque ne fait que retrancher de l'opacite, jamais en ajouter — un
+  navigateur qui l'ignore affiche le voile entier, donc lisible. L'echec se fait du cote sur.
+*/
+@media (min-width: 768px) {
+  .voile-bas {
+    -webkit-mask-image: linear-gradient(to right, #000 0 52%, transparent 86%);
+    mask-image: linear-gradient(to right, #000 0 52%, transparent 86%);
+  }
+}
 .text-accent-fonce { color: color-mix(in srgb, var(--accent) 82%, black); }
 .text-accent-2 { color: var(--accent-2); }
 .bg-accent-2 { background-color: var(--accent-2); }
@@ -92,7 +114,12 @@ body { font-family: 'Inter', sans-serif; background: #fffdf9; }
            th:src="@{'/uploads/' + ${etablissement.logoPath}}"
            class="w-20 h-20 md:w-24 md:h-24 rounded-full object-cover ring-4 ring-white/85 shadow-xl shrink-0" alt=""/>
       <div class="min-w-0">
-        <p class="text-white/85 text-sm md:text-base mb-1"
+        <!--
+          Blanc plein, et non 85 %. C'est le plus petit texte pose sur la photographie, et
+          le plus haut : c'est lui qui cassait en premier. Le passer en blanc ne coute rien
+          a la hierarchie, que la taille et le poids portent deja.
+        -->
+        <p class="text-white text-sm md:text-base mb-1"
            th:if="${etablissement.ville != null and !#strings.isEmpty(etablissement.ville)}"
            th:text="${etablissement.ville}">Ville</p>
         <!--

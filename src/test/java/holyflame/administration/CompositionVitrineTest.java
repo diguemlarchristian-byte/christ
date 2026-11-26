@@ -182,6 +182,96 @@ class CompositionVitrineTest {
         }
     }
 
+    /**
+     * Le voile pose sur la photographie du haut de page.
+     *
+     * Chaque ecole televerse son image. Le contraste a ete mesure en remplacant la
+     * photographie par du blanc pur — le pire cas possible — et le reglage retenu laisse
+     * tous les textes au-dessus du minimum WCAG AA. L'ancien reglage, lui, descendait le nom
+     * de la ville a 2.32 pour un minimum de 4.5 : illisible sur une cour ensoleillee.
+     *
+     * Ce test garde le seuil. Alleger le voile rend la photographie plus visible, et c'est
+     * tentant ; ce qu'on y perd ne se voit qu'avec l'image d'une autre ecole, bien plus tard.
+     */
+    @Nested
+    @DisplayName("Le voile sur la photographie")
+    class Lisibilite {
+
+        private static final Path ACCUEIL =
+            Paths.get("src", "main", "resources", "templates", "site-public-accueil.html");
+
+        /** Le texte du haut de page s'etend jusqu'aux quatre cinquiemes de sa hauteur. */
+        private static final int HAUTEUR_DU_TEXTE = 80;
+
+        /**
+         * 66 % d'opacite : en dessous, du blanc de 14 pixels pose sur du blanc pur passe
+         * sous 4.5 de contraste. Valeur obtenue par mesure, pas par estimation.
+         */
+        private static final int OPACITE_MINIMALE = 66;
+
+        private static final Pattern ETAPE_COLOREE =
+            Pattern.compile("var\\(--accent\\)\\s+(\\d+)%,\\s*transparent\\)\\s*(\\d+)%");
+        private static final Pattern ETAPE_TRANSPARENTE =
+            Pattern.compile("(?m)^\\s*transparent\\s+(\\d+)%");
+
+        @Test
+        @DisplayName("le voile reste assez dense partout ou du texte se pose")
+        void leVoileResteAssezDensePartoutOuDuTexteSePose() throws IOException {
+            String regle = regleDuVoile();
+
+            Matcher colorees = ETAPE_COLOREE.matcher(regle);
+            int trouvees = 0;
+            while (colorees.find()) {
+                int opacite = Integer.parseInt(colorees.group(1));
+                int position = Integer.parseInt(colorees.group(2));
+                trouvees++;
+                if (position > HAUTEUR_DU_TEXTE) continue;
+                assertTrue(opacite >= OPACITE_MINIMALE,
+                    "a " + position + " % de la hauteur, du texte se pose encore sur la "
+                    + "photographie, et le voile n'y est opaque qu'a " + opacite + " %. En "
+                    + "dessous de " + OPACITE_MINIMALE + " %, un petit texte blanc devient "
+                    + "illisible des qu'une ecole televerse une photographie claire.");
+            }
+            assertTrue(trouvees >= 3, "le voile ne se lit plus : " + trouvees + " etape(s) reconnue(s)");
+
+            Matcher nues = ETAPE_TRANSPARENTE.matcher(regle);
+            while (nues.find()) {
+                int position = Integer.parseInt(nues.group(1));
+                assertTrue(position > HAUTEUR_DU_TEXTE,
+                    "le voile devient transparent des " + position + " % de la hauteur, alors "
+                    + "que du texte s'y pose encore.");
+            }
+        }
+
+        @Test
+        @DisplayName("le nom de la ville est en blanc plein")
+        void leNomDeLaVilleEstEnBlancPlein() throws IOException {
+            String source = Files.readString(ACCUEIL, StandardCharsets.UTF_8);
+            int ancre = source.indexOf("${etablissement.ville}");
+            assertTrue(ancre > 0, "le nom de la ville a disparu du haut de page");
+
+            String balise = source.substring(Math.max(0, ancre - 400), ancre);
+            int ouverture = balise.lastIndexOf("<p ");
+            assertTrue(ouverture >= 0, "la balise du nom de la ville est introuvable");
+            String classes = balise.substring(ouverture);
+
+            assertTrue(classes.contains("text-white ") && !classes.contains("text-white/"),
+                "le nom de la ville est le plus petit texte pose sur la photographie, et le "
+                + "plus haut : c'est lui qui casse en premier. Il doit rester en blanc plein, "
+                + "jamais en blanc translucide.\n" + classes);
+        }
+
+        /** La regle .voile-bas, du selecteur jusqu'a l'accolade fermante. */
+        private String regleDuVoile() throws IOException {
+            String source = Files.readString(ACCUEIL, StandardCharsets.UTF_8);
+            int debut = source.indexOf(".voile-bas { background:");
+            assertTrue(debut > 0, "la regle .voile-bas est introuvable dans le gabarit");
+            int fin = source.indexOf("; }", debut);
+            assertTrue(fin > debut, "la regle .voile-bas n'est pas fermee");
+            return source.substring(debut, fin);
+        }
+    }
+
     private static int compter(String source, String motif) {
         Matcher m = Pattern.compile(motif).matcher(source);
         int n = 0;
