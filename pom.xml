@@ -117,6 +117,16 @@
 			<plugin>
 				<groupId>org.springframework.boot</groupId>
 				<artifactId>spring-boot-maven-plugin</artifactId>
+				<configuration>
+					<!--
+						Le point d'entree passe par Lanceur, qui prepare le poste quand le
+						logiciel est installe sur un ordinateur de secretariat et passe la
+						main sans rien toucher partout ailleurs. Une seule archive part sur
+						le serveur et dans l'installateur : deux comportements, un seul
+						artefact a entretenir et a tester.
+					-->
+					<mainClass>holyflame.administration.Lanceur</mainClass>
+				</configuration>
 			</plugin>
 		</plugins>
 	</build>

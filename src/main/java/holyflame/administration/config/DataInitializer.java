@@ -447,8 +447,26 @@ public class DataInitializer implements CommandLineRunner {
      * qui n'existait pas avant le premier lancement.
      */
     private String valeurOuDefaut(String variable, String defaut) {
-        String v = System.getenv(variable);
-        return v != null && !v.isBlank() ? v.trim() : defaut;
+        String v = reglage(variable);
+        return v != null ? v : defaut;
+    }
+
+    /**
+     * Un reglage de demarrage, pris d'abord dans les proprietes systeme, puis dans les
+     * variables d'environnement.
+     *
+     * L'environnement sert au serveur, ou les secrets arrivent par le fournisseur
+     * d'hebergement. Les proprietes servent au poste : le lanceur du logiciel installe les
+     * pose avant que Spring demarre, et il ne peut pas changer l'environnement de son propre
+     * processus. Sans cette lecture-la, l'installateur n'aurait aucun moyen de fixer le mot
+     * de passe du premier compte, et celui-ci partirait au hasard dans une console que
+     * personne n'ouvre.
+     */
+    private String reglage(String nom) {
+        String propriete = System.getProperty(nom);
+        if (propriete != null && !propriete.isBlank()) return propriete.trim();
+        String environnement = System.getenv(nom);
+        return environnement != null && !environnement.isBlank() ? environnement.trim() : null;
     }
 
     /** Mot de passe imprevisible, lisible et transcriptible : pas de caracteres ambigus. */
@@ -471,9 +489,9 @@ public class DataInitializer implements CommandLineRunner {
         String email = valeurOuDefaut(varEmail, emailDefaut);
         if (utilisateurRepository.findByEmail(email).isPresent()) return;
 
-        String fourni = System.getenv(varMotDePasse);
-        boolean tireAuHasard = fourni == null || fourni.isBlank();
-        String motDePasse = tireAuHasard ? motDePasseTireAuHasard() : fourni.trim();
+        String fourni = reglage(varMotDePasse);
+        boolean tireAuHasard = fourni == null;
+        String motDePasse = tireAuHasard ? motDePasseTireAuHasard() : fourni;
 
         saveUser(nom, prenom, email, motDePasse, role, etab);
 
