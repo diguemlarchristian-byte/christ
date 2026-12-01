@@ -61,7 +61,7 @@
 <div class="divide-y divide-outline-variant" th:if="${!salaires.isEmpty()}">
 <div class="py-md flex items-center justify-between gap-md flex-wrap" th:each="s : ${salaires}">
 <div>
-<p class="font-label-md text-label-md text-on-surface" th:text="${s.mois} + '/' + ${s.annee}">Periode</p>
+<p class="font-label-md text-label-md text-on-surface" th:text="${s.mois} + '/' + ${s.annee}">Période</p>
 <p class="font-body-md text-body-md text-secondary" th:text="${#numbers.formatDecimal(s.netAPayer, 0, 'COMMA', 0, 'POINT')} + ' F net'">Net</p>
 </div>
 <div class="flex items-center gap-md">

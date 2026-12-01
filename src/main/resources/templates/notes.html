@@ -61,8 +61,8 @@
             <table class="w-full text-left text-sm hidden md:table">
                 <thead class="bg-gray-50 text-gray-500 uppercase text-xs">
                     <tr>
-                        <th class="px-5 py-3">Eleve</th>
-                        <th class="px-5 py-3">Matiere</th>
+                        <th class="px-5 py-3">Élève</th>
+                        <th class="px-5 py-3">Matière</th>
                         <th class="px-5 py-3">Type</th>
                         <th class="px-5 py-3">Trim.</th>
                         <th class="px-5 py-3">Note</th>
@@ -77,8 +77,8 @@
                     </tr>
                     <tr th:each="n : ${notes}">
                         <td class="px-5 py-3 font-medium"
-                            th:text="${n.eleve != null ? n.eleve.prenom + ' ' + n.eleve.nom : '?'}">Eleve</td>
-                        <td class="px-5 py-3" th:text="${n.matiere != null ? n.matiere.nom : '?'}">Matiere</td>
+                            th:text="${n.eleve != null ? n.eleve.prenom + ' ' + n.eleve.nom : '?'}">Élève</td>
+                        <td class="px-5 py-3" th:text="${n.matiere != null ? n.matiere.nom : '?'}">Matière</td>
                         <td class="px-5 py-3 text-gray-500" th:text="${n.type}">Type</td>
                         <td class="px-5 py-3" th:text="${n.trimestre}">1</td>
                         <td class="px-5 py-3 font-bold text-blue-900" th:text="${n.valeur} + '/20'">--</td>
@@ -105,12 +105,12 @@
                 <div class="p-md" th:each="n : ${notes}">
                     <div class="flex justify-between items-start mb-xs">
                         <p class="font-medium text-sm"
-                            th:text="${n.eleve != null ? n.eleve.prenom + ' ' + n.eleve.nom : '?'}">Eleve</p>
+                            th:text="${n.eleve != null ? n.eleve.prenom + ' ' + n.eleve.nom : '?'}">Élève</p>
                         <span class="font-bold text-blue-900 text-sm shrink-0" th:text="${n.valeur} + '/20'">--</span>
                     </div>
                     <p class="text-xs text-gray-500 mb-sm"
                         th:text="(${n.matiere != null ? n.matiere.nom : '?'}) + ' — ' + ${n.type} + ' — Trim. ' + ${n.trimestre} + (${n.dateEvaluation != null} ? ' — ' + ${#temporals.format(n.dateEvaluation, 'dd/MM/yyyy')} : '')">
-                        Details</p>
+                        Détails</p>
                     <div class="flex items-center justify-between">
                         <span class="px-2 py-0.5 rounded-full text-xs font-medium"
                             th:classappend="${n.statut == 'PUBLIE'} ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-600'"
@@ -135,7 +135,7 @@
             </div>
             <form class="space-y-3" method="post" th:action="@{/notes}">
                 <div>
-                    <label class="text-xs text-gray-500 block mb-1">Eleve</label>
+                    <label class="text-xs text-gray-500 block mb-1">Élève</label>
                     <select class="w-full p-2 border border-gray-300 rounded-lg" name="eleveId" required="required">
                         <option th:each="e : ${eleves}"
                             th:text="${e.nom} + ' ' + ${e.prenom} + ' (' + ${e.matricule} + ')'" th:value="${e.id}">
@@ -143,7 +143,7 @@
                     </select>
                 </div>
                 <div>
-                    <label class="text-xs text-gray-500 block mb-1">Matiere</label>
+                    <label class="text-xs text-gray-500 block mb-1">Matière</label>
                     <select id="matiere-select-notes" class="w-full p-2 border border-gray-300 rounded-lg" name="matiereId" required="required">
                         <option th:each="m : ${matieres}"
                             th:attr="data-coefficient=${m.coefficient != null ? m.coefficient : 1}"

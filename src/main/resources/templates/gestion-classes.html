@@ -61,7 +61,7 @@ Titulaire :
 </a>
 <div>
 <h1 class="text-xl font-bold text-blue-900">Gestion des Classes</h1>
-<p class="text-gray-500 text-sm">Creer, modifier ou supprimer les classes de l'etablissement.</p>
+<p class="text-gray-500 text-sm">Créer, modifier ou supprimer les classes de l'établissement.</p>
 </div>
 </div>
 <a class="bg-blue-900 text-white px-4 py-2 rounded-lg font-medium flex items-center gap-2" th:href="@{/gestion-classes/nouveau}">
@@ -77,7 +77,7 @@ Titulaire :
 <div class="bg-white border border-gray-200 rounded-xl overflow-hidden">
 <table class="w-full text-left text-sm">
 <thead class="bg-gray-50 text-gray-500 uppercase text-xs">
-<tr><th class="px-5 py-3">Nom</th><th class="px-5 py-3">Niveau</th><th class="px-5 py-3">Annee scolaire</th><th class="px-5 py-3">Professeur Titulaire</th><th class="px-5 py-3 text-right">Actions</th></tr>
+<tr><th class="px-5 py-3">Nom</th><th class="px-5 py-3">Niveau</th><th class="px-5 py-3">Année scolaire</th><th class="px-5 py-3">Professeur Titulaire</th><th class="px-5 py-3 text-right">Actions</th></tr>
 </thead>
 <tbody class="divide-y divide-gray-100">
 <tr th:if="${classes.isEmpty()}">
@@ -86,7 +86,7 @@ Titulaire :
 <tr class="ligne-classe" th:data-annee="${c.anneeScolaire}" th:data-capacite="${c.capacite}" th:data-id="${c.id}" th:data-niveau="${c.niveau}" th:data-nom="${c.nom}" th:data-notes="${c.notes}" th:data-salle="${c.salle}" th:data-titulaire="${c.professeurTitulaireId}" th:each="c : ${classes}">
 <td class="px-5 py-3 font-medium" th:text="${c.nom}">Nom</td>
 <td class="px-5 py-3 text-gray-500" th:text="${c.niveau}">Niveau</td>
-<td class="px-5 py-3 text-gray-500" th:text="${c.anneeScolaire}">Annee</td>
+<td class="px-5 py-3 text-gray-500" th:text="${c.anneeScolaire}">Année</td>
 <td class="px-5 py-3 text-gray-500">
 <span th:each="e : ${enseignants}" th:if="${c.professeurTitulaireId != null and c.professeurTitulaireId == e.id}" th:text="${e.prenom} + ' ' + ${e.nom}">--</span>
 <span th:if="${c.professeurTitulaireId == null}">--</span>
@@ -131,7 +131,7 @@ Titulaire :
 <input class="hidden w-full p-2 border border-gray-300 rounded-lg mt-1" id="input-niveau-autre" placeholder="Precisez le niveau" type="text"/>
 </div>
 <div>
-<label class="text-xs text-gray-500 block mb-1">Annee scolaire</label>
+<label class="text-xs text-gray-500 block mb-1">Année scolaire</label>
 <input class="w-full p-2 border border-gray-300 rounded-lg" id="input-annee" name="anneeScolaire" placeholder="2025-2026" type="text"/>
 </div>
 <div>

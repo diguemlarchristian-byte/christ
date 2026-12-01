@@ -69,7 +69,7 @@
 <span class="material-symbols-outlined">dashboard</span><span class="font-label-md text-label-md">Tableau de bord</span>
 </a>
 <a class="flex items-center gap-md px-md py-sm rounded-lg text-on-tertiary-container hover:text-white hover:bg-tertiary-container/50 transition-colors" th:href="@{/surveillant/presences}">
-<span class="material-symbols-outlined">event_available</span><span class="font-label-md text-label-md">Presences</span>
+<span class="material-symbols-outlined">event_available</span><span class="font-label-md text-label-md">Présences</span>
 </a>
 <a class="flex items-center gap-md px-md py-sm rounded-lg text-on-tertiary-container hover:text-white hover:bg-tertiary-container/50 transition-colors" th:href="@{/surveillant/scan}">
 <span class="material-symbols-outlined">qr_code_scanner</span><span class="font-label-md text-label-md">Scanner QR</span>
@@ -93,7 +93,7 @@
 <span class="material-symbols-outlined">dashboard</span><span class="font-label-md text-label-md">Tableau de bord</span>
 </a>
 <a class="flex items-center gap-md px-md py-sm rounded-lg text-on-tertiary-container hover:text-white hover:bg-tertiary-container/50 transition-colors" th:href="@{/tableau-enseignant/eleves}">
-<span class="material-symbols-outlined">group</span><span class="font-label-md text-label-md">Eleves</span>
+<span class="material-symbols-outlined">group</span><span class="font-label-md text-label-md">Élèves</span>
 </a>
 <a class="flex items-center gap-md px-md py-sm rounded-lg border-l-4 border-primary-fixed bg-tertiary-container text-white font-bold" th:href="@{/surveillance}">
 <span class="material-symbols-outlined">fact_check</span><span class="font-label-md text-label-md">Surveillance</span>
@@ -116,7 +116,7 @@
 </nav>
 <div class="px-sm mt-auto space-y-1 pt-md border-t border-tertiary-container/50">
 <a class="flex items-center gap-md px-md py-sm rounded-lg text-on-tertiary-container hover:text-white hover:bg-tertiary-container/50 transition-colors" href="#" onclick="document.getElementById('logout-form').submit(); return false;">
-<span class="material-symbols-outlined">logout</span><span class="font-label-md text-label-md">Deconnexion</span>
+<span class="material-symbols-outlined">logout</span><span class="font-label-md text-label-md">Déconnexion</span>
 </a>
 <form id="logout-form" method="post" th:action="@{/logout}" style="display:none"></form>
 </div>
@@ -141,7 +141,7 @@
 
 <div class="p-lg max-w-container-max mx-auto w-full">
 <div class="mb-lg">
-<p class="text-on-surface-variant font-body-md mb-xs">Formulaire de gestion des presences pour l'annee scolaire en cours.</p>
+<p class="text-on-surface-variant font-body-md mb-xs">Formulaire de gestion des presences pour l'année scolaire en cours.</p>
 <div class="h-1 w-24 bg-primary-container rounded-full"></div>
 </div>
 
@@ -156,11 +156,11 @@
 <section class="bg-surface-container-lowest p-lg border border-outline-variant rounded-xl shadow-sm">
 <div class="flex items-center gap-sm mb-lg border-b border-outline-variant pb-md">
 <span class="material-symbols-outlined text-primary">person_search</span>
-<h3 class="font-headline-sm text-headline-sm text-primary">Informations de l'Eleve</h3>
+<h3 class="font-headline-sm text-headline-sm text-primary">Informations de l'Élève</h3>
 </div>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
 <div class="space-y-xs relative">
-<label class="block text-label-sm text-on-surface-variant">Rechercher un eleve *</label>
+<label class="block text-label-sm text-on-surface-variant">Rechercher un élève *</label>
 <input autocomplete="off" class="input-pill text-body-md" id="recherche-eleve" placeholder="Entrez le nom ou matricule..." type="text"/>
 <input id="input-eleve-id" name="eleveId" required="required" type="hidden"/>
 <div class="absolute z-20 mt-1 w-full bg-white border border-outline-variant rounded-xl shadow-lg max-h-64 overflow-y-auto hidden" id="resultats-eleves">
@@ -201,7 +201,7 @@
 <section class="bg-surface-container-lowest p-lg border border-outline-variant rounded-xl shadow-sm">
 <div class="flex items-center gap-sm mb-lg border-b border-outline-variant pb-md">
 <span class="material-symbols-outlined text-primary">calendar_today</span>
-<h3 class="font-headline-sm text-headline-sm text-primary">Details de l'Absence</h3>
+<h3 class="font-headline-sm text-headline-sm text-primary">Détails de l'Absence</h3>
 </div>
 <div class="space-y-lg">
 <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
@@ -210,7 +210,7 @@
 <input class="input-pill text-body-md" name="date" required="required" type="date"/>
 </div>
 <div class="space-y-xs">
-<label class="block text-label-sm text-on-surface-variant">Categorie *</label>
+<label class="block text-label-sm text-on-surface-variant">Catégorie *</label>
 <input id="input-est-justifiee" name="estJustifiee" type="hidden" value="true"/>
 <div class="flex gap-sm">
 <button class="categorie-pill selectionne flex-1 py-3 px-4 rounded-full border border-outline-variant font-label-md text-label-md transition-all" data-valeur="true" type="button">Justifiee</button>
@@ -219,7 +219,7 @@
 </div>
 </div>
 <div class="space-y-xs">
-<label class="block text-label-sm text-on-surface-variant">Periode de l'absence *</label>
+<label class="block text-label-sm text-on-surface-variant">Période de l'absence *</label>
 <input id="input-periode" name="periode" type="hidden" value="Matin"/>
 <div class="grid grid-cols-2 md:grid-cols-4 gap-sm">
 <button class="periode-card selectionne flex flex-col items-center justify-center p-md rounded-xl border border-outline-variant transition-all" data-valeur="Matin" type="button">

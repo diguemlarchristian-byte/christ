@@ -47,7 +47,7 @@
 
 <div th:if="${pasDeCompte}" class="p-xl text-center text-on-surface-variant">
 <span class="material-symbols-outlined text-[48px] text-outline mb-md">person_off</span>
-<p class="font-body-lg text-body-lg">Aucun dossier eleve n'est associe a ce compte. Contactez le secretariat.</p>
+<p class="font-body-lg text-body-lg">Aucun dossier élève n'est associe a ce compte. Contactez le secretariat.</p>
 </div>
 
 <div th:if="${pasDeCompte == null or pasDeCompte == false}">
@@ -55,7 +55,7 @@
 <aside class="flex w-sidebar-width h-full fixed left-0 top-0 bg-tertiary flex-col py-lg border-r border-outline-variant z-50 -translate-x-full md:translate-x-0 transition-transform duration-200" id="menu-eleve">
 <div class="px-lg mb-xl">
 <h1 class="font-headline-md text-headline-md font-bold text-on-tertiary">EduSystem Pro</h1>
-<p class="font-label-sm text-label-sm text-on-tertiary-container uppercase tracking-widest mt-xs">Portail Eleve</p>
+<p class="font-label-sm text-label-sm text-on-tertiary-container uppercase tracking-widest mt-xs">Portail Élève</p>
 </div>
 <nav class="flex-1 space-y-base">
 <a class="flex items-center px-lg py-md text-on-tertiary-container hover:text-on-tertiary hover:bg-tertiary-container transition-colors duration-200" th:href="@{/portail}">
@@ -93,7 +93,7 @@
 <span class="material-symbols-outlined">person</span>
 </div>
 <div class="flex-1 min-w-0">
-<p class="font-label-md text-label-md text-on-tertiary truncate" th:if="${eleve != null}" th:text="${eleve.prenom} + ' ' + ${eleve.nom}">Eleve</p>
+<p class="font-label-md text-label-md text-on-tertiary truncate" th:if="${eleve != null}" th:text="${eleve.prenom} + ' ' + ${eleve.nom}">Élève</p>
 <p class="font-label-sm text-label-sm text-on-tertiary-container truncate" th:if="${eleve != null and eleve.classe != null}" th:text="${eleve.classe.nom}">Classe</p>
 </div>
 </div>
@@ -150,7 +150,7 @@
 <div class="min-w-0 flex-1">
 <h2 class="font-label-md text-label-md text-on-surface truncate" th:text="${contactActif != null ? contactActif.nom : correspondantActif}">Nom</h2>
 <p class="text-[11px] text-on-surface-variant truncate" th:if="${contactActif != null and contactActif.role == 'Secretariat'}">Secrétariat</p>
-<p class="text-[11px] text-on-surface-variant truncate" th:if="${contactActif != null and contactActif.role == 'Enseignant' and !#lists.isEmpty(contactActif.matieres)}" th:text="${T(java.lang.String).join(', ', contactActif.matieres)}">Matieres</p>
+<p class="text-[11px] text-on-surface-variant truncate" th:if="${contactActif != null and contactActif.role == 'Enseignant' and !#lists.isEmpty(contactActif.matieres)}" th:text="${T(java.lang.String).join(', ', contactActif.matieres)}">Matières</p>
 </div>
 </header>
 
@@ -281,7 +281,7 @@
 <div>
 <h2 class="font-label-md text-label-md text-on-surface" th:text="${contactActif != null ? contactActif.nom : correspondantActif}">Nom</h2>
 <p class="text-[11px] text-on-surface-variant" th:if="${contactActif != null and contactActif.role == 'Secretariat'}">Secretariat</p>
-<p class="text-[11px] text-on-surface-variant" th:if="${contactActif != null and contactActif.role == 'Enseignant' and !#lists.isEmpty(contactActif.matieres)}" th:text="${T(java.lang.String).join(', ', contactActif.matieres)}">Matieres</p>
+<p class="text-[11px] text-on-surface-variant" th:if="${contactActif != null and contactActif.role == 'Enseignant' and !#lists.isEmpty(contactActif.matieres)}" th:text="${T(java.lang.String).join(', ', contactActif.matieres)}">Matières</p>
 </div>
 </div>
 </div>
@@ -376,7 +376,7 @@
 <span class="material-symbols-outlined text-[48px] text-on-secondary-container" th:text="${contactActif != null and contactActif.role == 'Secretariat'} ? 'account_balance' : 'person'">person</span>
 </div>
 <h3 class="font-headline-sm text-headline-sm text-on-surface" th:text="${contactActif != null ? contactActif.nom : correspondantActif}">Nom</h3>
-<p class="text-label-sm text-on-surface-variant uppercase tracking-tighter" th:text="${contactActif != null and contactActif.role == 'Secretariat' ? 'Etablissement' : (contactActif != null ? contactActif.role : '')}">Role</p>
+<p class="text-label-sm text-on-surface-variant uppercase tracking-tighter" th:text="${contactActif != null and contactActif.role == 'Secretariat' ? 'Établissement' : (contactActif != null ? contactActif.role : '')}">Role</p>
 </div>
 <div class="space-y-xl flex-1 overflow-y-auto">
 <div>

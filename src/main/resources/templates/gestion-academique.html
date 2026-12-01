@@ -75,7 +75,7 @@
 <button class="flex-1 py-2 rounded-lg font-label-md text-label-md text-on-surface-variant" id="tab-matieres-mobile" onclick="switchTabMobile('matieres')" type="button">Matières</button>
 </div>
 
-<a class="flex items-center gap-xs text-primary font-label-md text-sm px-xs" th:href="@{/secretariat}"><span class="material-symbols-outlined text-[18px]">group</span> Eleves</a>
+<a class="flex items-center gap-xs text-primary font-label-md text-sm px-xs" th:href="@{/secretariat}"><span class="material-symbols-outlined text-[18px]">group</span> Élèves</a>
 <a class="flex items-center gap-xs text-primary font-label-md text-sm px-xs -mt-sm" th:href="@{/notes/saisie}"><span class="material-symbols-outlined text-[18px]">grading</span> Saisie des notes</a>
 <a class="flex items-center gap-xs text-primary font-label-md text-sm px-xs -mt-sm" th:href="@{/bulletins/options}"><span class="material-symbols-outlined text-[18px]">description</span> Bulletins</a>
 <a class="flex items-center gap-xs text-primary font-label-md text-sm px-xs -mt-sm" th:href="@{/examens}"><span class="material-symbols-outlined text-[18px]">quiz</span> Examens</a>
@@ -190,7 +190,7 @@ Aucune matière enregistrée. Cliquez sur « Nouvelle » pour commencer.
 <div class="flex items-center flex-1 max-w-xl">
 <div class="relative w-full">
 <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
-<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg py-2 pl-10 pr-4 font-body-md text-body-md focus:ring-2 focus:ring-primary focus:border-primary transition-all outline-none" id="recherche-academique" placeholder="Rechercher une classe ou une matiere..." type="text"/>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg py-2 pl-10 pr-4 font-body-md text-body-md focus:ring-2 focus:ring-primary focus:border-primary transition-all outline-none" id="recherche-academique" placeholder="Rechercher une classe ou une matière..." type="text"/>
 </div>
 </div>
 <div class="flex items-center gap-md ml-lg">
@@ -221,21 +221,21 @@ Aucune matière enregistrée. Cliquez sur « Nouvelle » pour commencer.
 <nav class="flex items-center gap-xs font-label-sm text-label-sm text-on-surface-variant mb-xs">
 <span>EduSystem Pro</span>
 <span class="material-symbols-outlined text-[14px]">chevron_right</span>
-<span class="text-primary font-semibold">Gestion Academique</span>
+<span class="text-primary font-semibold">Gestion Académique</span>
 </nav>
-<h2 class="font-headline-lg text-headline-lg text-on-surface">Gestion Academique</h2>
-<p class="font-body-lg text-body-lg text-on-surface-variant">Organisez les classes et le programme scolaire de l'etablissement.</p>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Gestion Académique</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Organisez les classes et le programme scolaire de l'établissement.</p>
 </div>
 
 <!-- Onglets -->
 <div class="flex items-center justify-between border-b border-outline-variant mb-xl">
 <div class="flex">
 <button class="px-lg py-md font-label-md text-label-md text-primary active-tab border-primary transition-all" id="tab-classes" onclick="switchTab('classes')" type="button">Classes</button>
-<button class="px-lg py-md font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all" id="tab-matieres" onclick="switchTab('matieres')" type="button">Matieres</button>
+<button class="px-lg py-md font-label-md text-label-md text-on-surface-variant hover:text-on-surface transition-all" id="tab-matieres" onclick="switchTab('matieres')" type="button">Matières</button>
 </div>
 <div class="flex items-center">
 <a class="px-lg py-md font-label-md text-label-md text-on-surface-variant hover:text-primary transition-all flex items-center gap-xs" th:href="@{/secretariat}">
-<span class="material-symbols-outlined text-[18px]">group</span> Eleves
+<span class="material-symbols-outlined text-[18px]">group</span> Élèves
 </a>
 <a class="px-lg py-md font-label-md text-label-md text-on-surface-variant hover:text-primary transition-all flex items-center gap-xs" th:href="@{/notes/saisie}">
 <span class="material-symbols-outlined text-[18px]">grading</span> Notes
@@ -262,7 +262,7 @@ Aucune matière enregistrée. Cliquez sur « Nouvelle » pour commencer.
 <div id="content-classes">
 <div class="flex justify-between items-center mb-lg">
 <div class="flex items-center gap-md">
-<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Apercu des sections</span>
+<span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Aperçu des sections</span>
 <span class="px-sm py-xs bg-secondary-container text-on-secondary-container rounded-full font-label-sm text-label-sm" th:text="${nbClasses} + ' classe(s) active(s)'">0 classe(s)</span>
 </div>
 <a class="bg-primary text-on-primary px-lg py-sm rounded-lg flex items-center gap-sm font-label-md text-label-md hover:opacity-90 transition-opacity" th:href="@{/gestion-classes/nouveau}">
@@ -300,8 +300,8 @@ Aucune matière enregistrée. Cliquez sur « Nouvelle » pour commencer.
 <div class="flex items-center gap-sm text-body-md">
 <span class="material-symbols-outlined text-primary text-[18px]">group</span>
 <span class="text-on-surface-variant">Effectif :</span>
-<span class="font-medium" th:if="${row.classe.capacite != null}" th:text="${row.effectif} + ' / ' + ${row.classe.capacite} + ' eleves'">0 / 0</span>
-<span class="font-medium" th:if="${row.classe.capacite == null}" th:text="${row.effectif} + ' eleve(s)'">0 eleve(s)</span>
+<span class="font-medium" th:if="${row.classe.capacite != null}" th:text="${row.effectif} + ' / ' + ${row.classe.capacite} + ' élèves'">0 / 0</span>
+<span class="font-medium" th:if="${row.classe.capacite == null}" th:text="${row.effectif} + ' élève(s)'">0 élève(s)</span>
 </div>
 <div class="flex items-center gap-sm text-body-md" th:if="${row.classe.salle != null and !row.classe.salle.isEmpty()}">
 <span class="material-symbols-outlined text-primary text-[18px]">meeting_room</span>
@@ -311,7 +311,7 @@ Aucune matière enregistrée. Cliquez sur « Nouvelle » pour commencer.
 </div>
 <div class="mt-lg pt-md border-t border-outline-variant">
 <a class="text-primary font-label-md text-label-md flex items-center gap-xs hover:underline" th:href="@{/gestion-classes/{id}/affectation(id=${row.classe.id})}">
-<span class="material-symbols-outlined text-[18px]">group_add</span> Affecter des eleves
+<span class="material-symbols-outlined text-[18px]">group_add</span> Affecter des élèves
 </a>
 </div>
 </div>
@@ -327,14 +327,14 @@ Aucune classe creee pour l'instant. Cliquez sur « Nouvelle Classe » pour comme
 <div class="flex justify-between items-center mb-lg">
 <div class="flex items-center gap-md">
 <span class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider">Catalogue des cours</span>
-<span class="px-sm py-xs bg-tertiary-fixed text-tertiary rounded-full font-label-sm text-label-sm" th:text="${nbMatieres} + ' matiere(s) enregistree(s)'">0 matiere(s)</span>
+<span class="px-sm py-xs bg-tertiary-fixed text-tertiary rounded-full font-label-sm text-label-sm" th:text="${nbMatieres} + ' matière(s) enregistree(s)'">0 matière(s)</span>
 </div>
 <div class="flex items-center gap-sm">
 <a class="border border-outline text-primary px-lg py-sm rounded-lg flex items-center gap-sm font-label-md text-label-md hover:bg-surface-container transition-colors" th:href="@{/matieres}">
 <span class="material-symbols-outlined text-[18px]">upload_file</span> Import en masse
 </a>
 <button class="bg-primary text-on-primary px-lg py-sm rounded-lg flex items-center gap-sm font-label-md text-label-md hover:opacity-90 transition-opacity" onclick="document.getElementById('modal-matiere').classList.remove('hidden')" type="button">
-<span class="material-symbols-outlined text-[18px]">library_add</span> Nouvelle Matiere
+<span class="material-symbols-outlined text-[18px]">library_add</span> Nouvelle Matière
 </button>
 </div>
 </div>
@@ -343,7 +343,7 @@ Aucune classe creee pour l'instant. Cliquez sur « Nouvelle Classe » pour comme
 <table class="w-full text-left border-collapse">
 <thead>
 <tr class="bg-surface-container-low border-b border-outline-variant">
-<th class="px-lg py-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Matiere</th>
+<th class="px-lg py-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Matière</th>
 <th class="px-lg py-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Pole</th>
 <th class="px-lg py-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Coefficient</th>
 <th class="px-lg py-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Enseignants</th>
@@ -382,9 +382,9 @@ Aucune classe creee pour l'instant. Cliquez sur « Nouvelle Classe » pour comme
 </table>
 </div>
 <div class="bg-surface-container-lowest border border-dashed border-outline-variant rounded-xl p-xl text-center text-on-surface-variant" th:if="${nbMatieres == 0}">
-Aucune matiere enregistree pour l'instant. Cliquez sur « Nouvelle Matiere » pour commencer.
+Aucune matière enregistree pour l'instant. Cliquez sur « Nouvelle Matière » pour commencer.
 </div>
-<p class="hidden text-center text-on-surface-variant py-xl font-body-md text-body-md" id="aucun-resultat-matieres">Aucune matiere ne correspond a votre recherche.</p>
+<p class="hidden text-center text-on-surface-variant py-xl font-body-md text-body-md" id="aucun-resultat-matieres">Aucune matière ne correspond a votre recherche.</p>
 </div>
 </main>
 </div>
@@ -406,7 +406,7 @@ Aucune matiere enregistree pour l'instant. Cliquez sur « Nouvelle Matiere » po
 <input class="w-full p-2 border border-outline-variant rounded-lg" id="input-niveau-classe" name="niveau" placeholder="Ex : 6eme, Terminale..." type="text"/>
 </div>
 <div>
-<label class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Annee scolaire</label>
+<label class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Année scolaire</label>
 <input class="w-full p-2 border border-outline-variant rounded-lg" id="input-annee-classe" name="anneeScolaire" placeholder="2025-2026" type="text"/>
 </div>
 <div>
@@ -449,7 +449,7 @@ Aucune matiere enregistree pour l'instant. Cliquez sur « Nouvelle Matiere » po
 <div class="hidden fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-lg" id="modal-matiere">
 <div class="bg-surface-container-lowest rounded-xl p-xl max-w-md w-full">
 <div class="flex justify-between items-center mb-lg">
-<h3 class="font-headline-sm text-headline-sm" id="modal-titre-matiere">Nouvelle Matiere</h3>
+<h3 class="font-headline-sm text-headline-sm" id="modal-titre-matiere">Nouvelle Matière</h3>
 <button onclick="fermerModalMatiere()" type="button"><span class="material-symbols-outlined">close</span></button>
 </div>
 <form class="space-y-3" id="form-matiere" method="post" th:action="@{/matieres}">

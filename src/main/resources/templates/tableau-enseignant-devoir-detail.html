@@ -16,7 +16,7 @@
 <a class="text-gray-500" href="/tableau-enseignant/devoirs"><span class="material-symbols-outlined">arrow_back</span></a>
 <div>
 <h1 class="text-xl font-bold text-blue-900" th:text="${devoir.titre}">Devoir</h1>
-<p class="text-sm text-gray-500" th:text="(${devoir.classe != null ? devoir.classe.nom : '?'}) + (${devoir.matiere != null} ? ' • ' + devoir.matiere.nom : '') + ' • Echeance ' + ${#temporals.format(devoir.dateEcheance, 'dd/MM/yyyy')}">Details</p>
+<p class="text-sm text-gray-500" th:text="(${devoir.classe != null ? devoir.classe.nom : '?'}) + (${devoir.matiere != null} ? ' • ' + devoir.matiere.nom : '') + ' • Echeance ' + ${#temporals.format(devoir.dateEcheance, 'dd/MM/yyyy')}">Détails</p>
 </div>
 </header>
 
@@ -35,14 +35,14 @@
 
 <div class="bg-white border border-gray-200 rounded-xl overflow-hidden">
 <div class="p-4 border-b border-gray-200">
-<h3 class="font-bold text-blue-900">Suivi des eleves</h3>
+<h3 class="font-bold text-blue-900">Suivi des élèves</h3>
 </div>
-<p class="text-center text-gray-500 py-8" th:if="${#lists.isEmpty(soumissions)}">Aucun eleve rattache a cette classe.</p>
+<p class="text-center text-gray-500 py-8" th:if="${#lists.isEmpty(soumissions)}">Aucun élève rattache a cette classe.</p>
 <div class="divide-y divide-gray-200" th:if="${!#lists.isEmpty(soumissions)}">
 <div class="p-4" th:each="s : ${soumissions}">
 <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
 <div>
-<p class="font-medium text-gray-900" th:text="${s.eleve.prenom} + ' ' + ${s.eleve.nom}">Eleve</p>
+<p class="font-medium text-gray-900" th:text="${s.eleve.prenom} + ' ' + ${s.eleve.nom}">Élève</p>
 <div class="flex items-center gap-2 mt-1">
 <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase"
       th:classappend="${s.statut == 'TERMINE'} ? 'bg-green-100 text-green-800' : (${s.statut == 'EN_COURS'} ? 'bg-blue-100 text-blue-800' : 'bg-gray-100 text-gray-600')"

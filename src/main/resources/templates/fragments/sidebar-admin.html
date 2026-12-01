@@ -23,11 +23,11 @@
 <div class="mt-auto px-lg border-t border-tertiary-container/30 pt-lg space-y-xs">
 <a class="flex items-center py-sm gap-md text-on-tertiary-container hover:text-on-tertiary transition-colors duration-200" th:if="${utilisateurConnecte != null and utilisateurConnecte.role == 'ADMIN'}" href="/parametres">
 <span class="material-symbols-outlined">settings</span>
-<span class="font-label-md text-label-md">Parametres</span>
+<span class="font-label-md text-label-md">Paramètres</span>
 </a>
 <a class="flex items-center py-sm gap-md text-on-tertiary-container hover:text-on-tertiary transition-colors duration-200" href="#" onclick="document.getElementById('logout-form').submit(); return false;">
 <span class="material-symbols-outlined">logout</span>
-<span class="font-label-md text-label-md">Deconnexion</span>
+<span class="font-label-md text-label-md">Déconnexion</span>
 </a>
 <form id="logout-form" method="post" th:action="@{/logout}" style="display:none"></form>
 </div>

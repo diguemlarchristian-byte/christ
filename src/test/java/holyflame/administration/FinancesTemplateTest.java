@@ -91,9 +91,9 @@ class FinancesTemplateTest {
 
         String html = moteur().process("finances", ctx);
 
-        assertTrue(html.contains("Recouvrement de la scolarite"), "le bloc recouvrement doit etre rendu");
+        assertTrue(html.contains("Recouvrement de la scolarité"), "le bloc recouvrement doit etre rendu");
         assertTrue(html.contains("87"), "le nombre d'eleves a jour est affiche");
-        assertTrue(html.contains("Eleves en attente"), "le nombre d'eleves en retard est affiche");
+        assertTrue(html.contains("Élèves en attente"), "le nombre d'eleves en retard est affiche");
         assertTrue(html.contains("Reste a encaisser"), "le montant restant a encaisser est affiche");
     }
 }

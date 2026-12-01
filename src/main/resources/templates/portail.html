@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>EduSystem Pro - Portail Eleve</title>
+<title>EduSystem Pro - Portail Élève</title>
 <link rel="stylesheet" href="/css/fonts.css">
 <script src="/js/tailwind.js"></script>
 <script id="tailwind-config" th:inline="javascript">
@@ -43,7 +43,7 @@
 <aside class="flex w-sidebar-width h-full fixed left-0 top-0 bg-tertiary flex-col py-lg border-r border-outline-variant z-50 -translate-x-full md:translate-x-0 transition-transform duration-200" id="menu-eleve">
 <div class="px-lg mb-xl">
 <h1 class="font-headline-md text-headline-md font-bold text-on-tertiary">EduSystem Pro</h1>
-<p class="font-label-sm text-label-sm text-on-tertiary-container uppercase tracking-widest mt-xs">Portail Eleve</p>
+<p class="font-label-sm text-label-sm text-on-tertiary-container uppercase tracking-widest mt-xs">Portail Élève</p>
 </div>
 <nav class="flex-1 space-y-base">
 <a class="flex items-center px-lg py-md text-on-primary-container border-l-4 border-primary bg-primary-container/10 transition-colors duration-200" th:href="@{/portail}">
@@ -81,7 +81,7 @@
 <span class="material-symbols-outlined">person</span>
 </div>
 <div class="flex-1 min-w-0">
-<p class="font-label-md text-label-md text-on-tertiary truncate" th:if="${eleve != null}" th:text="${eleve.prenom} + ' ' + ${eleve.nom}">Eleve</p>
+<p class="font-label-md text-label-md text-on-tertiary truncate" th:if="${eleve != null}" th:text="${eleve.prenom} + ' ' + ${eleve.nom}">Élève</p>
 <p class="font-label-sm text-label-sm text-on-tertiary-container truncate" th:if="${eleve != null and eleve.classe != null}" th:text="${eleve.classe.nom}">Classe</p>
 </div>
 </div>
@@ -108,7 +108,7 @@
 <span class="material-symbols-outlined">notifications</span>
 </button>
 <div class="h-8 w-[1px] bg-outline-variant"></div>
-<span class="font-label-md text-label-md text-primary" th:if="${eleve != null}" th:text="${eleve.prenom} + ' ' + ${eleve.nom}">Eleve</span>
+<span class="font-label-md text-label-md text-primary" th:if="${eleve != null}" th:text="${eleve.prenom} + ' ' + ${eleve.nom}">Élève</span>
 </div>
 </header>
 
@@ -116,7 +116,7 @@
 
 <div th:if="${pasDeCompte}" class="bg-surface-container-lowest border border-outline-variant rounded-xl p-xl text-center text-on-surface-variant">
 <span class="material-symbols-outlined text-[48px] text-outline mb-md">person_off</span>
-<p class="font-body-lg text-body-lg">Aucun dossier eleve n'est associe a ce compte. Contactez le secretariat.</p>
+<p class="font-body-lg text-body-lg">Aucun dossier élève n'est associe a ce compte. Contactez le secretariat.</p>
 </div>
 
 <div th:if="${pasDeCompte == null or pasDeCompte == false}">
@@ -124,7 +124,7 @@
 <section class="flex flex-col md:flex-row justify-between items-start md:items-end gap-md mb-lg">
 <div>
 <h2 class="font-headline-lg text-headline-lg text-primary" th:text="'Bonjour, ' + ${eleve.prenom} + '.'">Bonjour</h2>
-<p class="font-body-lg text-body-lg text-secondary" th:text="${examensSemaine > 0} ? ('Vous avez ' + ${examensSemaine} + ' evaluation(s) prevue(s) cette semaine.') : 'Aucune evaluation prevue cette semaine.'">Resume</p>
+<p class="font-body-lg text-body-lg text-secondary" th:text="${examensSemaine > 0} ? ('Vous avez ' + ${examensSemaine} + ' evaluation(s) prevue(s) cette semaine.') : 'Aucune evaluation prevue cette semaine.'">Résumé</p>
 </div>
 <div class="flex gap-sm">
 <div class="bg-surface-container-highest px-md py-sm rounded-lg flex items-center gap-sm">
@@ -157,7 +157,7 @@
 <div class="space-y-md" th:if="${!#lists.isEmpty(creneauxAujourdhui)}">
 <div class="bg-surface-container-lowest p-sm rounded border border-outline-variant" th:each="c : ${creneauxAujourdhui}">
 <p class="font-label-sm text-label-sm text-secondary mb-xs" th:text="${c.heureDebut} + ' - ' + ${c.heureFin}">Heure</p>
-<h4 class="font-label-md text-label-md text-primary" th:text="${c.matiere != null ? c.matiere.nom : '?'}">Matiere</h4>
+<h4 class="font-label-md text-label-md text-primary" th:text="${c.matiere != null ? c.matiere.nom : '?'}">Matière</h4>
 <p class="font-body-md text-body-md text-secondary" th:text="(${c.salle != null ? c.salle + ' ' : ''}) + (${c.enseignantNom != null ? '• ' + c.enseignantNom : ''})">Salle</p>
 </div>
 </div>
@@ -168,7 +168,7 @@
 <div class="col-span-12 lg:col-span-8 bento-card flex flex-col">
 <div class="p-md border-b border-outline-variant flex justify-between items-center bg-surface-container-low/30">
 <h3 class="font-headline-sm text-headline-sm flex items-center gap-xs">
-<span class="material-symbols-outlined text-primary">trending_up</span> Progression academique
+<span class="material-symbols-outlined text-primary">trending_up</span> Progression académique
 </h3>
 <span class="bg-primary-container text-white px-md py-xs rounded-full font-label-sm text-label-sm" th:text="'Moyenne : ' + ${moyenneGenerale} + '/20'">Moyenne</span>
 </div>
@@ -213,7 +213,7 @@
 <table class="w-full text-left border-collapse">
 <thead>
 <tr class="bg-surface-container-low border-b border-outline-variant">
-<th class="px-lg py-sm font-label-sm text-label-sm text-secondary uppercase tracking-wider">Matiere</th>
+<th class="px-lg py-sm font-label-sm text-label-sm text-secondary uppercase tracking-wider">Matière</th>
 <th class="px-lg py-sm font-label-sm text-label-sm text-secondary uppercase tracking-wider">Type</th>
 <th class="px-lg py-sm font-label-sm text-label-sm text-secondary uppercase tracking-wider">Date</th>
 <th class="px-lg py-sm font-label-sm text-label-sm text-secondary uppercase tracking-wider text-right">Note</th>
@@ -221,7 +221,7 @@
 </thead>
 <tbody class="divide-y divide-outline-variant">
 <tr th:each="n : ${notesRecentes}">
-<td class="px-lg py-md font-label-md text-label-md text-primary" th:text="${n.matiere != null ? n.matiere.nom : '?'}">Matiere</td>
+<td class="px-lg py-md font-label-md text-label-md text-primary" th:text="${n.matiere != null ? n.matiere.nom : '?'}">Matière</td>
 <td class="px-lg py-md font-body-md text-body-md text-secondary" th:text="${n.titre != null and !#strings.isEmpty(n.titre) ? n.titre : n.type}">Type</td>
 <td class="px-lg py-md font-body-md text-body-md text-secondary" th:text="${n.dateEvaluation != null ? #temporals.format(n.dateEvaluation, 'dd/MM/yyyy') : '--'}">Date</td>
 <td class="px-lg py-md text-right">
@@ -245,10 +245,10 @@
 <p class="text-center text-on-surface-variant py-lg" th:if="${#lists.isEmpty(examensAVenir)}">Aucune evaluation prevue.</p>
 <div class="p-md bg-surface-container-low border-l-4 border-primary rounded-r-lg" th:each="ex : ${examensAVenir}">
 <div class="flex justify-between items-start mb-sm">
-<h4 class="font-label-md text-label-md text-primary" th:text="${ex.matiere != null ? ex.matiere.nom : 'Evaluation'}">Matiere</h4>
+<h4 class="font-label-md text-label-md text-primary" th:text="${ex.matiere != null ? ex.matiere.nom : 'Evaluation'}">Matière</h4>
 <span class="bg-primary-container text-white text-[10px] px-2 py-0.5 rounded uppercase font-bold" th:text="${libelleJoursRestants.get(ex.id)}">--</span>
 </div>
-<p class="font-body-md text-body-md text-secondary" th:text="${#temporals.format(ex.dateExamen, 'dd MMM')} + (${ex.salle != null} ? ' • ' + ex.salle : '')">Details</p>
+<p class="font-body-md text-body-md text-secondary" th:text="${#temporals.format(ex.dateExamen, 'dd MMM')} + (${ex.salle != null} ? ' • ' + ex.salle : '')">Détails</p>
 </div>
 </div>
 </div>

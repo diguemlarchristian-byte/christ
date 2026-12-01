@@ -73,7 +73,7 @@
 <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex items-center justify-between gap-sm" th:each="p : ${pointages}" th:classappend="${p.alerte} ? 'border-error' : ''">
 <div class="min-w-0">
 <p class="font-label-md text-sm truncate" th:text="${p.eleve.prenom + ' ' + p.eleve.nom}">Élève</p>
-<p class="text-xs text-on-surface-variant" th:text="${p.zone.nom} + ' • ' + (${p.typeEvenement == 'ENTREE' ? 'Entrée' : 'Sortie'}) + ' • ' + ${#temporals.format(p.dateHeure, 'dd/MM HH:mm')}">Details</p>
+<p class="text-xs text-on-surface-variant" th:text="${p.zone.nom} + ' • ' + (${p.typeEvenement == 'ENTREE' ? 'Entrée' : 'Sortie'}) + ' • ' + ${#temporals.format(p.dateHeure, 'dd/MM HH:mm')}">Détails</p>
 </div>
 <span th:if="${p.alerte}" class="px-2 py-1 bg-error text-on-error rounded-full text-[10px] font-bold uppercase shrink-0">Alerte</span>
 <span th:unless="${p.alerte}" class="px-2 py-1 bg-green-100 text-green-800 rounded-full text-[10px] font-bold uppercase shrink-0">Autorisé</span>

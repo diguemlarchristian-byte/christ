@@ -80,7 +80,7 @@
 <div class="max-w-container-max mx-auto p-md md:p-lg">
 
 <a class="inline-flex items-center gap-xs text-primary font-label-md text-label-md hover:underline mb-md" th:href="@{/gestion-academique}" th:if="${utilisateurConnecte != null and utilisateurConnecte.role == 'ADMIN'}">
-<span class="material-symbols-outlined text-[18px]">arrow_back</span> Retour a Gestion Academique
+<span class="material-symbols-outlined text-[18px]">arrow_back</span> Retour a Gestion Académique
 </a>
 
 <div class="flex flex-col md:flex-row md:items-center justify-between mb-xl gap-md">
@@ -155,7 +155,7 @@
 <thead>
 <tr class="bg-surface-container-high/50 text-label-sm text-secondary">
 <th class="px-lg py-3 font-semibold uppercase tracking-wider">Date &amp; Heure</th>
-<th class="px-lg py-3 font-semibold uppercase tracking-wider">Matiere</th>
+<th class="px-lg py-3 font-semibold uppercase tracking-wider">Matière</th>
 <th class="px-lg py-3 font-semibold uppercase tracking-wider">Classe / Salle</th>
 <th class="px-lg py-3 font-semibold uppercase tracking-wider">Statut</th>
 <th class="px-lg py-3"></th>
@@ -202,7 +202,7 @@
 <div class="p-md" th:each="s : ${sessions}">
 <div class="flex justify-between items-start mb-xs">
 <div>
-<p class="font-label-md text-on-surface" th:text="${s.examen.matiere != null ? s.examen.matiere.nom : '?'}">Matiere</p>
+<p class="font-label-md text-on-surface" th:text="${s.examen.matiere != null ? s.examen.matiere.nom : '?'}">Matière</p>
 <p class="text-xs text-secondary" th:text="${s.examen.classe != null ? s.examen.classe.nom : '?'} + (${s.examen.salle != null} ? ' — ' + s.examen.salle : '')">Classe — Salle</p>
 </div>
 <span th:if="${s.statut == 'EN_PREPARATION'}" class="px-3 py-1 bg-primary-fixed text-on-primary-fixed-variant rounded-full text-xs font-bold shrink-0">En preparation</span>
@@ -256,7 +256,7 @@
 </div>
 <div class="mt-8">
 <a class="w-full py-3 bg-surface-container-low border border-outline-variant text-primary font-label-md text-label-md rounded-lg flex items-center justify-center gap-2 hover:bg-surface-container-high transition-all" th:href="@{/export/notes/excel(trimestre=1)}">
-Generer un rapport complet <span class="material-symbols-outlined text-sm">download</span>
+Générer un rapport complet <span class="material-symbols-outlined text-sm">download</span>
 </a>
 </div>
 </div>
@@ -295,7 +295,7 @@ Acceder a l'interface de correction <span class="material-symbols-outlined">edit
 <form class="space-y-md" method="post" th:action="@{/examens}">
 <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
 <div>
-<label class="font-label-sm text-label-sm text-secondary block mb-1">Matiere</label>
+<label class="font-label-sm text-label-sm text-secondary block mb-1">Matière</label>
 <select class="w-full p-2 border border-outline-variant rounded-lg" name="matiereId" required="required">
 <option th:each="m : ${matieres}" th:text="${m.nom}" th:value="${m.id}"></option>
 </select>

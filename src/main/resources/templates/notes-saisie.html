@@ -91,7 +91,7 @@
                     class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant">search</span>
                 <input
                     class="w-full bg-surface-container-low border border-outline-variant rounded-full pl-10 pr-4 py-2 focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all duration-200 text-body-md"
-                    name="q" placeholder="Rechercher des eleves, classes ou rapports..." type="text" />
+                    name="q" placeholder="Rechercher des élèves, classes ou rapports..." type="text" />
             </div>
         </form>
         <div class="flex items-center gap-md">
@@ -122,13 +122,13 @@
             <a class="inline-flex items-center gap-xs text-primary font-label-md text-label-md hover:underline mb-md"
                 th:href="@{/gestion-academique}"
                 th:if="${utilisateurConnecte != null and utilisateurConnecte.role == 'ADMIN'}">
-                <span class="material-symbols-outlined text-[18px]">arrow_back</span> Retour a Gestion Academique
+                <span class="material-symbols-outlined text-[18px]">arrow_back</span> Retour a Gestion Académique
             </a>
             <div class="mb-lg">
                 <nav class="flex text-label-sm text-on-surface-variant mb-xs gap-1 items-center">
                     <a class="hover:text-primary transition-colors" href="/dashboard">Accueil</a>
                     <span class="material-symbols-outlined text-[14px]">chevron_right</span>
-                    <a class="hover:text-primary transition-colors" href="/journal">Journal d'activite</a>
+                    <a class="hover:text-primary transition-colors" href="/journal">Journal d'activité</a>
                     <span class="material-symbols-outlined text-[14px]">chevron_right</span>
                     <span class="text-primary font-bold">Gestion des Notes</span>
                 </nav>
@@ -158,7 +158,7 @@
                         <a class="flex items-center gap-xs px-md py-2 border border-outline text-on-surface hover:bg-surface-container-high transition-all rounded-lg font-label-md"
                             th:href="@{/notes/saisie/import/modele(classeId=${selectedClasseId})}"
                             th:if="${selectedClasseId != null}">
-                            <span class="material-symbols-outlined text-[20px]">download</span> Modele Excel
+                            <span class="material-symbols-outlined text-[20px]">download</span> Modèle Excel
                         </a>
                         <button
                             class="flex items-center gap-xs px-md py-2 border border-outline text-on-surface hover:bg-surface-container-high transition-all rounded-lg font-label-md"
@@ -208,7 +208,7 @@
                             </select>
                         </div>
                         <div class="space-y-1">
-                            <label class="font-label-sm text-on-surface-variant uppercase">Matiere</label>
+                            <label class="font-label-sm text-on-surface-variant uppercase">Matière</label>
                             <select id="matiere-select-mono"
                                 class="w-full bg-surface border border-outline-variant rounded-lg px-md py-2 text-body-md focus:ring-primary focus:border-primary outline-none appearance-none cursor-pointer"
                                 name="matiereId" required="required">
@@ -263,7 +263,7 @@
                         <button
                             class="md:col-span-3 bg-surface-container-high p-2 rounded-lg hover:bg-surface-container-highest transition-colors flex items-center justify-center gap-xs font-label-md"
                             type="submit">
-                            <span class="material-symbols-outlined">filter_list</span> Afficher les eleves
+                            <span class="material-symbols-outlined">filter_list</span> Afficher les élèves
                         </button>
                     </form>
                     <script>
@@ -317,7 +317,7 @@
                         </div>
                     </div>
                     <p class="font-body-md text-body-md text-on-tertiary-container relative z-10"
-                        th:if="${eleves == null}">Selectionnez une classe, une matiere et un trimestre pour voir les
+                        th:if="${eleves == null}">Selectionnez une classe, une matière et un trimestre pour voir les
                         statistiques.</p>
                     <div class="absolute -right-4 -bottom-4 opacity-10">
                         <span class="material-symbols-outlined text-[120px]"
@@ -332,7 +332,7 @@
                 <div
                     class="px-lg py-md border-b border-outline-variant flex items-center justify-between bg-surface-container-low">
                     <h2 class="font-headline-sm text-headline-sm text-on-surface"
-                        th:text="'Liste des Eleves (' + ${eleves.size()} + ')'">Liste des Eleves</h2>
+                        th:text="'Liste des Élèves (' + ${eleves.size()} + ')'">Liste des Élèves</h2>
                     <div class="flex gap-sm">
                         <div class="flex items-center gap-xs text-on-surface-variant text-label-sm"><span
                                 class="w-3 h-3 rounded-full bg-green-500"></span> Admis</div>
@@ -355,7 +355,7 @@
                                 <tr>
                                     <th
                                         class="px-lg py-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">
-                                        Eleve</th>
+                                        Élève</th>
                                     <th
                                         class="px-lg py-md font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">
                                         Matricule</th>
@@ -376,7 +376,7 @@
                                                 th:text="${#strings.isEmpty(e.prenom) ? '' : #strings.substring(e.prenom,0,1)} + ${#strings.isEmpty(e.nom) ? '' : #strings.substring(e.nom,0,1)}">
                                                 --</div>
                                             <p class="font-label-md text-label-md text-on-surface"
-                                                th:text="${e.prenom} + ' ' + ${e.nom}">Nom Eleve</p>
+                                                th:text="${e.prenom} + ' ' + ${e.nom}">Nom Élève</p>
                                         </div>
                                     </td>
                                     <td class="px-lg py-md text-on-surface-variant font-code text-code"
@@ -430,8 +430,8 @@
             </div>
             <div class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm p-xl text-center text-on-surface-variant"
                 th:if="${eleves == null and erreurAuth == null and importApercu == null}">
-                Choisissez une classe, une matiere, un trimestre et un type d'evaluation, puis cliquez sur « Afficher
-                les eleves ».
+                Choisissez une classe, une matière, un trimestre et un type d'evaluation, puis cliquez sur « Afficher
+                les élèves ».
             </div>
         </div>
     </main>
@@ -505,7 +505,7 @@
                                 Matricule</th>
                             <th
                                 class="px-lg py-sm border-b border-outline-variant font-label-sm text-label-sm text-on-surface-variant uppercase">
-                                Nom de l'eleve</th>
+                                Nom de l'élève</th>
                             <th
                                 class="px-lg py-sm border-b border-outline-variant font-label-sm text-label-sm text-on-surface-variant uppercase">
                                 Note /20</th>
@@ -534,7 +534,7 @@
                                 <span
                                     class="inline-flex items-center gap-1 bg-error-container text-on-error-container px-sm py-xs rounded-full font-label-sm text-label-sm uppercase font-bold"
                                     th:if="${ligne.statut == 'ELEVE_INCONNU'}">
-                                    <span class="w-1.5 h-1.5 bg-error rounded-full"></span> Eleve inconnu
+                                    <span class="w-1.5 h-1.5 bg-error rounded-full"></span> Élève inconnu
                                 </span>
                                 <span
                                     class="inline-flex items-center gap-1 bg-error-container text-on-error-container px-sm py-xs rounded-full font-label-sm text-label-sm uppercase font-bold"

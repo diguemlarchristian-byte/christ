@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Releve de notes - EduSystem Pro</title>
+<title>Relevé de notes - EduSystem Pro</title>
 <link rel="stylesheet" href="/css/fonts.css">
 <script src="/js/tailwind.js"></script>
 <style>
@@ -42,11 +42,11 @@
 <div class="bg-white border border-gray-200 rounded-xl p-6 md:p-10 feuille">
 
 <div class="border-b-2 border-blue-900 pb-3 mb-6">
-<p class="text-lg font-bold text-blue-900" th:text="${nomEtab}">Etablissement</p>
-<p class="text-xs text-gray-500" th:text="'Annee ' + ${anneeScolaire}">Annee</p>
+<p class="text-lg font-bold text-blue-900" th:text="${nomEtab}">Établissement</p>
+<p class="text-xs text-gray-500" th:text="'Année ' + ${anneeScolaire}">Année</p>
 </div>
 
-<h1 class="text-xl font-bold text-center mb-1">RELEVE DE NOTES</h1>
+<h1 class="text-xl font-bold text-center mb-1">RELEVÉ DE NOTES</h1>
 <p class="text-center text-gray-500 text-sm mb-6" th:text="'Semestre ' + ${semestre}">Semestre</p>
 
 <table class="w-full text-sm mb-6">
@@ -105,7 +105,7 @@ apparaitront des les premieres evaluations : ce releve ne conclut rien aujourd'h
 <td class="px-3 py-1 pl-8 text-gray-600 text-xs" colspan="2">
 <span th:text="${e.element.intitule}">Element</span>
 <span class="text-gray-400" th:if="${e.matiere != null}" th:text="' (' + ${e.matiere} + ')'"></span>
-<span class="text-amber-700" th:if="${e.matiere == null}"> — aucune matiere rattachee</span>
+<span class="text-amber-700" th:if="${e.matiere == null}"> — aucune matière rattachee</span>
 </td>
 <td class="px-3 py-1 text-right text-gray-600 text-xs">
 <span th:if="${e.moyenne != null}" th:text="${#numbers.formatDecimal(e.moyenne, 1, 2)}">0</span>
@@ -202,7 +202,7 @@ Aucune unite d'enseignement n'est declaree pour ce semestre du parcours.
 
 <p class="text-[10px] text-gray-400 mt-8 pt-3 border-t border-gray-200">
 Une unite est acquise lorsque sa moyenne atteint le seuil de validation. Elle peut etre
-compensee par la moyenne du semestre lorsque l'etablissement l'autorise, sauf si sa note
+compensee par la moyenne du semestre lorsque l'établissement l'autorise, sauf si sa note
 tombe sous la note eliminatoire.
 </p>
 

@@ -40,7 +40,7 @@
 <aside class="flex w-sidebar-width h-full fixed left-0 top-0 bg-tertiary flex-col py-lg border-r border-outline-variant z-50 -translate-x-full md:translate-x-0 transition-transform duration-200" id="menu-eleve">
 <div class="px-lg mb-xl">
 <h1 class="font-headline-md text-headline-md font-bold text-on-tertiary">EduSystem Pro</h1>
-<p class="font-label-sm text-label-sm text-on-tertiary-container uppercase tracking-widest mt-xs">Portail Eleve</p>
+<p class="font-label-sm text-label-sm text-on-tertiary-container uppercase tracking-widest mt-xs">Portail Élève</p>
 </div>
 <nav class="flex-1 space-y-base">
 <a class="flex items-center px-lg py-md text-on-tertiary-container hover:text-on-tertiary hover:bg-tertiary-container transition-colors duration-200" th:href="@{/portail}">
@@ -78,7 +78,7 @@
 <span class="material-symbols-outlined">person</span>
 </div>
 <div class="flex-1 min-w-0">
-<p class="font-label-md text-label-md text-on-tertiary truncate" th:if="${eleve != null}" th:text="${eleve.prenom} + ' ' + ${eleve.nom}">Eleve</p>
+<p class="font-label-md text-label-md text-on-tertiary truncate" th:if="${eleve != null}" th:text="${eleve.prenom} + ' ' + ${eleve.nom}">Élève</p>
 <p class="font-label-sm text-label-sm text-on-tertiary-container truncate" th:if="${eleve != null and eleve.classe != null}" th:text="${eleve.classe.nom}">Classe</p>
 </div>
 </div>
@@ -126,7 +126,7 @@
 </div>
 <div class="flex-1">
 <p class="font-label-md text-label-md text-on-surface" th:text="${ev.titre}">Titre</p>
-<p class="font-body-md text-body-md text-on-surface-variant" th:text="(${ev.heureDebut != null ? ev.heureDebut + ' • ' : ''}) + (${ev.lieu != null ? ev.lieu : ''})">Details</p>
+<p class="font-body-md text-body-md text-on-surface-variant" th:text="(${ev.heureDebut != null ? ev.heureDebut + ' • ' : ''}) + (${ev.lieu != null ? ev.lieu : ''})">Détails</p>
 </div>
 </div>
 </div>
@@ -156,7 +156,7 @@
 <div class="divide-y divide-outline-variant" th:if="${!#lists.isEmpty(conduites)}">
 <div class="p-md flex justify-between items-center gap-sm" th:each="c : ${conduites}">
 <div>
-<p class="font-label-md text-label-md text-on-surface" th:text="'Trimestre ' + ${c.trimestre} + ' — ' + ${c.anneeScolaire}">Periode</p>
+<p class="font-label-md text-label-md text-on-surface" th:text="'Trimestre ' + ${c.trimestre} + ' — ' + ${c.anneeScolaire}">Période</p>
 <p class="font-body-md text-body-md text-on-surface-variant" th:if="${c.commentaire != null and !#strings.isEmpty(c.commentaire)}" th:text="${c.commentaire}">Commentaire</p>
 </div>
 <span class="px-sm py-1 rounded-full text-[10px] font-bold uppercase bg-secondary-container text-on-secondary-container" th:text="${c.evaluation}">Evaluation</span>

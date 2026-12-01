@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>EduSystem Pro | Frais de scolarite</title>
+<title>EduSystem Pro | Frais de scolarité</title>
 <link rel="stylesheet" href="/css/fonts.css">
 <script src="/js/tailwind.js"></script>
 <script id="tailwind-config" th:inline="javascript">
@@ -58,7 +58,7 @@
 <main class="md:ml-[260px] p-md sm:p-lg pb-24 md:pb-lg">
 
 <header class="mb-lg">
-<h1 class="text-headline-lg text-primary">Frais de scolarite</h1>
+<h1 class="text-headline-lg text-primary">Frais de scolarité</h1>
 <p class="text-body-md text-on-surface-variant mt-1">
   Ce que chaque famille doit regler. Les frais marques obligatoires alimentent
   automatiquement le tableau des impayes.
@@ -84,7 +84,7 @@
         <div class="space-y-1">
           <label class="text-label-md text-on-surface-variant block" for="designation">Designation</label>
           <input class="w-full p-sm border border-outline-variant rounded-lg text-body-md" id="designation"
-                 name="designation" placeholder="Ex : Scolarite 2e trimestre" required type="text"/>
+                 name="designation" placeholder="Ex : Scolarité 2e trimestre" required type="text"/>
         </div>
 
         <div class="grid grid-cols-2 gap-sm">
@@ -140,7 +140,7 @@
     <div class="flex flex-wrap items-baseline justify-between gap-sm px-1">
       <h2 class="text-headline-sm">Frais en vigueur</h2>
       <p class="text-body-md text-on-surface-variant">
-        Total obligatoire par eleve :
+        Total obligatoire par élève :
         <span class="text-primary font-semibold montant"
               th:text="${#numbers.formatDecimal(totalObligatoire, 0, 'WHITESPACE', 0, 'POINT')} + ' FCFA'">0</span>
       </p>

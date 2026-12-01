@@ -49,7 +49,7 @@ class DemarrageRapideTemplateTest {
             "chaque type annonce le nombre de classes, pour qu'on sache ce qu'on obtient");
         assertTrue(html.contains("/inscription-ecole"),
             "l'assistant detaille reste accessible pour qui veut tout regler");
-        assertTrue(html.contains("Deja regle pour vous"),
+        assertTrue(html.contains("Déjà réglé pour vous"),
             "l'ecran doit dire ce qu'il decide a la place de l'utilisateur");
     }
 

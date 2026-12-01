@@ -82,7 +82,7 @@
 
 <div class="flex flex-col gap-sm">
 <a th:href="@{/surveillant/scan}" class="w-full bg-primary text-on-primary py-3 rounded-xl flex items-center justify-center gap-sm font-label-md">
-<span class="material-symbols-outlined">qr_code_scanner</span> Scanner un Eleve
+<span class="material-symbols-outlined">qr_code_scanner</span> Scanner un Élève
 </a>
 <a th:href="@{/surveillance/absences/nouvelle}" class="w-full bg-surface-container-lowest border border-primary text-primary py-3 rounded-xl flex items-center justify-center gap-sm font-label-md">
 <span class="material-symbols-outlined">event_busy</span> Signaler une Absence
@@ -349,7 +349,7 @@ A encadrer aujourd'hui
 <div class="divide-y divide-outline-variant/30">
 <div class="px-lg py-md flex items-center justify-between gap-md flex-wrap" th:each="r : ${retenuesDuJour}">
 <div>
-<p class="font-label-md text-label-md" th:text="${r.eleve.prenom + ' ' + r.eleve.nom + (r.eleve.classe != null ? ' — ' + r.eleve.classe.nom : '')}">Eleve</p>
+<p class="font-label-md text-label-md" th:text="${r.eleve.prenom + ' ' + r.eleve.nom + (r.eleve.classe != null ? ' — ' + r.eleve.classe.nom : '')}">Élève</p>
 <p class="text-body-md text-on-surface-variant" th:text="${r.motif}">Motif</p>
 </div>
 <div class="text-right">

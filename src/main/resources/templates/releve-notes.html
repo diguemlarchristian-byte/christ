@@ -54,7 +54,7 @@ Cette classe n'est rattachee a aucun parcours.
 <p class="text-sm text-gray-600 mt-1">
 Un releve se construit a partir des unites d'enseignement du parcours suivi par la
 classe. Ouvrez la fiche de la classe et choisissez son parcours : les unites, leurs
-credits et leurs elements constitutifs viendront de la <b>Structure academique</b>.
+credits et leurs elements constitutifs viendront de la <b>Structure académique</b>.
 </p>
 <a class="inline-block mt-3 text-sm text-blue-900 hover:underline" href="/gestion-academique">Fiches des classes</a>
 </div>
@@ -84,13 +84,13 @@ credits et leurs elements constitutifs viendront de la <b>Structure academique</
 <div class="bg-amber-50 border border-amber-200 rounded-xl p-md mb-lg" th:if="${!#lists.isEmpty(elementsSansMatiere)}">
 <p class="font-medium text-amber-900 text-sm">
 <span th:text="${#lists.size(elementsSansMatiere)}">0</span> element(s) constitutif(s) ne sont
-rattaches a aucune matiere : leurs notes ne peuvent pas etre trouvees et n'entrent donc pas
+rattaches a aucune matière : leurs notes ne peuvent pas etre trouvees et n'entrent donc pas
 dans les moyennes ci-dessous.
 </p>
 <p class="text-xs text-amber-800 mt-1">
 <span th:each="e,i : ${elementsSansMatiere}" th:text="${e.intitule} + (${i.last} ? '' : ', ')">Element</span>
 </p>
-<a class="inline-block mt-2 text-sm text-blue-900 hover:underline" href="/academique-universite">Rattacher dans la Structure academique</a>
+<a class="inline-block mt-2 text-sm text-blue-900 hover:underline" href="/academique-universite">Rattacher dans la Structure académique</a>
 </div>
 
 <div class="bg-white border border-gray-200 rounded-xl overflow-hidden" th:if="${!#lists.isEmpty(unites)}">
@@ -101,7 +101,7 @@ dans les moyennes ci-dessous.
 <th class="px-5 py-3 text-right">Moyenne</th>
 <th class="px-5 py-3 text-right">Credits</th>
 <th class="px-5 py-3">Mention</th>
-<th class="px-5 py-3 text-right">Releve</th>
+<th class="px-5 py-3 text-right">Relevé</th>
 </tr>
 </thead>
 <tbody class="divide-y divide-gray-100">
@@ -130,7 +130,7 @@ dans les moyennes ci-dessous.
 <div class="bg-white border border-gray-200 rounded-xl p-lg text-center text-gray-500" th:if="${#lists.isEmpty(unites)}">
 Aucune unite d'enseignement n'est declaree pour le semestre <span th:text="${semestre}">1</span>
 de ce parcours.
-<a class="block mt-2 text-sm text-blue-900 hover:underline" href="/academique-universite">Completer la Structure academique</a>
+<a class="block mt-2 text-sm text-blue-900 hover:underline" href="/academique-universite">Completer la Structure académique</a>
 </div>
 
 </div>

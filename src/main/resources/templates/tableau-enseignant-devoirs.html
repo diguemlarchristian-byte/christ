@@ -43,7 +43,7 @@
 <span class="material-symbols-outlined">dashboard</span><span class="font-label-md text-sm">Tableau de bord</span>
 </a>
 <a class="flex items-center gap-md px-md py-sm rounded-lg text-on-tertiary-container hover:text-white hover:bg-tertiary-container/50 transition-colors" href="/tableau-enseignant/eleves">
-<span class="material-symbols-outlined">group</span><span class="font-label-md text-sm">Eleves</span>
+<span class="material-symbols-outlined">group</span><span class="font-label-md text-sm">Élèves</span>
 </a>
 <a class="flex items-center gap-md px-md py-sm rounded-lg border-l-4 border-primary-fixed bg-tertiary-container text-white font-bold" href="/tableau-enseignant/devoirs">
 <span class="material-symbols-outlined">assignment</span><span class="font-label-md text-sm">Devoirs</span>
@@ -88,7 +88,7 @@
 <span class="text-[10px] text-outline uppercase font-bold" th:if="${d.priorite != null}" th:text="${d.priorite}">Priorite</span>
 </div>
 <a class="font-bold text-primary hover:underline" th:href="@{/tableau-enseignant/devoirs/{id}(id=${d.id})}" th:text="${d.titre}">Titre</a>
-<p class="text-sm text-on-surface-variant" th:text="(${d.classe != null ? d.classe.nom : '?'}) + (${d.matiere != null} ? ' • ' + d.matiere.nom : '') + ' • Echeance ' + ${#temporals.format(d.dateEcheance, 'dd/MM/yyyy')}">Details</p>
+<p class="text-sm text-on-surface-variant" th:text="(${d.classe != null ? d.classe.nom : '?'}) + (${d.matiere != null} ? ' • ' + d.matiere.nom : '') + ' • Echeance ' + ${#temporals.format(d.dateEcheance, 'dd/MM/yyyy')}">Détails</p>
 </div>
 <div class="text-right" th:with="stats=${statsParDevoir.get(d.id)}">
 <p class="font-bold text-primary" th:text="${stats[1]} + ' / ' + ${stats[0]} + ' termine(s)'">0/0</p>

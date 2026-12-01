@@ -73,7 +73,7 @@
 <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md flex items-center justify-between gap-sm" th:each="r : ${retards}">
 <div class="min-w-0">
 <p class="font-label-md text-sm truncate" th:text="${r.eleve.prenom + ' ' + r.eleve.nom}">Élève</p>
-<p class="text-xs text-on-surface-variant" th:text="${#temporals.format(r.date, 'dd/MM/yyyy')} + (${r.heureArrivee != null} ? ' • ' + ${#temporals.format(r.heureArrivee, 'HH:mm')} : '') + (${r.motif != null} ? ' • ' + ${r.motif} : '')">Details</p>
+<p class="text-xs text-on-surface-variant" th:text="${#temporals.format(r.date, 'dd/MM/yyyy')} + (${r.heureArrivee != null} ? ' • ' + ${#temporals.format(r.heureArrivee, 'HH:mm')} : '') + (${r.motif != null} ? ' • ' + ${r.motif} : '')">Détails</p>
 </div>
 <form th:action="@{/surveillant/retards/{id}/supprimer(id=${r.id})}" method="post" onsubmit="return confirm('Supprimer ce retard ?');">
 <button class="text-outline p-1 shrink-0" title="Supprimer" type="submit"><span class="material-symbols-outlined text-[20px]">delete</span></button>

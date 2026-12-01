@@ -60,20 +60,20 @@
 <span class="material-symbols-outlined text-[18px]">description</span> Générer un PV
 </a>
 <a class="flex items-center gap-xs px-md py-sm rounded-lg border border-outline-variant text-secondary hover:bg-surface-container transition-all font-label-md text-label-md" th:href="@{/passage/reinscription}">
-<span class="material-symbols-outlined text-[18px]">person_add</span> Reinscrire un ancien eleve
+<span class="material-symbols-outlined text-[18px]">person_add</span> Reinscrire un ancien élève
 </a>
 </div>
 </header>
 
 <div class="flex-1 p-gutter max-w-container-max mx-auto w-full">
 <a class="inline-flex items-center gap-xs text-primary font-label-md text-label-md hover:underline mb-md" th:href="@{/gestion-academique}" th:if="${utilisateurConnecte != null and utilisateurConnecte.role == 'ADMIN'}">
-<span class="material-symbols-outlined text-[18px]">arrow_back</span> Retour a Gestion Academique
+<span class="material-symbols-outlined text-[18px]">arrow_back</span> Retour a Gestion Académique
 </a>
 
 <div class="mb-lg flex flex-wrap justify-between items-end gap-md">
 <div>
-<h2 class="font-headline-lg text-headline-lg text-primary">Passage de classe — fin d'annee</h2>
-<p class="text-on-surface-variant font-body-md text-body-md" th:text="'Annee scolaire en cours : ' + ${anneeActuelle} + ' → decisions pour ' + ${nouvelleAnneeSuggeree}">Annee</p>
+<h2 class="font-headline-lg text-headline-lg text-primary">Passage de classe — fin d'année</h2>
+<p class="text-on-surface-variant font-body-md text-body-md" th:text="'Année scolaire en cours : ' + ${anneeActuelle} + ' → decisions pour ' + ${nouvelleAnneeSuggeree}">Année</p>
 </div>
 <a class="px-lg py-3 bg-primary text-on-primary rounded-lg font-label-md hover:opacity-90 transition-all flex items-center gap-xs"
    th:href="@{/passage/assistant}" th:if="${utilisateurConnecte != null and utilisateurConnecte.role == 'ADMIN'}">
@@ -111,7 +111,7 @@ Traiter <span class="material-symbols-outlined text-[16px]">arrow_forward</span>
 </td>
 </tr>
 <tr th:if="${classes.isEmpty()}">
-<td class="px-md md:px-lg py-8 text-center text-secondary" colspan="4">Aucune classe pour l'annee scolaire en cours.</td>
+<td class="px-md md:px-lg py-8 text-center text-secondary" colspan="4">Aucune classe pour l'année scolaire en cours.</td>
 </tr>
 </tbody>
 </table>

@@ -87,7 +87,7 @@
 <div class="flex items-center gap-sm min-w-0">
 <div class="w-10 h-10 bg-secondary-container text-on-secondary-container rounded-full flex items-center justify-center shrink-0">
 <span class="material-symbols-outlined"
-      th:text="${p.fraisScolarite != null ? p.fraisScolarite.typeFrais : p.typePaiement} == 'CANTINE' ? 'restaurant' : ((${p.fraisScolarite != null ? p.fraisScolarite.typeFrais : p.typePaiement} == 'TRANSPORT') ? 'directions_bus' : ((${p.fraisScolarite != null ? p.fraisScolarite.typeFrais : p.typePaiement} == 'INSCRIPTION') ? 'app_registration' : ((${p.fraisScolarite != null ? p.fraisScolarite.typeFrais : p.typePaiement} == 'SCOLARITE') ? 'school' : 'receipt_long')))">receipt_long</span>
+      th:text="${p.fraisScolarite != null ? p.fraisScolarite.typeFrais : p.typePaiement} == 'CANTINE' ? 'restaurant' : ((${p.fraisScolarite != null ? p.fraisScolarite.typeFrais : p.typePaiement} == 'TRANSPORT') ? 'directions_bus' : ((${p.fraisScolarite != null ? p.fraisScolarite.typeFrais : p.typePaiement} == 'INSCRIPTION') ? 'app_registration' : ((${p.fraisScolarite != null ? p.fraisScolarite.typeFrais : p.typePaiement} == 'SCOLARITÉ') ? 'school' : 'receipt_long')))">receipt_long</span>
 </div>
 <div class="min-w-0">
 <p class="font-label-md text-on-surface text-sm truncate" th:text="(${p.fraisScolarite != null ? p.fraisScolarite.designation : p.typePaiement}) + ' - ' + (${p.eleve != null ? p.eleve.prenom : '?'})">Designation</p>
@@ -261,11 +261,11 @@
 <div class="flex justify-between items-end mb-xl">
 <div>
 <h2 class="font-headline-lg text-headline-lg text-primary">Suivi Financier</h2>
-<p class="text-on-surface-variant font-body-md">Gerez les reglements et l'historique des frais de scolarite.</p>
+<p class="text-on-surface-variant font-body-md">Gerez les reglements et l'historique des frais de scolarité.</p>
 </div>
 <a class="bg-primary text-on-primary px-lg py-2 rounded-lg font-label-md flex items-center gap-2 hover:opacity-90 active:scale-95 transition-all" th:href="@{/portail-parent/paiements/releve}" target="_blank">
 <span class="material-symbols-outlined text-sm">download</span>
-Telecharger Releve Annuel
+Telecharger Relevé Annuel
 </a>
 </div>
 
@@ -296,7 +296,7 @@ Telecharger Releve Annuel
 <div class="flex items-center gap-4">
 <div class="w-10 h-10 bg-secondary-container text-on-secondary-container rounded-full flex items-center justify-center">
 <span class="material-symbols-outlined"
-      th:text="${p.fraisScolarite != null ? p.fraisScolarite.typeFrais : p.typePaiement} == 'CANTINE' ? 'restaurant' : ((${p.fraisScolarite != null ? p.fraisScolarite.typeFrais : p.typePaiement} == 'TRANSPORT') ? 'directions_bus' : ((${p.fraisScolarite != null ? p.fraisScolarite.typeFrais : p.typePaiement} == 'INSCRIPTION') ? 'app_registration' : ((${p.fraisScolarite != null ? p.fraisScolarite.typeFrais : p.typePaiement} == 'SCOLARITE') ? 'school' : 'receipt_long')))">receipt_long</span>
+      th:text="${p.fraisScolarite != null ? p.fraisScolarite.typeFrais : p.typePaiement} == 'CANTINE' ? 'restaurant' : ((${p.fraisScolarite != null ? p.fraisScolarite.typeFrais : p.typePaiement} == 'TRANSPORT') ? 'directions_bus' : ((${p.fraisScolarite != null ? p.fraisScolarite.typeFrais : p.typePaiement} == 'INSCRIPTION') ? 'app_registration' : ((${p.fraisScolarite != null ? p.fraisScolarite.typeFrais : p.typePaiement} == 'SCOLARITÉ') ? 'school' : 'receipt_long')))">receipt_long</span>
 </div>
 <div>
 <p class="font-label-md text-on-surface" th:text="(${p.fraisScolarite != null ? p.fraisScolarite.designation : p.typePaiement}) + ' - ' + (${p.eleve != null ? p.eleve.prenom : '?'})">Designation</p>

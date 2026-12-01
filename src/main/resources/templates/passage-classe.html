@@ -72,7 +72,7 @@
 </div>
 <div class="flex items-center gap-sm">
 <span class="flex items-center gap-xs px-md py-sm bg-white border border-outline-variant rounded-lg font-label-md text-label-md text-on-surface-variant">
-<span class="material-symbols-outlined text-[18px]">event</span> <span th:text="${classe.anneeScolaire}">Annee</span>
+<span class="material-symbols-outlined text-[18px]">event</span> <span th:text="${classe.anneeScolaire}">Année</span>
 </span>
 <span class="flex items-center gap-xs px-md py-sm bg-white border border-outline-variant rounded-lg font-label-md text-label-md text-on-surface-variant">
 <span class="material-symbols-outlined text-[18px]">school</span> <span th:text="${classe.nom}">Classe</span>
@@ -103,7 +103,7 @@
 <!-- Liste des eleves -->
 <div class="bg-white border border-outline-variant rounded-xl shadow-sm overflow-hidden">
 <div class="p-lg pb-0 flex items-center justify-between">
-<h3 class="font-headline-sm text-headline-sm text-on-surface" th:text="'Liste des Élèves (' + ${classe.nom} + ')'">Liste des eleves</h3>
+<h3 class="font-headline-sm text-headline-sm text-on-surface" th:text="'Liste des Élèves (' + ${classe.nom} + ')'">Liste des élèves</h3>
 </div>
 <form id="form-lignes" method="post" th:action="@{/passage/classe/{id}/enregistrer-tout(id=${classe.id})}">
 <div class="overflow-x-auto mt-md">

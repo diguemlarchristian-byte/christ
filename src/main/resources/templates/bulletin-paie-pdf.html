@@ -40,7 +40,7 @@
 <body>
 
 <div class="entete">
-<div class="ecole" th:text="${nomEtab}">Etablissement</div>
+<div class="ecole" th:text="${nomEtab}">Établissement</div>
 <div class="coord">
 <span th:if="${adresseEtab != null and !#strings.isEmpty(adresseEtab)}" th:text="${adresseEtab}">Adresse</span>
 <span th:if="${telEtab != null and !#strings.isEmpty(telEtab)}" th:text="' — Tel. ' + ${telEtab}">Tel</span>
@@ -48,7 +48,7 @@
 </div>
 
 <div class="titre">BULLETIN DE PAIE</div>
-<div class="periode" th:text="${nomMois} + ' ' + ${bulletin.annee}">Periode</div>
+<div class="periode" th:text="${nomMois} + ' ' + ${bulletin.annee}">Période</div>
 
 <table class="identite">
 <tr>
@@ -64,10 +64,10 @@
 <td th:text="${anciennete != null} ? ${anciennete} + ' mois' : '—'">—</td>
 </tr>
 <tr>
-<td class="cle">Periode</td>
+<td class="cle">Période</td>
 <td th:text="${bulletin.periodeDebut != null and bulletin.periodeFin != null}
              ? ${#temporals.format(bulletin.periodeDebut, 'dd/MM/yyyy')} + ' au ' + ${#temporals.format(bulletin.periodeFin, 'dd/MM/yyyy')}
-             : ${nomMois} + ' ' + ${bulletin.annee}">Periode</td>
+             : ${nomMois} + ' ' + ${bulletin.annee}">Période</td>
 <td class="cle">Paye le</td>
 <td th:text="${bulletin.datePaiement != null} ? ${#temporals.format(bulletin.datePaiement, 'dd/MM/yyyy')} : '—'">—</td>
 </tr>
@@ -90,7 +90,7 @@
 <table class="lignes">
 <tr><th>Libelle</th><th class="m">Base</th><th class="m">Taux</th><th class="m">Montant</th></tr>
 <tr th:if="${#lists.isEmpty(lignesRetenues)}">
-<td colspan="4" style="color:#9aa1b4">Aucune retenue sur cette periode.</td>
+<td colspan="4" style="color:#9aa1b4">Aucune retenue sur cette période.</td>
 </tr>
 <tr th:each="l : ${lignesRetenues}">
 <td th:text="${l.libelle}">Libelle</td>

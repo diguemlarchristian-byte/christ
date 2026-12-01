@@ -65,7 +65,7 @@
 <div class="px-md md:px-xl py-md bg-surface border-b border-outline-variant flex justify-between items-center flex-wrap gap-md">
 <div class="flex items-center gap-xl flex-wrap">
 <div class="flex flex-col">
-<h1 class="font-headline-sm text-headline-sm text-primary" th:text="${eleveActuel.prenom} + ' ' + ${eleveActuel.nom}">Eleve</h1>
+<h1 class="font-headline-sm text-headline-sm text-primary" th:text="${eleveActuel.prenom} + ' ' + ${eleveActuel.nom}">Élève</h1>
 <p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-tighter" th:text="'Classe : ' + (${examen.classe != null ? examen.classe.nom : '?'}) + ' — Matricule ' + ${eleveActuel.matricule}">Classe</p>
 </div>
 <div class="h-10 w-px bg-outline-variant"></div>
@@ -78,7 +78,7 @@
 <a class="flex items-center gap-xs px-md py-sm border border-outline-variant rounded-lg font-label-md text-label-md transition-colors"
    th:classappend="${eleveIdPrecedent == null} ? 'opacity-40 pointer-events-none' : 'bg-surface-container hover:bg-surface-container-high'"
    th:href="@{/examens/{id}/correction(id=${examen.id},eleveId=${eleveIdPrecedent})}">
-<span class="material-symbols-outlined text-[20px]">chevron_left</span> Precedent
+<span class="material-symbols-outlined text-[20px]">chevron_left</span> Précédent
 </a>
 <div class="px-md font-label-md text-label-md text-on-surface-variant italic" th:text="'Etudiant ' + (${index} + 1) + ' sur ' + ${eleves.size()}">Etudiant</div>
 <a class="flex items-center gap-xs px-md py-sm border border-outline-variant rounded-lg font-label-md text-label-md transition-colors"
@@ -96,8 +96,8 @@ Suivant <span class="material-symbols-outlined text-[20px]">chevron_right</span>
 <div class="w-full max-w-3xl bg-white rounded-xl border border-outline-variant p-md md:p-xl">
 <div class="border-b-2 border-outline-variant pb-md mb-xl flex justify-between items-end">
 <div>
-<p class="font-bold text-lg">Copie de l'eleve</p>
-<p class="text-on-surface-variant" th:text="${examen.matiere != null ? examen.matiere.nom : '?'} + ' — ' + (${examen.classe != null ? examen.classe.nom : ''})">Matiere</p>
+<p class="font-bold text-lg">Copie de l'élève</p>
+<p class="text-on-surface-variant" th:text="${examen.matiere != null ? examen.matiere.nom : '?'} + ' — ' + (${examen.classe != null ? examen.classe.nom : ''})">Matière</p>
 </div>
 <div class="w-32 h-20 border-2 border-outline-variant rounded-lg flex flex-col items-center justify-center p-xs">
 <span class="text-[10px] uppercase text-on-surface-variant">Note</span>

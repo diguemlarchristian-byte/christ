@@ -80,7 +80,7 @@
 <div class="flex items-end justify-between mb-xl flex-wrap gap-md">
 <div>
 <h2 class="font-headline-lg text-headline-lg text-primary mb-xs">Gestion des Roles</h2>
-<p class="font-body-md text-body-md text-on-surface-variant">Definissez et gerez les niveaux d'acces pour chaque membre de votre institution academique.</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Definissez et gerez les niveaux d'acces pour chaque membre de votre institution académique.</p>
 </div>
 <a class="bg-primary text-on-primary px-lg py-3 rounded-lg font-label-md flex items-center gap-2 hover:opacity-90 active:scale-95 transition-all shadow-sm" th:href="@{/personnel/nouveau}">
 <span class="material-symbols-outlined">add</span> Ajouter un compte
@@ -95,8 +95,8 @@
 <div class="col-span-12 lg:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-xl p-lg flex flex-col justify-between">
 <div class="flex justify-between items-start">
 <div>
-<h3 class="font-headline-sm text-headline-sm text-primary mb-1">Apercu Global</h3>
-<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Utilisateurs actifs par categorie</p>
+<h3 class="font-headline-sm text-headline-sm text-primary mb-1">Aperçu Global</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Utilisateurs actifs par catégorie</p>
 </div>
 <div class="flex gap-2">
 <span class="bg-secondary-container text-on-secondary-container px-3 py-1 rounded-full text-[10px] font-bold uppercase" th:text="${rolesActifsCount} + ' Roles Actifs'">Roles Actifs</span>
@@ -110,7 +110,7 @@
 <div class="h-12 w-px bg-outline-variant"></div>
 <div class="text-center px-4">
 <p class="text-headline-lg text-primary" th:text="${tauxActivite} + '%'">0%</p>
-<p class="text-label-sm text-on-surface-variant">Taux d'Activite</p>
+<p class="text-label-sm text-on-surface-variant">Taux d'Activité</p>
 </div>
 <div class="h-12 w-px bg-outline-variant"></div>
 <div class="text-center px-4">
@@ -140,7 +140,7 @@ Ouvrir le centre de securite <span class="material-symbols-outlined text-sm">arr
 <span class="bg-error-container text-on-error-container px-3 py-1 rounded-full text-[10px] font-bold uppercase">Acces Total</span>
 </div>
 <h4 class="font-headline-sm text-headline-sm text-primary mb-xs">Administrateur</h4>
-<p class="font-body-md text-body-md text-on-surface-variant flex-1 mb-lg">Controle total sur l'ensemble du systeme, y compris la gestion financiere et les parametres de securite.</p>
+<p class="font-body-md text-body-md text-on-surface-variant flex-1 mb-lg">Contrôle total sur l'ensemble du systeme, y compris la gestion financiere et les parametres de securite.</p>
 <div class="flex items-center justify-between pt-md border-t border-outline-variant">
 <div class="flex flex-col">
 <span class="font-headline-md text-headline-md text-primary" th:text="${comptesParRole.get('ADMIN')}">0</span>
@@ -157,7 +157,7 @@ Modifier <span class="material-symbols-outlined">chevron_right</span>
 <div class="w-12 h-12 rounded-lg bg-secondary-container/30 flex items-center justify-center text-secondary">
 <span class="material-symbols-outlined text-3xl">menu_book</span>
 </div>
-<span class="bg-secondary-fixed text-on-secondary-fixed-variant px-3 py-1 rounded-full text-[10px] font-bold uppercase">Academique</span>
+<span class="bg-secondary-fixed text-on-secondary-fixed-variant px-3 py-1 rounded-full text-[10px] font-bold uppercase">Académique</span>
 </div>
 <h4 class="font-headline-sm text-headline-sm text-primary mb-xs">Enseignant</h4>
 <p class="font-body-md text-body-md text-on-surface-variant flex-1 mb-lg">Gestion des cours, saisie des notes, suivi des absences et communication avec les parents.</p>
@@ -180,7 +180,7 @@ Modifier <span class="material-symbols-outlined">chevron_right</span>
 <span class="bg-tertiary-fixed text-on-tertiary-fixed-variant px-3 py-1 rounded-full text-[10px] font-bold uppercase">Finances</span>
 </div>
 <h4 class="font-headline-sm text-headline-sm text-primary mb-xs">Tresorier</h4>
-<p class="font-body-md text-body-md text-on-surface-variant flex-1 mb-lg">Gestion de la facturation, des paiements de scolarite et des rapports financiers.</p>
+<p class="font-body-md text-body-md text-on-surface-variant flex-1 mb-lg">Gestion de la facturation, des paiements de scolarité et des rapports financiers.</p>
 <div class="flex items-center justify-between pt-md border-t border-outline-variant">
 <div class="flex flex-col">
 <span class="font-headline-md text-headline-md text-primary" th:text="${comptesParRole.get('TRESORIER')}">0</span>
@@ -200,7 +200,7 @@ Modifier <span class="material-symbols-outlined">chevron_right</span>
 <span class="bg-surface-container-highest text-on-surface-variant px-3 py-1 rounded-full text-[10px] font-bold uppercase">Staff</span>
 </div>
 <h4 class="font-headline-sm text-headline-sm text-primary mb-xs">Secretaire</h4>
-<p class="font-body-md text-body-md text-on-surface-variant flex-1 mb-lg">Inscription des nouveaux eleves, gestion des archives administratives et accueil.</p>
+<p class="font-body-md text-body-md text-on-surface-variant flex-1 mb-lg">Inscription des nouveaux élèves, gestion des archives administratives et accueil.</p>
 <div class="flex items-center justify-between pt-md border-t border-outline-variant">
 <div class="flex flex-col">
 <span class="font-headline-md text-headline-md text-primary" th:text="${comptesParRole.get('SECRETAIRE')}">0</span>
@@ -219,11 +219,11 @@ Modifier <span class="material-symbols-outlined">chevron_right</span>
 </div>
 <span class="bg-surface-container text-on-surface-variant px-3 py-1 rounded-full text-[10px] font-bold uppercase">Utilisateur Final</span>
 </div>
-<h4 class="font-headline-sm text-headline-sm text-primary mb-xs">Eleve</h4>
+<h4 class="font-headline-sm text-headline-sm text-primary mb-xs">Élève</h4>
 <p class="font-body-md text-body-md text-on-surface-variant flex-1 mb-lg">Acces aux supports de cours, rendu des devoirs et consultation de l'emploi du temps.</p>
 <div class="flex items-center justify-between pt-md border-t border-outline-variant">
 <div class="flex flex-col">
-<span class="font-headline-md text-headline-md text-primary" th:text="${comptesParRole.get('ELEVE')}">0</span>
+<span class="font-headline-md text-headline-md text-primary" th:text="${comptesParRole.get('ÉLÈVE')}">0</span>
 <span class="font-label-sm text-label-sm text-on-surface-variant">Utilisateurs</span>
 </div>
 <a class="flex items-center gap-1 text-primary hover:bg-primary-fixed-dim/20 px-4 py-2 rounded-lg transition-all font-label-md" th:href="@{/parametres/roles(role='ELEVE')}">
@@ -360,7 +360,7 @@ Comptes <span th:if="${filtreRole}" th:text="'— ' + ${filtreRole}"></span>
 <table class="w-full text-left font-body-md border-collapse">
 <thead class="bg-surface-container-lowest border-b border-outline-variant">
 <tr>
-<th class="px-lg py-3 text-label-sm text-on-surface-variant uppercase font-medium">Detail</th>
+<th class="px-lg py-3 text-label-sm text-on-surface-variant uppercase font-medium">Détail</th>
 <th class="px-lg py-3 text-label-sm text-on-surface-variant uppercase font-medium">Modifie par</th>
 <th class="px-lg py-3 text-label-sm text-on-surface-variant uppercase font-medium">Action</th>
 <th class="px-lg py-3 text-label-sm text-on-surface-variant uppercase font-medium">Date</th>

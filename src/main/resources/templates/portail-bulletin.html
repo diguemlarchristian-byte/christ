@@ -47,7 +47,7 @@
 <aside class="flex w-sidebar-width h-full fixed left-0 top-0 bg-tertiary flex-col py-lg border-r border-outline-variant z-50 no-print -translate-x-full md:translate-x-0 transition-transform duration-200" id="menu-eleve">
 <div class="px-lg mb-xl">
 <h1 class="font-headline-md text-headline-md font-bold text-on-tertiary">EduSystem Pro</h1>
-<p class="font-label-sm text-label-sm text-on-tertiary-container uppercase tracking-widest mt-xs">Portail Eleve</p>
+<p class="font-label-sm text-label-sm text-on-tertiary-container uppercase tracking-widest mt-xs">Portail Élève</p>
 </div>
 <nav class="flex-1 space-y-base">
 <a class="flex items-center px-lg py-md text-on-tertiary-container hover:text-on-tertiary hover:bg-tertiary-container transition-colors duration-200" th:href="@{/portail}">
@@ -85,7 +85,7 @@
 <span class="material-symbols-outlined">person</span>
 </div>
 <div class="flex-1 min-w-0">
-<p class="font-label-md text-label-md text-on-tertiary truncate" th:if="${eleve != null}" th:text="${eleve.prenom} + ' ' + ${eleve.nom}">Eleve</p>
+<p class="font-label-md text-label-md text-on-tertiary truncate" th:if="${eleve != null}" th:text="${eleve.prenom} + ' ' + ${eleve.nom}">Élève</p>
 <p class="font-label-sm text-label-sm text-on-tertiary-container truncate" th:if="${eleve != null and eleve.classe != null}" th:text="${eleve.classe.nom}">Classe</p>
 </div>
 </div>
@@ -104,7 +104,7 @@
 <div class="mb-lg flex flex-col md:flex-row justify-between items-end gap-md no-print">
 <div>
 <h2 class="font-headline-lg text-headline-lg text-primary hidden md:block">Bulletin scolaire</h2>
-<p class="font-body-md text-body-md text-secondary mt-xs" th:text="'Trimestre ' + ${trimestre} + (${anneeScolaire != null} ? ' — Annee ' + ${anneeScolaire} : '')">Periode</p>
+<p class="font-body-md text-body-md text-secondary mt-xs" th:text="'Trimestre ' + ${trimestre} + (${anneeScolaire != null} ? ' — Année ' + ${anneeScolaire} : '')">Période</p>
 </div>
 <div class="flex gap-md">
 <a class="flex items-center gap-xs px-md py-sm bg-surface-container-lowest border border-outline text-secondary font-label-md text-label-sm rounded-lg hover:bg-surface-container-low transition-colors" th:href="@{/portail/bulletin/pdf(trimestre=${trimestre})}">
@@ -123,7 +123,7 @@
 <!-- Resume -->
 <div class="col-span-12 lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-xl p-lg shadow-sm flex flex-col">
 <div class="flex justify-between items-start mb-md">
-<h3 class="font-headline-sm text-headline-sm text-primary">Resume</h3>
+<h3 class="font-headline-sm text-headline-sm text-primary">Résumé</h3>
 <span class="material-symbols-outlined text-on-primary-container">monitoring</span>
 </div>
 <div class="flex-1 flex flex-col justify-center items-center py-md bg-surface-container-low rounded-lg mb-md">
@@ -149,14 +149,14 @@
 <!-- Tableau des matieres -->
 <div class="col-span-12 lg:col-span-8 bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm overflow-hidden flex flex-col">
 <div class="p-lg border-b border-outline-variant flex justify-between items-center bg-surface-bright">
-<h3 class="font-headline-sm text-headline-sm text-primary">Performance par matiere</h3>
+<h3 class="font-headline-sm text-headline-sm text-primary">Performance par matière</h3>
 </div>
 <div class="flex-1 overflow-x-auto">
 <table class="w-full text-left border-collapse">
 <thead class="bg-surface-container-low">
 <tr>
-<th class="px-lg py-md font-label-sm text-label-sm text-secondary border-b border-outline-variant">MATIERE</th>
-<th class="px-lg py-md font-label-sm text-label-sm text-secondary border-b border-outline-variant text-center">CONTROLE CONTINU</th>
+<th class="px-lg py-md font-label-sm text-label-sm text-secondary border-b border-outline-variant">MATIÈRE</th>
+<th class="px-lg py-md font-label-sm text-label-sm text-secondary border-b border-outline-variant text-center">CONTRÔLE CONTINU</th>
 <th class="px-lg py-md font-label-sm text-label-sm text-secondary border-b border-outline-variant text-center">EXAMENS</th>
 <th class="px-lg py-md font-label-sm text-label-sm text-secondary border-b border-outline-variant text-center">MOYENNE</th>
 <th class="px-lg py-md font-label-sm text-label-sm text-secondary border-b border-outline-variant text-center">MENTION</th>
@@ -165,7 +165,7 @@
 <tbody class="divide-y divide-outline-variant/30 font-body-md text-body-md text-on-surface">
 <th:block th:each="pole : ${poles}">
 <tr th:each="ligne : ${pole.value}" class="hover:bg-surface-container-low transition-colors">
-<td class="px-lg py-md font-label-md text-label-md text-primary" th:text="${ligne.matiere.nom}">Matiere</td>
+<td class="px-lg py-md font-label-md text-label-md text-primary" th:text="${ligne.matiere.nom}">Matière</td>
 <td class="px-lg py-md text-center" th:text="${ligne.moyenneControleContinu != null} ? ${ligne.moyenneControleContinu} + '/20' : '—'">--</td>
 <td class="px-lg py-md text-center" th:text="${ligne.moyenneExamens != null} ? ${ligne.moyenneExamens} + '/20' : '—'">--</td>
 <td class="px-lg py-md text-center font-bold">
@@ -201,7 +201,7 @@
 </div>
 <div>
 <div class="flex justify-between items-start gap-sm">
-<h4 class="font-label-md text-label-md text-primary" th:text="${ligne.matiere.nom}">Matiere</h4>
+<h4 class="font-label-md text-label-md text-primary" th:text="${ligne.matiere.nom}">Matière</h4>
 <span class="font-label-sm text-label-sm text-secondary" th:text="${pole.key}">Pole</span>
 </div>
 <p class="font-body-md text-body-md text-on-surface-variant mt-sm italic leading-relaxed" th:text="${ligne.appreciation}">Appreciation</p>
@@ -227,13 +227,13 @@
 </div>
 <div class="p-md bg-white/5 rounded-lg border border-white/10" th:if="${pointFort != null}">
 <p class="font-label-sm text-label-sm text-on-tertiary-container mb-2">POINT FORT</p>
-<p class="font-headline-sm text-headline-sm text-on-tertiary" th:text="${pointFort.matiere.nom}">Matiere</p>
-<p class="font-body-md text-body-md text-on-tertiary-container mt-1" th:text="'Moyenne de ' + ${pointFort.moyenne} + '/20 ce trimestre.'">Detail</p>
+<p class="font-headline-sm text-headline-sm text-on-tertiary" th:text="${pointFort.matiere.nom}">Matière</p>
+<p class="font-body-md text-body-md text-on-tertiary-container mt-1" th:text="'Moyenne de ' + ${pointFort.moyenne} + '/20 ce trimestre.'">Détail</p>
 </div>
 <div class="p-md bg-white/5 rounded-lg border border-white/10" th:if="${pointAmeliorer != null}">
 <p class="font-label-sm text-label-sm text-on-tertiary-container mb-2">A AMELIORER</p>
-<p class="font-headline-sm text-headline-sm text-on-tertiary" th:text="${pointAmeliorer.matiere.nom}">Matiere</p>
-<p class="font-body-md text-body-md text-on-tertiary-container mt-1" th:text="'Moyenne de ' + ${pointAmeliorer.moyenne} + '/20 ce trimestre.'">Detail</p>
+<p class="font-headline-sm text-headline-sm text-on-tertiary" th:text="${pointAmeliorer.matiere.nom}">Matière</p>
+<p class="font-body-md text-body-md text-on-tertiary-container mt-1" th:text="'Moyenne de ' + ${pointAmeliorer.moyenne} + '/20 ce trimestre.'">Détail</p>
 </div>
 </div>
 </div>
@@ -241,7 +241,7 @@
 </div>
 
 <footer class="mt-xl pt-lg border-t border-outline-variant flex justify-between items-center text-on-surface-variant no-print">
-<p class="font-label-sm text-label-sm">EduSystem Pro — Portail Eleve.</p>
+<p class="font-label-sm text-label-sm">EduSystem Pro — Portail Élève.</p>
 </footer>
 </main>
 <script>

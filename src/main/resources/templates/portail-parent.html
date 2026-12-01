@@ -102,7 +102,7 @@
 </div>
 <div class="flex-1">
 <p class="font-body-md text-body-md font-semibold text-primary" th:text="${evt.titre}">Titre</p>
-<p class="font-label-md text-label-md text-on-surface-variant" th:text="${evt.enfantNom != null ? evt.enfantNom + ' • ' : ''} + (${evt.salle != null ? evt.salle : (evt.heureDebut != null ? evt.heureDebut : '')})">Details</p>
+<p class="font-label-md text-label-md text-on-surface-variant" th:text="${evt.enfantNom != null ? evt.enfantNom + ' • ' : ''} + (${evt.salle != null ? evt.salle : (evt.heureDebut != null ? evt.heureDebut : '')})">Détails</p>
 </div>
 <span class="material-symbols-outlined text-outline">chevron_right</span>
 </a>
@@ -227,7 +227,7 @@
 <div class="mb-xl flex justify-between items-end flex-wrap gap-md">
 <div>
 <h2 class="font-headline-lg text-headline-lg text-on-surface">Espace Famille</h2>
-<p class="font-body-lg text-body-lg text-on-surface-variant mt-xs">Gerez le parcours academique de vos enfants en temps reel.</p>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-xs">Gerez le parcours académique de vos enfants en temps reel.</p>
 </div>
 <div class="flex space-x-md">
 <button class="flex items-center px-md py-sm bg-primary text-on-primary font-label-md text-label-md rounded hover:opacity-90 transition-opacity" onclick="document.getElementById('modal-profil').classList.remove('hidden')" type="button">
@@ -251,8 +251,8 @@ Ajouter un profil
 <p class="font-body-md text-body-md text-on-surface-variant" th:text="'Classe de ' + (${carte.classe != null ? carte.classe.nom : '?'})">Classe</p>
 </div>
 <div class="text-right">
-<p class="text-[10px] text-outline font-bold uppercase tracking-tighter">Annee Scolaire</p>
-<p class="font-label-md text-label-md text-on-surface" th:text="${carte.classe != null ? carte.classe.anneeScolaire : '?'}">Annee</p>
+<p class="text-[10px] text-outline font-bold uppercase tracking-tighter">Année Scolaire</p>
+<p class="font-label-md text-label-md text-on-surface" th:text="${carte.classe != null ? carte.classe.anneeScolaire : '?'}">Année</p>
 </div>
 </div>
 <div class="grid grid-cols-2 gap-md mb-lg">
@@ -301,7 +301,7 @@ Ajouter un profil
 <!-- Resume reel -->
 <div class="xl:col-span-2 bg-primary-container p-lg rounded-xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between">
 <div class="relative z-10 max-w-2xl">
-<h4 class="font-headline-sm text-headline-sm text-on-primary-container mb-xs">Resume</h4>
+<h4 class="font-headline-sm text-headline-sm text-on-primary-container mb-xs">Résumé</h4>
 <p class="font-body-md text-body-md text-on-primary-container/80">Suivi en temps reel de vos enfants — devoirs recents et examens a venir.</p>
 </div>
 <div class="relative z-10 mt-md md:mt-0 flex space-x-md shrink-0">

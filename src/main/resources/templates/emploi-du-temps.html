@@ -79,14 +79,14 @@
 <div th:if="${erreur}" class="mb-lg p-md rounded-lg bg-error-container text-on-error-container font-body-md text-body-md" th:text="${erreur}"></div>
 
 <a class="inline-flex items-center gap-xs text-primary font-label-md text-label-md hover:underline mb-md" th:href="@{/gestion-academique}" th:if="${utilisateurConnecte != null and utilisateurConnecte.role == 'ADMIN'}">
-<span class="material-symbols-outlined text-[18px]">arrow_back</span> Retour a Gestion Academique
+<span class="material-symbols-outlined text-[18px]">arrow_back</span> Retour a Gestion Académique
 </a>
 
 <!-- En-tete -->
 <div class="flex flex-col md:flex-row justify-between items-start md:items-end gap-md mb-xl">
 <div>
 <h2 class="font-headline-lg text-headline-lg text-primary">Emploi du temps</h2>
-<p class="font-body-md text-body-md text-on-surface-variant mt-xs" th:text="'Annee scolaire ' + ${annee} + ' — ' + ${nomEtab}">Annee scolaire</p>
+<p class="font-body-md text-body-md text-on-surface-variant mt-xs" th:text="'Année scolaire ' + ${annee} + ' — ' + ${nomEtab}">Année scolaire</p>
 </div>
 <div class="flex items-center gap-sm bg-surface-container-high p-1 rounded-xl border border-outline-variant/30 flex-wrap">
 <a class="px-md py-2 rounded-lg font-label-md text-label-md transition-all"
@@ -123,7 +123,7 @@
 <span class="material-symbols-outlined text-sm">upload_file</span> Importer depuis Excel
 </button>
 <button class="w-full bg-primary-fixed text-on-primary-fixed font-label-md text-label-md py-2 rounded-lg hover:brightness-110 transition-all flex items-center justify-center gap-xs" onclick="document.getElementById('modal-ajout').classList.remove('hidden')" type="button">
-<span class="material-symbols-outlined text-sm">add</span> Creer un creneau
+<span class="material-symbols-outlined text-sm">add</span> Créer un creneau
 </button>
 </div>
 </div>
@@ -159,7 +159,7 @@
      th:attr="data-debut=${cr.heureDebut},data-fin=${cr.heureFin}"
      th:each="cr : ${parJour.get(j-1)}">
 <div class="flex justify-between items-start">
-<p class="font-label-md text-label-md text-on-primary-fixed" th:text="${(cr.matiere != null ? cr.matiere.nom : '?') + (classeId == null ? ' — ' + (cr.classe != null ? cr.classe.nom : '') : '')}">Matiere</p>
+<p class="font-label-md text-label-md text-on-primary-fixed" th:text="${(cr.matiere != null ? cr.matiere.nom : '?') + (classeId == null ? ' — ' + (cr.classe != null ? cr.classe.nom : '') : '')}">Matière</p>
 <form method="post" th:action="@{/emploi-du-temps/{id}/supprimer(id=${cr.id})}">
 <input name="classeId" th:if="${classeId != null}" th:value="${classeId}" type="hidden"/>
 <button class="opacity-100 md:opacity-0 md:group-hover:opacity-100 text-on-primary-fixed-variant hover:text-error transition-opacity" title="Supprimer" type="submit">
@@ -184,7 +184,7 @@
 <footer class="border-t border-outline-variant bg-surface-container-lowest ml-0 md:ml-sidebar-width">
 <div class="max-w-container-max mx-auto px-lg py-md">
 <div class="flex items-center justify-between flex-wrap gap-sm">
-<span class="text-[10px] text-on-surface-variant uppercase tracking-widest opacity-50">EduSystem Pro — <span th:text="${nomEtab}">Etablissement</span></span>
+<span class="text-[10px] text-on-surface-variant uppercase tracking-widest opacity-50">EduSystem Pro — <span th:text="${nomEtab}">Établissement</span></span>
 <div class="flex items-center gap-xs font-label-sm text-label-sm text-on-surface-variant" th:if="${#lists.isEmpty(conflits)}">
 <span class="material-symbols-outlined text-primary text-[16px]">check_circle</span>
 <span>Aucune notification — toutes les salles sont correctement planifiees.</span>
@@ -197,7 +197,7 @@
 <div class="mt-sm space-y-xs" th:unless="${#lists.isEmpty(conflits)}">
 <div class="flex items-center gap-sm px-md py-sm rounded-lg bg-error-container/40 border border-error/20" th:each="conflit : ${conflits}">
 <span class="material-symbols-outlined text-error text-[16px]">warning</span>
-<span class="font-body-md text-body-md text-on-error-container" th:text="${conflit}">Detail</span>
+<span class="font-body-md text-body-md text-on-error-container" th:text="${conflit}">Détail</span>
 </div>
 </div>
 </div>
@@ -210,7 +210,7 @@
 <div class="px-xl py-lg border-b border-outline-variant flex justify-between items-center bg-surface-container-low">
 <div>
 <h3 class="font-headline-sm text-headline-sm text-primary">Importer un Creneau</h3>
-<p class="font-body-md text-body-md text-on-surface-variant">Ajoutez un nouveau cours a l'emploi du temps academique.</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Ajoutez un nouveau cours a l'emploi du temps académique.</p>
 </div>
 <button class="p-sm hover:bg-surface-container-high rounded-full transition-colors" onclick="document.getElementById('modal-ajout').classList.add('hidden')" type="button">
 <span class="material-symbols-outlined">close</span>
@@ -219,9 +219,9 @@
 <form class="p-xl space-y-lg" id="form-ajout-creneau" method="post" th:action="@{/emploi-du-temps}">
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-lg">
 <div class="space-y-xs">
-<label class="font-label-md text-label-md text-on-surface">Matiere</label>
+<label class="font-label-md text-label-md text-on-surface">Matière</label>
 <select class="w-full h-11 px-md bg-white border border-outline rounded-lg font-body-md text-body-md focus:ring-2 focus:ring-primary focus:border-primary transition-all" name="matiereId" required="required">
-<option disabled="disabled" selected="selected" value="">Selectionner une matiere</option>
+<option disabled="disabled" selected="selected" value="">Selectionner une matière</option>
 <option th:each="m : ${matieres}" th:text="${m.nom}" th:value="${m.id}"></option>
 </select>
 </div>
@@ -310,7 +310,7 @@
 <span class="material-symbols-outlined text-on-secondary-container">upload_file</span>
 </div>
 <div>
-<h3 class="font-headline-sm text-headline-sm text-primary">Apercu de l'importation</h3>
+<h3 class="font-headline-sm text-headline-sm text-primary">Aperçu de l'importation</h3>
 <p class="font-label-sm text-label-sm text-on-surface-variant" th:text="'Fichier : ' + ${importFichierNom}">Fichier</p>
 </div>
 </div>
@@ -342,7 +342,7 @@
 <tr>
 <th class="px-lg py-sm border-b border-outline-variant font-label-sm text-label-sm text-on-surface-variant uppercase">Jour</th>
 <th class="px-lg py-sm border-b border-outline-variant font-label-sm text-label-sm text-on-surface-variant uppercase">Classe</th>
-<th class="px-lg py-sm border-b border-outline-variant font-label-sm text-label-sm text-on-surface-variant uppercase">Matiere</th>
+<th class="px-lg py-sm border-b border-outline-variant font-label-sm text-label-sm text-on-surface-variant uppercase">Matière</th>
 <th class="px-lg py-sm border-b border-outline-variant font-label-sm text-label-sm text-on-surface-variant uppercase">Horaire</th>
 <th class="px-lg py-sm border-b border-outline-variant font-label-sm text-label-sm text-on-surface-variant uppercase">Statut</th>
 </tr>
@@ -351,13 +351,13 @@
 <tr class="hover:bg-surface-container-low transition-colors" th:classappend="${!ligne.valide} ? 'bg-error-container/5'" th:each="ligne : ${importApercu}">
 <td class="px-lg py-md font-label-md text-label-md" th:classappend="${ligne.statut == 'JOUR_INVALIDE'} ? 'text-error'" th:text="${ligne.jourTexte}">Jour</td>
 <td class="px-lg py-md font-body-md text-body-md text-on-surface-variant" th:classappend="${ligne.statut == 'CLASSE_INCONNUE'} ? 'text-error'" th:text="${ligne.classeTexte}">Classe</td>
-<td class="px-lg py-md font-body-md text-body-md text-on-surface-variant" th:classappend="${ligne.statut == 'MATIERE_INCONNUE'} ? 'text-error'" th:text="${ligne.matiereTexte}">Matiere</td>
+<td class="px-lg py-md font-body-md text-body-md text-on-surface-variant" th:classappend="${ligne.statut == 'MATIERE_INCONNUE'} ? 'text-error'" th:text="${ligne.matiereTexte}">Matière</td>
 <td class="px-lg py-md font-code text-code text-on-surface-variant" th:classappend="${ligne.statut == 'HORAIRE_INVALIDE'} ? 'text-error'" th:text="${ligne.heureDebut} + ' - ' + ${ligne.heureFin}">horaire</td>
 <td class="px-lg py-md">
 <span class="inline-flex items-center gap-1 bg-green-50 text-green-700 px-2 py-0.5 rounded-full font-label-sm text-label-sm" th:if="${ligne.statut == 'VALIDE'}"><span class="material-symbols-outlined text-[14px]">check</span> Valide</span>
 <span class="inline-flex items-center gap-1 bg-error-container text-on-error-container px-2 py-0.5 rounded-full font-label-sm text-label-sm" th:if="${ligne.statut == 'JOUR_INVALIDE'}"><span class="material-symbols-outlined text-[14px]">warning</span> Jour invalide</span>
 <span class="inline-flex items-center gap-1 bg-error-container text-on-error-container px-2 py-0.5 rounded-full font-label-sm text-label-sm" th:if="${ligne.statut == 'CLASSE_INCONNUE'}"><span class="material-symbols-outlined text-[14px]">error</span> Classe inconnue</span>
-<span class="inline-flex items-center gap-1 bg-error-container text-on-error-container px-2 py-0.5 rounded-full font-label-sm text-label-sm" th:if="${ligne.statut == 'MATIERE_INCONNUE'}"><span class="material-symbols-outlined text-[14px]">error</span> Matiere inconnue</span>
+<span class="inline-flex items-center gap-1 bg-error-container text-on-error-container px-2 py-0.5 rounded-full font-label-sm text-label-sm" th:if="${ligne.statut == 'MATIERE_INCONNUE'}"><span class="material-symbols-outlined text-[14px]">error</span> Matière inconnue</span>
 <span class="inline-flex items-center gap-1 bg-error-container text-on-error-container px-2 py-0.5 rounded-full font-label-sm text-label-sm" th:if="${ligne.statut == 'HORAIRE_INVALIDE'}"><span class="material-symbols-outlined text-[14px]">warning</span> Horaire invalide</span>
 </td>
 </tr>
@@ -368,7 +368,7 @@
 <div class="px-xl py-lg bg-surface-container-low border-t border-outline-variant flex items-center justify-between">
 <div class="flex items-center gap-sm text-on-surface-variant">
 <span class="material-symbols-outlined text-[20px]">info</span>
-<p class="text-label-sm font-label-sm">Format attendu : Jour | Classe | Matiere | Enseignant | Salle | Heure debut | Heure fin. Les lignes en erreur ne seront pas importees.</p>
+<p class="text-label-sm font-label-sm">Format attendu : Jour | Classe | Matière | Enseignant | Salle | Heure debut | Heure fin. Les lignes en erreur ne seront pas importees.</p>
 </div>
 <div class="flex items-center gap-md">
 <a class="px-lg py-sm rounded-lg border border-outline text-secondary font-label-md hover:bg-surface-container-high transition-colors" th:href="@{/emploi-du-temps(classeId=${classeIdImport})}">Annuler</a>

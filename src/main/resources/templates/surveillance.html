@@ -51,16 +51,16 @@
 <div class="px-5 py-3 border-b border-gray-200"><h3 class="font-semibold">Registre des absences</h3></div>
 <table class="w-full text-left text-sm">
 <thead class="bg-gray-50 text-gray-500 uppercase text-xs">
-<tr><th class="px-5 py-3">Eleve</th><th class="px-5 py-3">Date</th><th class="px-5 py-3">Periode</th><th class="px-5 py-3">Motif</th><th class="px-5 py-3">Statut</th><th class="px-5 py-3 text-right">Actions</th></tr>
+<tr><th class="px-5 py-3">Élève</th><th class="px-5 py-3">Date</th><th class="px-5 py-3">Période</th><th class="px-5 py-3">Motif</th><th class="px-5 py-3">Statut</th><th class="px-5 py-3 text-right">Actions</th></tr>
 </thead>
 <tbody class="divide-y divide-gray-100">
 <tr th:if="${absences.isEmpty()}">
 <td class="px-5 py-8 text-center text-gray-500" colspan="6">Aucune absence enregistree pour l'instant.</td>
 </tr>
 <tr th:each="a : ${absences}">
-<td class="px-5 py-3 font-medium" th:text="${a.eleve != null ? a.eleve.prenom + ' ' + a.eleve.nom : '?'}">Eleve</td>
+<td class="px-5 py-3 font-medium" th:text="${a.eleve != null ? a.eleve.prenom + ' ' + a.eleve.nom : '?'}">Élève</td>
 <td class="px-5 py-3" th:text="${#temporals.format(a.date, 'dd/MM/yyyy')}">--</td>
-<td class="px-5 py-3 text-gray-500" th:text="${a.periode}">Periode</td>
+<td class="px-5 py-3 text-gray-500" th:text="${a.periode}">Période</td>
 <td class="px-5 py-3 text-gray-500" th:text="${a.motif}">Motif</td>
 <td class="px-5 py-3">
 <span class="px-2 py-0.5 rounded-full text-xs font-medium" th:classappend="${a.estJustifiee} ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'" th:text="${a.estJustifiee} ? 'Justifiee' : 'Non justifiee'">Statut</span>
@@ -85,7 +85,7 @@
 <div class="px-5 py-4 flex justify-between items-start" th:each="p : ${programmes}">
 <div>
 <p class="font-medium" th:text="${p.titre}">Titre</p>
-<p class="text-xs text-gray-500" th:text="(${p.classe != null ? p.classe.nom : 'Toutes classes'}) + (${p.matiere != null} ? ' • ' + ${p.matiere.nom} : '') + ' - ' + ${#temporals.format(p.dateDebut, 'dd/MM')} + ' au ' + ${#temporals.format(p.dateFin, 'dd/MM/yyyy')}">Periode</p>
+<p class="text-xs text-gray-500" th:text="(${p.classe != null ? p.classe.nom : 'Toutes classes'}) + (${p.matiere != null} ? ' • ' + ${p.matiere.nom} : '') + ' - ' + ${#temporals.format(p.dateDebut, 'dd/MM')} + ' au ' + ${#temporals.format(p.dateFin, 'dd/MM/yyyy')}">Période</p>
 </div>
 <div class="flex items-center gap-3">
 <span class="px-2 py-0.5 rounded-full text-xs font-medium" th:classappend="${p.statut == 'PUBLIE'} ? 'bg-green-100 text-green-800' : 'bg-gray-100 text-gray-600'" th:text="${p.statut}">Statut</span>

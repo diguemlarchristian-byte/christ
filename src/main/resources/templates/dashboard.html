@@ -162,7 +162,7 @@
           th:if="${utilisateurConnecte != null and utilisateurConnecte.role != 'DIRECTEUR'}">
 <div class="flex justify-between items-center">
 <h3 class="font-headline-sm text-headline-sm text-primary">Revenus</h3>
-<span class="font-label-sm text-label-sm text-on-surface-variant" th:text="${anneeScolaire}">Annee</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant" th:text="${anneeScolaire}">Année</span>
 </div>
 <div class="flex items-end gap-xs">
 <div class="flex flex-col items-center flex-1 gap-xs" th:each="mois, iStat : ${paiementsLabels}">
@@ -176,7 +176,7 @@
 <!-- Activites recentes (alertes reelles) -->
 <section class="space-y-sm">
 <div class="flex justify-between items-center px-xs">
-<h3 class="font-headline-sm text-headline-sm text-primary">Activites recentes</h3>
+<h3 class="font-headline-sm text-headline-sm text-primary">Activités recentes</h3>
 <a class="font-label-md text-label-md text-primary" href="/journal">Voir tout</a>
 </div>
 <div class="space-y-sm">
@@ -227,7 +227,7 @@
 <header class="h-16 fixed top-0 right-0 left-sidebar-width bg-surface-container-lowest dark:bg-surface-container-low border-b border-outline-variant dark:border-outline flex justify-between items-center px-lg z-40">
 <form action="/recherche" class="flex items-center bg-surface-container-high dark:bg-surface-container-highest px-md py-xs rounded-lg w-96 transition-all duration-200 ease-in-out" method="get">
 <span class="material-symbols-outlined text-on-surface-variant mr-sm">search</span>
-<input class="bg-transparent border-none focus:ring-0 text-body-md font-body-md w-full placeholder:text-on-surface-variant" name="q" placeholder="Rechercher eleves, classes, dossiers..." type="text"/>
+<input class="bg-transparent border-none focus:ring-0 text-body-md font-body-md w-full placeholder:text-on-surface-variant" name="q" placeholder="Rechercher élèves, classes, dossiers..." type="text"/>
 </form>
 <div class="flex items-center gap-lg">
 <button class="relative text-on-surface-variant hover:bg-surface-container-high p-sm rounded-full transition-all duration-200">
@@ -245,7 +245,7 @@
 <span th:case="'SECRETAIRE'">Secretaire</span>
 <span th:case="'TRESORIER'">Tresorier</span>
 <span th:case="'ENSEIGNANT'">Enseignant</span>
-<span th:case="'ELEVE'">Eleve</span>
+<span th:case="'ELEVE'">Élève</span>
 <span th:case="'SUPER_ADMIN'">Super administrateur</span>
 <span th:case="*" th:text="${utilisateurConnecte.role}">Role</span>
 </p>
@@ -259,8 +259,8 @@
 <!-- En-tete du tableau de bord -->
 <div class="mb-xl flex justify-between items-end">
 <div>
-<h2 class="font-headline-lg text-headline-lg">Vue d'ensemble de l'etablissement</h2>
-<p class="font-body-md text-body-md text-on-surface-variant" th:text="${(utilisateurConnecte != null ? 'Bon retour, ' + utilisateurConnecte.prenom : 'Bon retour') + '. Voici l''activite de ' + nomEtablissement + ' aujourd''hui.'}">Bon retour.</p>
+<h2 class="font-headline-lg text-headline-lg">Vue d'ensemble de l'établissement</h2>
+<p class="font-body-md text-body-md text-on-surface-variant" th:text="${(utilisateurConnecte != null ? 'Bon retour, ' + utilisateurConnecte.prenom : 'Bon retour') + '. Voici l''activité de ' + nomEtablissement + ' aujourd''hui.'}">Bon retour.</p>
 </div>
 <a class="bg-primary text-on-primary font-label-md text-label-md px-lg py-md rounded-lg flex items-center gap-sm hover:brightness-110 active:scale-95 transition-all" href="/journal">
 <span class="material-symbols-outlined text-[20px]">assessment</span>
@@ -271,11 +271,11 @@
 <div class="grid grid-cols-1 md:grid-cols-3 gap-lg mb-xl">
 <div class="bg-surface-container-lowest border border-outline-variant p-lg rounded-xl flex items-center justify-between">
 <div>
-<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Total eleves</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Total élèves</p>
 <h3 class="font-headline-md text-headline-md mt-xs" th:text="${totalEleves}">0</h3>
 <div class="flex items-center mt-sm text-primary">
 <span class="material-symbols-outlined text-[16px] mr-xs">school</span>
-<span class="font-label-sm text-label-sm" th:text="${'Repartis sur ' + totalClasses + ' classe(s)'}">0 classes</span>
+<span class="font-label-sm text-label-sm" th:text="${'Répartis sur ' + totalClasses + ' classe(s)'}">0 classes</span>
 </div>
 </div>
 <div class="w-14 h-14 bg-primary-fixed rounded-full flex items-center justify-center text-on-primary-fixed">
@@ -301,7 +301,7 @@
 <h3 class="font-headline-md text-headline-md mt-xs" th:text="${totalAbsences}">0</h3>
 <div class="flex items-center mt-sm text-on-surface-variant">
 <span class="material-symbols-outlined text-[16px] mr-xs">event_busy</span>
-<span class="font-label-sm text-label-sm" th:text="${'Annee ' + anneeScolaire}">Annee scolaire</span>
+<span class="font-label-sm text-label-sm" th:text="${'Année ' + anneeScolaire}">Année scolaire</span>
 </div>
 </div>
 <div class="w-14 h-14 bg-tertiary-fixed rounded-full flex items-center justify-center text-on-tertiary-fixed">
@@ -315,7 +315,7 @@
 <div class="lg:col-span-2 bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden flex flex-col">
 <div class="p-lg border-b border-outline-variant flex justify-between items-center">
 <h4 class="font-headline-sm text-headline-sm">Absences mensuelles</h4>
-<span class="bg-surface-container-low border-outline-variant text-label-sm font-label-sm rounded-lg px-md py-xs" th:text="${anneeScolaire}">Annee</span>
+<span class="bg-surface-container-low border-outline-variant text-label-sm font-label-sm rounded-lg px-md py-xs" th:text="${anneeScolaire}">Année</span>
 </div>
 <div class="p-lg flex-grow flex flex-col justify-end min-h-[350px] bg-gradient-to-t from-surface-container-low/20 to-transparent">
 <div class="flex items-end justify-between gap-sm h-full w-full px-lg">
@@ -331,7 +331,7 @@
 <!-- Fil d'activite / alertes reelles -->
 <div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden flex flex-col">
 <div class="p-lg border-b border-outline-variant">
-<h4 class="font-headline-sm text-headline-sm">Alertes et activite</h4>
+<h4 class="font-headline-sm text-headline-sm">Alertes et activité</h4>
 </div>
 <div class="flex-grow p-lg space-y-lg overflow-y-auto max-h-[400px]">
 <div class="flex gap-md" th:each="alerte : ${alertes}">
@@ -360,7 +360,7 @@
 Tous les enseignants ont commence leur saisie.
 </p>
 <p class="font-body-md text-body-md text-on-surface-variant" th:if="${saisiesNonRemplies > 0}">
-Autant de couples enseignant / matiere / classe encore vides.
+Autant de couples enseignant / matière / classe encore vides.
 </p>
 <a class="font-label-md text-label-md text-primary hover:underline flex items-center gap-xs" href="/direction/suivi">
 Voir le detail
@@ -369,14 +369,14 @@ Voir le detail
 </div>
 </div>
 <div class="md:col-span-1 border-r border-outline-variant pr-lg" th:if="${utilisateurConnecte != null and utilisateurConnecte.role != 'DIRECTEUR'}">
-<h4 class="font-headline-sm text-headline-sm mb-md">Resume budgetaire</h4>
+<h4 class="font-headline-sm text-headline-sm mb-md">Résumé budgétaire</h4>
 <div class="bg-surface-container-low rounded-lg p-md space-y-md">
 <div>
 <p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Revenus prevus</p>
 <p class="font-headline-sm text-headline-sm text-primary" th:text="${#numbers.formatDecimal(budgetRevenu,0,'COMMA',0,'POINT')} + ' FCFA'">0</p>
 </div>
 <div>
-<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Depenses prevues</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Dépenses prevues</p>
 <p class="font-headline-sm text-headline-sm text-error" th:text="${#numbers.formatDecimal(budgetDepense,0,'COMMA',0,'POINT')} + ' FCFA'">0</p>
 </div>
 <div>
@@ -387,7 +387,7 @@ Voir le detail
 </div>
 <div class="md:col-span-3">
 <div class="flex items-center justify-between mb-md">
-<h4 class="font-headline-sm text-headline-sm">Repartition des notes par mention</h4>
+<h4 class="font-headline-sm text-headline-sm">Répartition des notes par mention</h4>
 <a class="font-label-md text-label-md text-primary hover:underline flex items-center gap-xs" href="/notes/saisie">
 Gerer les notes
 <span class="material-symbols-outlined text-[18px]">arrow_forward</span>

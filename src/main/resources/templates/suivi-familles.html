@@ -47,7 +47,7 @@
 <header class="mb-lg">
   <h1 class="text-headline-lg text-primary">Suivi des familles</h1>
   <p class="text-body-md text-on-surface-variant mt-1">
-    Remises accordees et versements convenus, pour l'annee
+    Remises accordees et versements convenus, pour l'année
     <span class="font-medium" th:text="${anneeScolaire}">2026-2027</span>.
   </p>
 </header>
@@ -66,13 +66,13 @@
           th:text="${#lists.size(echeancesEnRetard)} + ' versement(s) en retard'">0 versement</span>
   </div>
   <p class="text-body-md text-on-surface-variant mt-1">
-    Des echeances convenues sont depassees sans reglement. Les eleves concernes apparaissent en tete de liste.
+    Des echeances convenues sont depassees sans reglement. Les élèves concernes apparaissent en tete de liste.
   </p>
 </div>
 
 <form class="mb-lg flex flex-wrap gap-sm" method="get" th:action="@{/suivi-familles}">
   <input class="flex-1 min-w-[14rem] p-sm border border-outline-variant rounded-lg text-body-md"
-         name="recherche" placeholder="Rechercher un eleve par nom ou matricule" th:value="${recherche}" type="search"/>
+         name="recherche" placeholder="Rechercher un élève par nom ou matricule" th:value="${recherche}" type="search"/>
   <button class="px-md py-sm rounded-lg bg-primary text-on-primary text-label-md hover:opacity-90 transition-all" type="submit">
     Rechercher
   </button>
@@ -83,7 +83,7 @@
 <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-xl text-center"
      th:if="${#lists.isEmpty(eleves)}">
   <span class="material-symbols-outlined text-on-surface-variant text-[40px]">group</span>
-  <p class="text-body-md mt-sm">Aucun eleve a afficher.</p>
+  <p class="text-body-md mt-sm">Aucun élève a afficher.</p>
 </div>
 
 <div class="space-y-sm">
@@ -148,7 +148,7 @@
       <div>
         <h3 class="text-label-md mb-sm">Remises accordees</h3>
         <p class="text-body-md text-on-surface-variant" th:if="${#lists.isEmpty(s.remisesAccordees)}">
-          Aucune remise. L'eleve doit la totalite des frais obligatoires de son niveau.
+          Aucune remise. L'élève doit la totalite des frais obligatoires de son niveau.
         </p>
         <div class="flex flex-wrap items-center gap-sm p-sm rounded-lg bg-surface-container-low mb-sm"
              th:each="r : ${s.remisesAccordees}">
@@ -196,7 +196,7 @@
 
       <!-- Echeancier -->
       <div class="pt-md border-t border-outline-variant">
-        <h3 class="text-label-md mb-sm">Echeancier de paiement</h3>
+        <h3 class="text-label-md mb-sm">Échéancier de paiement</h3>
 
         <p class="text-body-md text-on-surface-variant" th:if="${#lists.isEmpty(s.echeances)}">
           Aucun echeancier. La famille doit regler la totalite sans date convenue.

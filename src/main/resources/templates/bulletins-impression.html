@@ -269,7 +269,7 @@
         </div>
         <div>
           <h2 class="font-headline-md text-headline-md text-primary tracking-tight"
-            th:text="${#strings.toUpperCase(nomEtab)}">ETABLISSEMENT</h2>
+            th:text="${#strings.toUpperCase(nomEtab)}">ÉTABLISSEMENT</h2>
           <p class="font-body-md text-body-md text-on-surface-variant italic mb-1"
             th:if="${devise != null and !devise.isEmpty()}" th:text="'« ' + ${devise} + ' »'">Devise</p>
           <p class="font-label-md text-label-md text-on-surface-variant"
@@ -280,7 +280,7 @@
       </div>
       <div class="text-left md:text-right shrink-0">
         <h3 class="font-headline-sm text-headline-sm text-on-surface" th:text="'ANNÉE SCOLAIRE ' + ${b.anneeScolaire}">
-          Annee</h3>
+          Année</h3>
         <div
           class="inline-block mt-1 px-md py-1 bg-secondary-container text-on-secondary-container rounded font-label-md text-label-md"
           th:text="${trimestre == 1 ? 'PREMIER' : (trimestre == 2 ? 'DEUXIEME' : 'TROISIEME')} + ' TRIMESTRE'">TRIMESTRE
@@ -303,7 +303,7 @@
           <div>
             <span class="font-label-sm text-label-sm text-outline uppercase block">Élève</span>
             <span class="font-headline-sm text-headline-sm font-bold"
-              th:text="${#strings.toUpperCase(b.eleve.nom)} + ' ' + ${b.eleve.prenom}">Eleve</span>
+              th:text="${#strings.toUpperCase(b.eleve.nom)} + ' ' + ${b.eleve.prenom}">Élève</span>
           </div>
           <div class="flex flex-wrap gap-xl mt-1">
             <div>
@@ -359,7 +359,7 @@
               <td class="px-md py-xs font-bold tracking-wider" colspan="9" th:text="${entree.key}">Pole</td>
             </tr>
             <tr class="hover:bg-surface-bright transition-colors" th:each="ligne : ${entree.value}">
-              <td class="px-md py-sm font-semibold" th:text="${ligne.matiere.nom}">Matiere</td>
+              <td class="px-md py-sm font-semibold" th:text="${ligne.matiere.nom}">Matière</td>
               <td class="px-md py-sm text-center" th:text="${ligne.matiere.coefficient}">--</td>
               <td class="px-md py-sm text-center font-bold"
                 th:text="${ligne.moyenneDevoir1 != null ? ligne.moyenneDevoir1 : '—'}">--</td>

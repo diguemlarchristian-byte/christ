@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>EduSystem Pro | Structure academique</title>
+<title>EduSystem Pro | Structure académique</title>
 <link rel="stylesheet" href="/css/fonts.css">
 <script src="/js/tailwind.js"></script>
 <script id="tailwind-config" th:inline="javascript">
@@ -46,7 +46,7 @@
 <main class="md:ml-sidebar-width p-md sm:p-lg pb-24 md:pb-lg max-w-[1440px]">
 
 <header class="mb-lg">
-  <h1 class="text-headline-lg text-primary">Structure academique</h1>
+  <h1 class="text-headline-lg text-primary">Structure académique</h1>
   <p class="text-body-md text-on-surface-variant mt-1">
     Parcours, unites d'enseignement et elements constitutifs. Un semestre doit totaliser
     <span class="font-medium nombre" th:text="${creditsAttendus}">30</span> credits pour porter une deliberation.
@@ -84,7 +84,7 @@
                  class="w-full px-sm py-2 border border-outline-variant rounded-lg text-body-md nombre"/>
         </label>
         <div class="sm:col-span-4">
-          <button type="submit" class="px-lg py-2 bg-primary text-on-primary rounded-lg text-label-md">Creer</button>
+          <button type="submit" class="px-lg py-2 bg-primary text-on-primary rounded-lg text-label-md">Créer</button>
         </div>
       </form>
     </details>
@@ -211,11 +211,11 @@
               <!-- Sans matiere, cet element reste un intitule libre : aucune note ne peut le
                    rejoindre, et son unite se calcule sans lui. C'est le lien qui manquait. -->
               <label class="space-y-1">
-                <span class="text-label-sm text-on-surface-variant">Matiere</span>
+                <span class="text-label-sm text-on-surface-variant">Matière</span>
                 <select name="matiereId"
                         class="w-full px-sm py-2 border border-outline-variant rounded-lg text-body-md">
                   <option value="">A rattacher</option>
-                  <option th:each="m : ${matieres}" th:value="${m.id}" th:text="${m.nom}">Matiere</option>
+                  <option th:each="m : ${matieres}" th:value="${m.id}" th:text="${m.nom}">Matière</option>
                 </select>
               </label>
               <label class="space-y-1">

@@ -274,7 +274,7 @@
           <img th:if="${logoDataUri != null}" th:src="${logoDataUri}" alt="Logo" />
         </td>
         <td>
-          <p class="etab-nom" th:text="${nomEtab != null ? #strings.toUpperCase(nomEtab) : 'ETABLISSEMENT'}">NOM ETABLISSEMENT</p>
+          <p class="etab-nom" th:text="${nomEtab != null ? #strings.toUpperCase(nomEtab) : 'ÉTABLISSEMENT'}">NOM ÉTABLISSEMENT</p>
           <p class="etab-info" th:if="${adresseEtab != null and !#strings.isEmpty(adresseEtab)}" th:text="${adresseEtab}">Adresse</p>
           <p class="etab-info" th:if="${emailEtab != null and !#strings.isEmpty(emailEtab)}" th:text="${emailEtab}">Email</p>
         </td>

@@ -134,7 +134,7 @@
 </div>
 <div class="flex flex-col items-center gap-xs relative flex-1">
 <div class="w-10 h-10 rounded-full bg-surface-container-highest text-on-surface-variant flex items-center justify-center font-bold text-label-md z-10">2</div>
-<span class="hidden sm:block font-label-sm text-label-sm text-secondary">Structure academique</span>
+<span class="hidden sm:block font-label-sm text-label-sm text-secondary">Structure académique</span>
 <div class="absolute top-5 left-1/2 w-full h-[2px] bg-outline-variant"></div>
 </div>
 <div class="flex flex-col items-center gap-xs relative flex-1">
@@ -151,19 +151,19 @@
 <!-- Carte de l'assistant -->
 <div class="bg-surface-container-lowest rounded-xl border border-outline-variant p-md sm:p-xl shadow-sm">
 <div class="mb-xl">
-<h1 class="font-headline-md text-headline-md text-primary mb-xs">Profil de l'etablissement</h1>
-<p class="font-body-md text-body-md text-secondary">Renseignez les informations fondamentales de votre etablissement. Ces informations apparaitront sur les documents academiques officiels et les communications systeme.</p>
+<h1 class="font-headline-md text-headline-md text-primary mb-xs">Profil de l'établissement</h1>
+<p class="font-body-md text-body-md text-secondary">Renseignez les informations fondamentales de votre établissement. Ces informations apparaitront sur les documents academiques officiels et les communications systeme.</p>
 </div>
 <div th:if="${erreur}" class="mb-lg p-md rounded-lg bg-[#ffdad6] text-[#93000a] font-body-md text-body-md" th:text="${erreur}"></div>
 <form class="space-y-xl" th:action="@{/inscription-ecole}" method="post">
 <!-- Identite -->
 <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
 <div class="flex flex-col gap-xs col-span-2">
-<label class="font-label-md text-label-md text-on-surface-variant" for="school-name">Nom de l'etablissement</label>
+<label class="font-label-md text-label-md text-on-surface-variant" for="school-name">Nom de l'établissement</label>
 <input class="w-full h-12 px-md border border-outline-variant rounded bg-white focus:ring-2 focus:ring-primary focus:border-primary transition-all font-body-md" id="school-name" name="nom" required="required" th:value="${donnees != null ? donnees.nom : ''}" placeholder="ex. Lycee Saint-Augustin" type="text">
 </div>
 <div class="flex flex-col gap-xs">
-<label class="font-label-md text-label-md text-on-surface-variant">Type d'etablissement</label>
+<label class="font-label-md text-label-md text-on-surface-variant">Type d'établissement</label>
 <div class="flex gap-sm">
 <label class="flex-1 flex items-center justify-center gap-sm p-md border border-outline-variant rounded cursor-pointer hover:bg-surface-container-low transition-colors group">
 <input class="w-4 h-4 text-primary border-outline-variant focus:ring-primary" name="categorie" type="radio" value="Public">
@@ -181,7 +181,7 @@
 <!-- Niveaux d'enseignement detailles -->
 <div class="flex flex-col gap-md">
 <label class="font-label-md text-label-md text-on-surface-variant">Niveaux d'enseignement</label>
-<p class="font-label-sm text-label-sm text-secondary -mt-xs">Cochez chaque niveau enseigne : une classe sera automatiquement creee pour chacun (vous pourrez ajouter des sections ou classes speciales ensuite depuis Gestion Academique).</p>
+<p class="font-label-sm text-label-sm text-secondary -mt-xs">Cochez chaque niveau enseigne : une classe sera automatiquement creee pour chacun (vous pourrez ajouter des sections ou classes speciales ensuite depuis Gestion Académique).</p>
 
 <div class="border border-outline-variant rounded-lg p-md">
 <label class="flex items-center gap-xs mb-sm cursor-pointer w-fit">
@@ -299,18 +299,18 @@
 <!-- Localisation et contact -->
 <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
 <div class="flex flex-col gap-xs col-span-2">
-<label class="font-label-md text-label-md text-on-surface-variant" for="address">Adresse complete de l'etablissement</label>
+<label class="font-label-md text-label-md text-on-surface-variant" for="address">Adresse complete de l'établissement</label>
 <div class="relative">
 <span class="material-symbols-outlined absolute left-md top-3 text-outline" data-icon="location_on">location_on</span>
 <input class="w-full h-12 pl-xl pr-md border border-outline-variant rounded bg-white focus:ring-2 focus:ring-primary focus:border-primary transition-all font-body-md" id="address" name="adresse" placeholder="Rue, ville, region, code postal" type="text">
 </div>
 </div>
 <div class="flex flex-col gap-xs">
-<label class="font-label-md text-label-md text-on-surface-variant" for="email">Email de l'etablissement</label>
-<input class="w-full h-12 px-md border border-outline-variant rounded bg-white focus:ring-2 focus:ring-primary focus:border-primary transition-all font-body-md" id="email" name="email" placeholder="admin@etablissement.com" type="email">
+<label class="font-label-md text-label-md text-on-surface-variant" for="email">Email de l'établissement</label>
+<input class="w-full h-12 px-md border border-outline-variant rounded bg-white focus:ring-2 focus:ring-primary focus:border-primary transition-all font-body-md" id="email" name="email" placeholder="admin@établissement.com" type="email">
 </div>
 <div class="flex flex-col gap-xs">
-<label class="font-label-md text-label-md text-on-surface-variant" for="phone">Numero de telephone</label>
+<label class="font-label-md text-label-md text-on-surface-variant" for="phone">Numéro de telephone</label>
 <input class="w-full h-12 px-md border border-outline-variant rounded bg-white focus:ring-2 focus:ring-primary focus:border-primary transition-all font-body-md" id="phone" name="telephone" placeholder="+33 1 23 45 67 89" type="tel">
 </div>
 </div>
@@ -364,7 +364,7 @@
 <footer class="w-full py-xl px-lg flex flex-col md:flex-row justify-between items-center gap-md bg-tertiary dark:bg-tertiary-container text-on-tertiary dark:text-on-tertiary-container">
 <div class="flex flex-col gap-xs">
 <span class="font-headline-sm text-headline-sm text-on-tertiary">EduSystem Pro</span>
-<p class="font-label-sm text-label-sm text-on-tertiary-container">© 2026 EduSystem Pro. Gestion academique agreee.</p>
+<p class="font-label-sm text-label-sm text-on-tertiary-container">© 2026 EduSystem Pro. Gestion académique agreee.</p>
 </div>
 <div class="flex flex-wrap gap-md">
 <a class="font-label-sm text-label-sm text-on-tertiary-container hover:text-white transition-colors" href="#">Politique de confidentialite</a>

@@ -22,7 +22,7 @@
 </a>
 <a class="flex items-center px-md py-sm rounded transition-all duration-200 text-on-tertiary-container/70 hover:text-on-tertiary hover:bg-tertiary-container/50" th:href="@{/secretariat}" th:if="${utilisateurConnecte != null and (utilisateurConnecte.role == 'ADMIN' or utilisateurConnecte.role == 'SECRETAIRE' or utilisateurConnecte.role == 'TRESORIER' or utilisateurConnecte.role == 'COMPTABLE')}">
 <span class="material-symbols-outlined mr-md">group</span>
-<span class="font-body-md text-body-md">Eleves</span>
+<span class="font-body-md text-body-md">Élèves</span>
 </a>
 <a th:class="'flex items-center px-md py-sm transition-all duration-200 ' + (${activePage == 'financier'} ? 'border-l-4 border-primary text-on-tertiary bg-on-tertiary-fixed-variant/10' : 'rounded text-on-tertiary-container/70 hover:text-on-tertiary hover:bg-tertiary-container/50')" th:href="@{/finances}">
 <span class="material-symbols-outlined mr-md">payments</span>
@@ -30,7 +30,7 @@
 </a>
 <a th:class="'flex items-center px-md py-sm transition-all duration-200 ' + (${activePage == 'frais'} ? 'border-l-4 border-primary text-on-tertiary bg-on-tertiary-fixed-variant/10' : 'rounded text-on-tertiary-container/70 hover:text-on-tertiary hover:bg-tertiary-container/50')" th:href="@{/frais}">
 <span class="material-symbols-outlined mr-md">receipt_long</span>
-<span class="font-body-md text-body-md">Frais de scolarite</span>
+<span class="font-body-md text-body-md">Frais de scolarité</span>
 </a>
 <a th:class="'flex items-center px-md py-sm transition-all duration-200 ' + (${activePage == 'suivi-familles'} ? 'border-l-4 border-primary text-on-tertiary bg-on-tertiary-fixed-variant/10' : 'rounded text-on-tertiary-container/70 hover:text-on-tertiary hover:bg-tertiary-container/50')" th:href="@{/suivi-familles}">
 <span class="material-symbols-outlined mr-md">family_restroom</span>
@@ -50,7 +50,7 @@
 </a>
 <a class="flex items-center px-md py-sm rounded transition-all duration-200 text-on-tertiary-container/70 hover:text-on-tertiary hover:bg-tertiary-container/50" th:href="@{/examens}" th:if="${utilisateurConnecte != null and (utilisateurConnecte.role == 'ADMIN' or utilisateurConnecte.role == 'ENSEIGNANT' or utilisateurConnecte.role == 'SECRETAIRE')}">
 <span class="material-symbols-outlined mr-md">school</span>
-<span class="font-body-md text-body-md">Academique</span>
+<span class="font-body-md text-body-md">Académique</span>
 </a>
 <a class="flex items-center px-md py-sm rounded transition-all duration-200 text-on-tertiary-container/70 hover:text-on-tertiary hover:bg-tertiary-container/50" th:href="@{/personnel}" th:if="${utilisateurConnecte != null and (utilisateurConnecte.role == 'ADMIN' or utilisateurConnecte.role == 'ENSEIGNANT' or utilisateurConnecte.role == 'TRESORIER' or utilisateurConnecte.role == 'COMPTABLE')}">
 <span class="material-symbols-outlined mr-md">badge</span>
@@ -58,7 +58,7 @@
 </a>
 <a class="flex items-center px-md py-sm rounded transition-all duration-200 text-on-tertiary-container/70 hover:text-on-tertiary hover:bg-tertiary-container/50" th:href="@{/journal(module='FINANCES')}">
 <span class="material-symbols-outlined mr-md">history</span>
-<span class="font-body-md text-body-md">Journal d'activite</span>
+<span class="font-body-md text-body-md">Journal d'activité</span>
 </a>
 </nav>
 </body>

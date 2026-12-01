@@ -117,7 +117,7 @@ class CoherenceRegimeUniversitaireTest {
         // reste vide, et l'administrateur n'a aucune raison de deviner lesquels remplir.
         assertTrue(description.contains("le parcours qu'elle suit"),
             "une classe sans parcours ne renvoie a aucune unite d'enseignement");
-        assertTrue(description.contains("la matiere qui porte ses notes"),
+        assertTrue(description.contains("la matière qui porte ses notes"),
             "un element sans matiere ne peut recevoir aucune note");
     }
 
@@ -127,7 +127,7 @@ class CoherenceRegimeUniversitaireTest {
         int regime = parametres.indexOf("Le mode universitaire");
         String description = parametres.substring(regime, Math.min(parametres.length(), regime + 700));
 
-        assertTrue(description.contains("Structure academique"),
+        assertTrue(description.contains("Structure académique"),
             "elle doit nommer l'ecran que la bascule ouvre reellement");
         assertTrue(description.contains("masque les reglages propres au trimestre"),
             "et prevenir de ce qu'elle retire");

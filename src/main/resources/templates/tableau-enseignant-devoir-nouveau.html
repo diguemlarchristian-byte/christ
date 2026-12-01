@@ -29,8 +29,8 @@
 <div>
 <p class="font-bold text-gray-900">Aucune classe ne vous est encore attribuee.</p>
 <p class="text-sm text-gray-600 mt-1">
-Un devoir se rattache toujours a une classe et a une matiere. Demandez a
-l'administration de vous affecter vos classes et vos matieres : elles apparaitront
+Un devoir se rattache toujours a une classe et a une matière. Demandez a
+l'administration de vous affecter vos classes et vos matières : elles apparaitront
 ici aussitot.
 </p>
 <a class="inline-block mt-3 text-sm text-blue-900 hover:underline" href="/tableau-enseignant">Retour a mon tableau</a>
@@ -59,7 +59,7 @@ ici aussitot.
 </select>
 </div>
 <div>
-<label class="text-xs text-gray-500 block mb-1">Matiere</label>
+<label class="text-xs text-gray-500 block mb-1">Matière</label>
 <select class="w-full p-2 border border-gray-300 rounded-lg" name="matiereId">
 <option value="">—</option>
 <option th:each="m : ${matieres}" th:text="${m.nom}" th:value="${m.id}"></option>
@@ -89,12 +89,12 @@ ici aussitot.
 
 <div class="flex items-center gap-2">
 <input id="publierImmediatement" name="publierImmediatement" type="checkbox" value="true"/>
-<label class="text-sm text-gray-700" for="publierImmediatement">Publier immediatement (visible par les eleves de la classe)</label>
+<label class="text-sm text-gray-700" for="publierImmediatement">Publier immediatement (visible par les élèves de la classe)</label>
 </div>
 
 <div class="flex justify-end gap-3 pt-4">
 <a class="px-5 py-2 border border-gray-300 rounded-lg" href="/tableau-enseignant/devoirs">Annuler</a>
-<button class="px-5 py-2 bg-blue-900 text-white rounded-lg font-medium" type="submit">Creer le devoir</button>
+<button class="px-5 py-2 bg-blue-900 text-white rounded-lg font-medium" type="submit">Créer le devoir</button>
 </div>
 </form>
 </div>

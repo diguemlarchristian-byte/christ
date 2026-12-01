@@ -29,7 +29,7 @@ Comparer un bulletin papier a l'archive produite au moment du paiement.
 <p class="text-sm text-gray-600 mb-md">
 Chaque bulletin est archive en PDF a l'instant ou il passe a « paye », et porte un code
 imprime en bas de page. Saisir ce code ici indique s'il correspond bien a une archive de
-cet etablissement, et ce qu'elle contient.
+cet établissement, et ce qu'elle contient.
 </p>
 <form class="flex flex-col sm:flex-row gap-3 sm:items-end" method="get" th:action="@{/rh/salaires/verifier}">
 <div class="flex-1">
@@ -47,7 +47,7 @@ cet etablissement, et ce qu'elle contient.
 <div>
 <p class="font-bold text-red-800">Aucune archive ne porte ce code.</p>
 <p class="text-sm text-gray-600 mt-1">
-Le document presente ne provient pas de cet etablissement, le code a ete mal recopie,
+Le document presente ne provient pas de cet établissement, le code a ete mal recopie,
 ou le bulletin a ete edite avant la mise en place de l'archivage.
 </p>
 </div>
@@ -65,8 +65,8 @@ ou le bulletin a ete edite avant la mise en place de l'archivage.
 <dd class="font-medium" th:text="${bulletin.personnel.nom} + ' ' + ${bulletin.personnel.prenom}">Nom</dd>
 </div>
 <div class="flex justify-between gap-md">
-<dt class="text-gray-500">Periode</dt>
-<dd th:text="${nomMois} + ' ' + ${bulletin.annee}">Periode</dd>
+<dt class="text-gray-500">Période</dt>
+<dd th:text="${nomMois} + ' ' + ${bulletin.annee}">Période</dd>
 </div>
 <div class="flex justify-between gap-md">
 <dt class="text-gray-500">Net a payer</dt>

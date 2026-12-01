@@ -119,7 +119,7 @@
 <div class="min-w-0 flex-1">
 <h2 class="font-label-md text-label-md text-on-surface truncate" th:text="${contactActif != null ? contactActif.nom : correspondantActif}">Nom</h2>
 <p class="text-[11px] text-on-surface-variant truncate" th:if="${contactActif != null and contactActif.role == 'Secretariat'}">Secrétariat</p>
-<p class="text-[11px] text-on-surface-variant truncate" th:if="${contactActif != null and contactActif.role == 'Enseignant' and !#lists.isEmpty(contactActif.matieres)}" th:text="${T(java.lang.String).join(', ', contactActif.matieres)}">Matieres</p>
+<p class="text-[11px] text-on-surface-variant truncate" th:if="${contactActif != null and contactActif.role == 'Enseignant' and !#lists.isEmpty(contactActif.matieres)}" th:text="${T(java.lang.String).join(', ', contactActif.matieres)}">Matières</p>
 </div>
 </header>
 
@@ -363,7 +363,7 @@
 <div>
 <h2 class="font-label-md text-label-md text-on-surface" th:text="${contactActif != null ? contactActif.nom : correspondantActif}">Nom</h2>
 <p class="text-[11px] text-on-surface-variant" th:if="${contactActif != null and contactActif.role == 'Secretariat'}">Secretariat</p>
-<p class="text-[11px] text-on-surface-variant" th:if="${contactActif != null and contactActif.role == 'Enseignant' and !#lists.isEmpty(contactActif.matieres)}" th:text="${T(java.lang.String).join(', ', contactActif.matieres)}">Matieres</p>
+<p class="text-[11px] text-on-surface-variant" th:if="${contactActif != null and contactActif.role == 'Enseignant' and !#lists.isEmpty(contactActif.matieres)}" th:text="${T(java.lang.String).join(', ', contactActif.matieres)}">Matières</p>
 </div>
 </div>
 </div>
@@ -483,7 +483,7 @@
 <span class="material-symbols-outlined text-[48px] text-on-secondary-container" th:text="${contactActif != null and contactActif.role == 'Secretariat'} ? 'account_balance' : 'person'">person</span>
 </div>
 <h3 class="font-headline-sm text-headline-sm text-on-surface" th:text="${contactActif != null ? contactActif.nom : correspondantActif}">Nom</h3>
-<p class="text-label-sm text-on-surface-variant uppercase tracking-tighter" th:text="${contactActif != null and contactActif.role == 'Secretariat' ? 'Etablissement' : (contactActif != null ? contactActif.role : '')}">Role</p>
+<p class="text-label-sm text-on-surface-variant uppercase tracking-tighter" th:text="${contactActif != null and contactActif.role == 'Secretariat' ? 'Établissement' : (contactActif != null ? contactActif.role : '')}">Role</p>
 </div>
 <div class="space-y-xl flex-1 overflow-y-auto">
 <div>
@@ -530,7 +530,7 @@ Signaler un probleme
 <span class="material-symbols-outlined">close</span>
 </button>
 </div>
-<p class="text-body-md text-on-surface-variant mb-lg">Ce signalement sera transmis a l'administration de l'etablissement pour examen.</p>
+<p class="text-body-md text-on-surface-variant mb-lg">Ce signalement sera transmis a l'administration de l'établissement pour examen.</p>
 <form class="space-y-md" method="post" th:action="@{/portail-parent/messages/signaler}">
 <input name="concernant" th:value="${correspondantActif}" type="hidden"/>
 <div>

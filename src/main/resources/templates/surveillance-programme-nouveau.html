@@ -65,7 +65,7 @@
 <span class="material-symbols-outlined">dashboard</span><span class="font-label-md text-label-md">Tableau de bord</span>
 </a>
 <a class="flex items-center gap-md px-md py-sm rounded-lg text-on-tertiary-container hover:text-white hover:bg-tertiary-container/50 transition-colors" th:href="@{/tableau-enseignant/eleves}">
-<span class="material-symbols-outlined">group</span><span class="font-label-md text-label-md">Eleves</span>
+<span class="material-symbols-outlined">group</span><span class="font-label-md text-label-md">Élèves</span>
 </a>
 <a class="flex items-center gap-md px-md py-sm rounded-lg border-l-4 border-primary-fixed bg-tertiary-container text-white font-bold" th:href="@{/surveillance}">
 <span class="material-symbols-outlined">fact_check</span><span class="font-label-md text-label-md">Surveillance</span>
@@ -88,7 +88,7 @@
 </nav>
 <div class="px-sm mt-auto space-y-1 pt-md border-t border-tertiary-container/50">
 <a class="flex items-center gap-md px-md py-sm rounded-lg text-on-tertiary-container hover:text-white hover:bg-tertiary-container/50 transition-colors" href="#" onclick="document.getElementById('logout-form').submit(); return false;">
-<span class="material-symbols-outlined">logout</span><span class="font-label-md text-label-md">Deconnexion</span>
+<span class="material-symbols-outlined">logout</span><span class="font-label-md text-label-md">Déconnexion</span>
 </a>
 <form id="logout-form" method="post" th:action="@{/logout}" style="display:none"></form>
 </div>
@@ -99,7 +99,7 @@
 <div class="flex items-center flex-1 max-w-xl">
 <div class="relative w-full group">
 <span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline">search</span>
-<input class="w-full pl-xl pr-md py-sm bg-surface-container-low rounded-full border-none focus:ring-2 focus:ring-primary text-body-md font-body-md transition-all" placeholder="Rechercher un eleve, un professeur ou un cours..." type="text"/>
+<input class="w-full pl-xl pr-md py-sm bg-surface-container-low rounded-full border-none focus:ring-2 focus:ring-primary text-body-md font-body-md transition-all" placeholder="Rechercher un élève, un professeur ou un cours..." type="text"/>
 </div>
 </div>
 <div class="flex items-center gap-lg ml-xl">
@@ -122,7 +122,7 @@
 <span class="material-symbols-outlined text-[14px]">chevron_right</span>
 <span class="text-primary font-semibold">Nouveau Programme de Cours</span>
 </nav>
-<h2 class="font-headline-lg text-headline-lg text-primary">Creer un Nouveau Programme</h2>
+<h2 class="font-headline-lg text-headline-lg text-primary">Créer un Nouveau Programme</h2>
 <p class="text-body-lg font-body-lg text-on-surface-variant">Definissez les parametres structurels et pedagogiques pour la nouvelle session de cours.</p>
 </div>
 <div class="flex gap-md">
@@ -159,14 +159,14 @@ Enregistrer le programme
 </select>
 </div>
 <div>
-<label class="block text-label-md font-label-md text-on-surface mb-xs">Matiere</label>
+<label class="block text-label-md font-label-md text-on-surface mb-xs">Matière</label>
 <select class="w-full p-md bg-white border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary focus:border-primary" name="matiereId">
-<option value="">Selectionnez une matiere</option>
+<option value="">Selectionnez une matière</option>
 <option th:each="m : ${matieres}" th:text="${m.nom}" th:value="${m.id}"></option>
 </select>
 </div>
 <div class="col-span-2 md:col-span-1">
-<label class="block text-label-md font-label-md text-on-surface mb-xs">Annee Academique</label>
+<label class="block text-label-md font-label-md text-on-surface mb-xs">Année Académique</label>
 <input class="w-full p-md bg-surface-container border border-outline-variant rounded-lg text-outline cursor-not-allowed" readonly="readonly" th:value="${anneeScolaire}" type="text"/>
 </div>
 </div>
@@ -193,7 +193,7 @@ Enregistrer le programme
 </div>
 <div class="min-w-0">
 <p class="text-label-md font-label-md truncate" th:text="${p.prenom} + ' ' + ${p.nom}">Nom</p>
-<p class="text-label-sm font-label-sm text-outline truncate" th:text="${p.matiereEnseignee != null ? p.matiereEnseignee : 'Enseignant'}">Matiere</p>
+<p class="text-label-sm font-label-sm text-outline truncate" th:text="${p.matiereEnseignee != null ? p.matiereEnseignee : 'Enseignant'}">Matière</p>
 </div>
 </div>
 </div>
@@ -241,7 +241,7 @@ Enregistrer le programme
 </div>
 <div class="space-y-lg">
 <div>
-<label class="block text-label-md font-label-md text-on-surface mb-xs">Description / Resume</label>
+<label class="block text-label-md font-label-md text-on-surface mb-xs">Description / Résumé</label>
 <div class="border border-outline-variant rounded-lg">
 <div class="bg-surface-container-low p-sm border-b border-outline-variant flex gap-sm">
 <span class="p-xs text-outline"><span class="material-symbols-outlined text-[18px]">format_bold</span></span>
@@ -288,7 +288,7 @@ Enregistrer le programme
 <span class="material-symbols-outlined text-primary text-[32px]">verified</span>
 </div>
 <div>
-<h4 class="text-label-md font-label-md text-primary">Apercu de la conformite</h4>
+<h4 class="text-label-md font-label-md text-primary">Aperçu de la conformite</h4>
 <p class="text-body-md font-body-md text-on-surface-variant">Ce programme sera enregistre en brouillon — vous pourrez le publier depuis la liste des programmes une fois relu.</p>
 </div>
 </div>

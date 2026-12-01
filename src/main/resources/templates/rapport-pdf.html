@@ -150,11 +150,11 @@
           <img th:if="${logoDataUri != null}" th:src="${logoDataUri}" alt="Logo" />
         </td>
         <td>
-          <p class="etab-nom" th:text="${nomEtab != null ? #strings.toUpperCase(nomEtab) : 'ETABLISSEMENT'}">NOM ETABLISSEMENT</p>
+          <p class="etab-nom" th:text="${nomEtab != null ? #strings.toUpperCase(nomEtab) : 'ÉTABLISSEMENT'}">NOM ÉTABLISSEMENT</p>
         </td>
         <td class="titre-doc">
           <span class="badge">RAPPORT</span>
-          <p class="periode" th:if="${periodeRapport != null and !#strings.isEmpty(periodeRapport)}" th:text="${periodeRapport}">Periode</p>
+          <p class="periode" th:if="${periodeRapport != null and !#strings.isEmpty(periodeRapport)}" th:text="${periodeRapport}">Période</p>
         </td>
       </tr>
     </table>

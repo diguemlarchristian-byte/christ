@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Mes Eleves - EduSystem Pro</title>
+<title>Mes Élèves - EduSystem Pro</title>
 <link rel="stylesheet" href="/css/fonts.css">
 <script src="/js/tailwind.js"></script>
 <style>
@@ -173,7 +173,7 @@
 <span class="material-symbols-outlined">dashboard</span><span class="font-label-md text-label-md">Tableau de bord</span>
 </a>
 <a class="flex items-center gap-md px-md py-sm rounded-lg border-l-4 border-primary-fixed bg-tertiary-container text-white font-bold" href="/tableau-enseignant/eleves">
-<span class="material-symbols-outlined">group</span><span class="font-label-md text-label-md">Eleves</span>
+<span class="material-symbols-outlined">group</span><span class="font-label-md text-label-md">Élèves</span>
 </a>
 <a class="flex items-center gap-md px-md py-sm rounded-lg text-on-tertiary-container hover:text-white hover:bg-tertiary-container/50 transition-colors" href="/tableau-enseignant/devoirs">
 <span class="material-symbols-outlined">assignment</span><span class="font-label-md text-label-md">Devoirs</span>
@@ -199,7 +199,7 @@
 </nav>
 <div class="px-sm mt-auto space-y-1 pt-md border-t border-tertiary-container/50">
 <a class="flex items-center gap-md px-md py-sm rounded-lg text-on-tertiary-container hover:text-white hover:bg-tertiary-container/50 transition-colors" href="#" onclick="document.getElementById('logout-form').submit(); return false;">
-<span class="material-symbols-outlined">logout</span><span class="font-label-md text-label-md">Deconnexion</span>
+<span class="material-symbols-outlined">logout</span><span class="font-label-md text-label-md">Déconnexion</span>
 </a>
 <form id="logout-form" method="post" th:action="@{/logout}" style="display:none"></form>
 </div>
@@ -209,7 +209,7 @@
 <header class="h-16 fixed top-0 right-0 left-[260px] bg-surface-container-lowest flex justify-between items-center px-lg border-b border-outline-variant z-40">
 <div class="relative w-full max-w-sm">
 <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
-<input class="w-full bg-surface-container-low border-none rounded-lg pl-10 py-2 font-body-md text-body-md focus:ring-2 focus:ring-primary-container outline-none transition-all" id="recherche-eleve" placeholder="Rechercher un eleve par nom ou matricule..." type="text"/>
+<input class="w-full bg-surface-container-low border-none rounded-lg pl-10 py-2 font-body-md text-body-md focus:ring-2 focus:ring-primary-container outline-none transition-all" id="recherche-eleve" placeholder="Rechercher un élève par nom ou matricule..." type="text"/>
 </div>
 <div class="flex items-center gap-md">
 <button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full relative">
@@ -234,12 +234,12 @@
 <div class="flex justify-between items-end mb-xl flex-wrap gap-md">
 <div>
 <nav class="flex items-center gap-xs text-on-surface-variant font-label-sm mb-xs">
-<span>Gestion academique</span>
+<span>Gestion académique</span>
 <span class="material-symbols-outlined text-[14px]">chevron_right</span>
-<span class="text-primary font-bold">Mes Eleves</span>
+<span class="text-primary font-bold">Mes Élèves</span>
 </nav>
-<h2 class="font-headline-lg text-headline-lg text-on-surface">Mes Eleves</h2>
-<p class="text-on-surface-variant font-body-md">Retrouvez les eleves de vos classes et leurs coordonnees.</p>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Mes Élèves</h2>
+<p class="text-on-surface-variant font-body-md">Retrouvez les élèves de vos classes et leurs coordonnees.</p>
 </div>
 </div>
 
@@ -250,7 +250,7 @@
 <span class="material-symbols-outlined text-[28px]">groups</span>
 </div>
 <div>
-<p class="text-on-surface-variant font-label-sm uppercase">Mes Eleves</p>
+<p class="text-on-surface-variant font-label-sm uppercase">Mes Élèves</p>
 <p class="text-headline-md font-headline-md" th:text="${totalEleves}">0</p>
 </div>
 </div>
@@ -268,7 +268,7 @@
 <span class="material-symbols-outlined text-[28px]">menu_book</span>
 </div>
 <div>
-<p class="text-on-surface-variant font-label-sm uppercase">Mes Matieres</p>
+<p class="text-on-surface-variant font-label-sm uppercase">Mes Matières</p>
 <p class="text-headline-md font-headline-md" th:text="${totalMatieres}">0</p>
 </div>
 </div>
@@ -296,7 +296,7 @@
 <table class="w-full border-collapse text-left">
 <thead class="bg-surface-container-low border-b border-outline-variant">
 <tr>
-<th class="px-lg py-md font-label-sm text-on-surface-variant uppercase tracking-wider">Eleve</th>
+<th class="px-lg py-md font-label-sm text-on-surface-variant uppercase tracking-wider">Élève</th>
 <th class="px-lg py-md font-label-sm text-on-surface-variant uppercase tracking-wider">Matricule</th>
 <th class="px-lg py-md font-label-sm text-on-surface-variant uppercase tracking-wider">Classe</th>
 <th class="px-lg py-md font-label-sm text-on-surface-variant uppercase tracking-wider">Contact Parent</th>
@@ -310,7 +310,7 @@
 <div class="flex items-center gap-md">
 <div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-primary font-bold text-[13px]" th:text="${#strings.isEmpty(e.prenom) ? '' : #strings.substring(e.prenom,0,1)} + ${#strings.isEmpty(e.nom) ? '' : #strings.substring(e.nom,0,1)}">--</div>
 <div>
-<p class="font-label-md text-on-surface" th:text="${e.prenom} + ' ' + ${e.nom}">Nom Eleve</p>
+<p class="font-label-md text-on-surface" th:text="${e.prenom} + ' ' + ${e.nom}">Nom Élève</p>
 <p class="font-body-md text-on-surface-variant text-[12px]" th:if="${e.emailParent != null}" th:text="${e.emailParent}">email</p>
 </div>
 </div>
@@ -335,7 +335,7 @@
 </table>
 </div>
 <div class="p-lg bg-surface-container-low text-center text-on-surface-variant" th:if="${#lists.isEmpty(eleves)}">
-Aucun eleve trouve pour cette selection.
+Aucun élève trouve pour cette selection.
 </div>
 <!-- Pagination -->
 <div class="p-lg bg-surface-container-low flex items-center justify-center gap-xs" id="pagination-pages"></div>

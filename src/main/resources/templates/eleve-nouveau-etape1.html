@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>EduSystem Pro - Inscription Eleve - Etape 1</title>
+<title>EduSystem Pro - Inscription Élève - Etape 1</title>
 <link rel="stylesheet" href="/css/fonts.css">
 <script src="/js/tailwind.js"></script>
 <script id="tailwind-config" th:inline="javascript">
@@ -61,7 +61,7 @@
 <div class="w-full max-w-4xl">
 <div class="mb-lg">
 <h1 class="font-headline-lg text-headline-lg text-primary mb-xs">Informations Personnelles</h1>
-<p class="font-body-md text-body-md text-secondary">Details de base de l'eleve a inscrire.</p>
+<p class="font-body-md text-body-md text-secondary">Détails de base de l'élève a inscrire.</p>
 </div>
 
 <div th:if="${erreur}" class="mb-lg p-md rounded-lg bg-error-container text-on-error-container font-body-md text-body-md" th:text="${erreur}"></div>
@@ -91,7 +91,7 @@
 </div>
 <div class="col-span-full space-y-sm">
 <label class="font-label-md text-label-md text-on-surface">Adresse Residentielle</label>
-<textarea class="w-full px-md py-3 bg-surface-container-low border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none font-body-md" name="adresse" placeholder="Numero, Rue, Ville, Code Postal" rows="2" th:text="${donnees.adresse}"></textarea>
+<textarea class="w-full px-md py-3 bg-surface-container-low border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none font-body-md" name="adresse" placeholder="Numéro, Rue, Ville, Code Postal" rows="2" th:text="${donnees.adresse}"></textarea>
 </div>
 </div>
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Rapport detaille des Depenses de fonctionnement - EduSystem Pro</title>
+<title>Rapport detaille des Dépenses de fonctionnement - EduSystem Pro</title>
 <link rel="stylesheet" href="/css/fonts.css">
 <script src="/js/tailwind.js"></script>
 <script id="tailwind-config" th:inline="javascript">
@@ -66,7 +66,7 @@
 </nav>
 <div class="px-sm pt-md border-t border-white/10 mt-auto">
 <a class="flex items-center gap-md px-md py-sm rounded-lg opacity-80 hover:bg-tertiary-container/50 transition-all font-label-md text-label-md text-on-tertiary" th:href="@{/parametres}" th:if="${utilisateurConnecte != null and utilisateurConnecte.role == 'ADMIN'}">
-<span class="material-symbols-outlined">settings</span> Parametres
+<span class="material-symbols-outlined">settings</span> Paramètres
 </a>
 </div>
 </aside>
@@ -75,7 +75,7 @@
 <nav class="hidden md:flex text-label-sm text-outline">
 <a class="hover:text-primary" th:href="@{/finances}">Finance</a>
 <span class="mx-xs">/</span>
-<a class="hover:text-primary" th:href="@{/finances/depenses}">Depenses</a>
+<a class="hover:text-primary" th:href="@{/finances/depenses}">Dépenses</a>
 <span class="mx-xs">/</span>
 <span class="text-on-surface font-medium">Rapport detaille</span>
 </nav>
@@ -92,8 +92,8 @@
 
 <div class="flex flex-col md:flex-row md:items-end justify-between gap-md">
 <div>
-<h2 class="font-headline-lg text-headline-lg text-primary">Rapport detaille des Depenses de fonctionnement</h2>
-<p class="font-body-lg text-body-lg text-on-surface-variant" th:text="'Du ' + ${#temporals.format(debutPeriode, 'dd/MM/yyyy')} + ' au ' + ${#temporals.format(finPeriode, 'dd/MM/yyyy')}">Periode</p>
+<h2 class="font-headline-lg text-headline-lg text-primary">Rapport detaille des Dépenses de fonctionnement</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant" th:text="'Du ' + ${#temporals.format(debutPeriode, 'dd/MM/yyyy')} + ' au ' + ${#temporals.format(finPeriode, 'dd/MM/yyyy')}">Période</p>
 </div>
 <div class="no-print flex items-center gap-md">
 <div class="flex items-center gap-sm bg-surface-container-low p-base rounded-lg border border-outline-variant">
@@ -115,9 +115,9 @@
 <span class="material-symbols-outlined text-primary">account_balance_wallet</span>
 </div>
 </div>
-<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Depenses Totales</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Dépenses Totales</p>
 <h3 class="font-headline-lg text-headline-lg mt-xs" th:text="${#numbers.formatDecimal(totalPeriode, 0, 'COMMA', 0, 'POINT')} + ' F'">0 F</h3>
-<p class="text-body-md text-on-surface-variant mt-sm" th:text="(${variationVsPeriodePrecedente} >= 0 ? '+ ' : '') + ${#numbers.formatDecimal(variationVsPeriodePrecedente, 0, 'COMMA', 0, 'POINT')} + ' F vs periode precedente'">vs</p>
+<p class="text-body-md text-on-surface-variant mt-sm" th:text="(${variationVsPeriodePrecedente} >= 0 ? '+ ' : '') + ${#numbers.formatDecimal(variationVsPeriodePrecedente, 0, 'COMMA', 0, 'POINT')} + ' F vs période precedente'">vs</p>
 </div>
 <div class="bg-surface-container-lowest p-xl rounded-xl border border-outline-variant">
 <div class="flex justify-between items-start mb-md">
@@ -140,13 +140,13 @@
 </div>
 <p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Services Publics (Eau/Elec)</p>
 <h3 class="font-headline-lg text-headline-lg mt-xs" th:text="(${variationServicesPublics} >= 0 ? '+ ' : '') + ${#numbers.formatDecimal(variationServicesPublics, 0, 'COMMA', 0, 'POINT')} + ' F'">0 F</h3>
-<p class="text-body-md text-on-surface-variant mt-sm">Variation vs periode precedente</p>
+<p class="text-body-md text-on-surface-variant mt-sm">Variation vs période precedente</p>
 </div>
 </div>
 
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-lg">
 <div class="lg:col-span-2 bg-surface-container-lowest p-xl rounded-xl border border-outline-variant">
-<h4 class="font-headline-sm text-headline-sm text-primary mb-xl">Repartition par Categorie</h4>
+<h4 class="font-headline-sm text-headline-sm text-primary mb-xl">Répartition par Catégorie</h4>
 <div class="flex flex-col gap-lg" th:if="${!repartition.isEmpty()}">
 <div class="space-y-sm" th:each="r : ${repartition}">
 <div class="flex justify-between font-label-md text-label-md">
@@ -158,7 +158,7 @@
 </div>
 </div>
 </div>
-<p class="text-body-md text-on-surface-variant" th:if="${repartition.isEmpty()}">Aucune depense sur cette periode.</p>
+<p class="text-body-md text-on-surface-variant" th:if="${repartition.isEmpty()}">Aucune depense sur cette période.</p>
 </div>
 
 <div class="bg-surface-container-lowest p-xl rounded-xl border border-outline-variant flex flex-col">
@@ -168,12 +168,12 @@
 <div class="w-12 h-12 rounded bg-surface-container flex items-center justify-center font-bold text-on-surface-variant" th:text="${f.initiales}">--</div>
 <div class="flex-1">
 <p class="font-label-md text-label-md text-on-surface" th:text="${f.nom}">Fournisseur</p>
-<p class="text-label-sm font-label-sm text-on-surface-variant" th:text="${f.categorie}">Categorie</p>
+<p class="text-label-sm font-label-sm text-on-surface-variant" th:text="${f.categorie}">Catégorie</p>
 </div>
 <span class="font-bold text-on-surface" th:text="${#numbers.formatDecimal(f.montant, 0, 'COMMA', 0, 'POINT')} + ' F'"></span>
 </div>
 </div>
-<p class="text-body-md text-on-surface-variant" th:if="${principauxFournisseurs.isEmpty()}">Aucun beneficiaire renseigne sur cette periode.</p>
+<p class="text-body-md text-on-surface-variant" th:if="${principauxFournisseurs.isEmpty()}">Aucun beneficiaire renseigne sur cette période.</p>
 </div>
 </div>
 
@@ -187,7 +187,7 @@
 <tr>
 <th class="px-xl py-md font-bold uppercase tracking-wider">Date</th>
 <th class="px-xl py-md font-bold uppercase tracking-wider">Description</th>
-<th class="px-xl py-md font-bold uppercase tracking-wider">Categorie</th>
+<th class="px-xl py-md font-bold uppercase tracking-wider">Catégorie</th>
 <th class="px-xl py-md font-bold uppercase tracking-wider">Fournisseur</th>
 <th class="px-xl py-md font-bold uppercase tracking-wider text-right">Montant</th>
 </tr>
@@ -203,20 +203,20 @@
 <td class="px-xl py-md text-body-md font-body-md text-right font-bold" th:text="${#numbers.formatDecimal(d.montant, 0, 'COMMA', 0, 'POINT')} + ' F'"></td>
 </tr>
 <tr th:if="${depensesPeriode.isEmpty()}">
-<td class="px-xl py-8 text-center text-on-surface-variant" colspan="5">Aucune transaction sur cette periode.</td>
+<td class="px-xl py-8 text-center text-on-surface-variant" colspan="5">Aucune transaction sur cette période.</td>
 </tr>
 </tbody>
 </table>
 </div>
 <div class="md:hidden divide-y divide-outline-variant">
-<p class="p-lg text-center text-on-surface-variant text-sm" th:if="${depensesPeriode.isEmpty()}">Aucune transaction sur cette periode.</p>
+<p class="p-lg text-center text-on-surface-variant text-sm" th:if="${depensesPeriode.isEmpty()}">Aucune transaction sur cette période.</p>
 <div class="p-md" th:each="d : ${depensesPeriode}">
 <div class="flex justify-between items-start mb-xs">
 <p class="text-body-md font-body-md font-bold" th:text="${d.designation}">Description</p>
 <span class="text-body-md font-body-md font-bold shrink-0" th:text="${#numbers.formatDecimal(d.montant, 0, 'COMMA', 0, 'POINT')} + ' F'">0 F</span>
 </div>
 <p class="text-label-sm text-on-surface-variant mb-xs" th:text="${#temporals.format(d.dateDepense, 'dd MMM yyyy')} + ' — ' + ${d.beneficiaire}">Date — Fournisseur</p>
-<span class="px-sm py-base rounded bg-primary-container/10 text-primary-container text-[11px] font-bold" th:text="${d.categorieComptable != null ? d.categorieComptable.libelle : 'Non classe'}">Categorie</span>
+<span class="px-sm py-base rounded bg-primary-container/10 text-primary-container text-[11px] font-bold" th:text="${d.categorieComptable != null ? d.categorieComptable.libelle : 'Non classe'}">Catégorie</span>
 </div>
 </div>
 <div class="px-xl py-md bg-surface-container-low flex items-center justify-between flex-wrap gap-md">

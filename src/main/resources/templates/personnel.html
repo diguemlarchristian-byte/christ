@@ -99,7 +99,7 @@ Filtres <span class="material-symbols-outlined text-[18px]">filter_list</span>
 <span th:case="'COMPTABLE'">Comptable</span>
 <span th:case="*">Autre</span>
 </span>
-<span class="font-body-md text-body-md text-on-surface-variant truncate" th:if="${p.matiereEnseignee != null and !#strings.isEmpty(p.matiereEnseignee)}" th:text="${p.matiereEnseignee}">Matiere</span>
+<span class="font-body-md text-body-md text-on-surface-variant truncate" th:if="${p.matiereEnseignee != null and !#strings.isEmpty(p.matiereEnseignee)}" th:text="${p.matiereEnseignee}">Matière</span>
 </div>
 </div>
 <span class="material-symbols-outlined text-outline flex-shrink-0">chevron_right</span>
@@ -159,7 +159,7 @@ Filtres <span class="material-symbols-outlined text-[18px]">filter_list</span>
 <span class="text-primary font-semibold">Annuaire du Personnel</span>
 </nav>
 <h2 class="font-headline-lg text-headline-lg text-on-surface">Gestion du Personnel</h2>
-<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">Gerez les membres du personnel de votre etablissement, leurs fonctions et leurs classes assignees.</p>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-2xl">Gerez les membres du personnel de votre établissement, leurs fonctions et leurs classes assignees.</p>
 </div>
 <div class="flex items-center gap-sm">
 <a class="bg-white border border-outline-variant text-on-surface font-label-md text-label-md px-lg py-md rounded-lg flex items-center gap-sm hover:bg-surface-container-low active:scale-95 transition-all"
@@ -222,7 +222,7 @@ Filtres <span class="material-symbols-outlined text-[18px]">filter_list</span>
 </p>
 <p class="font-body-md text-body-md text-on-surface-variant flex items-center gap-xs" th:if="${p.matiereEnseignee != null and !#strings.isEmpty(p.matiereEnseignee)}">
 <span class="material-symbols-outlined text-[18px]">menu_book</span>
-<span th:text="${p.matiereEnseignee}">Matiere</span>
+<span th:text="${p.matiereEnseignee}">Matière</span>
 </p>
 </div>
 <div class="space-y-sm" th:if="${classesParPersonnel[p.id] != null and !#lists.isEmpty(classesParPersonnel[p.id])}">

@@ -61,8 +61,8 @@
 
 <div class="flex-1 p-gutter max-w-container-max mx-auto w-full">
 <div class="mb-lg">
-<h2 class="font-headline-lg text-headline-lg text-primary">Reinscrire un ancien eleve</h2>
-<p class="text-on-surface-variant font-body-md text-body-md">Recherchez un eleve qui a quitte l'etablissement — sa reinscription reutilise automatiquement son matricule d'origine.</p>
+<h2 class="font-headline-lg text-headline-lg text-primary">Reinscrire un ancien élève</h2>
+<p class="text-on-surface-variant font-body-md text-body-md">Recherchez un élève qui a quitte l'établissement — sa reinscription reutilise automatiquement son matricule d'origine.</p>
 </div>
 
 <div th:if="${successMsg}" class="mb-lg p-md rounded-lg bg-success-container text-success font-body-md text-body-md" th:text="${successMsg}"></div>
@@ -81,7 +81,7 @@
 <thead class="bg-surface-container-low">
 <tr>
 <th class="px-lg py-md font-label-sm text-secondary uppercase tracking-wider">Matricule</th>
-<th class="px-lg py-md font-label-sm text-secondary uppercase tracking-wider">Eleve</th>
+<th class="px-lg py-md font-label-sm text-secondary uppercase tracking-wider">Élève</th>
 <th class="px-lg py-md font-label-sm text-secondary uppercase tracking-wider">Derniere classe</th>
 <th class="px-lg py-md font-label-sm text-secondary uppercase tracking-wider">Reinscrire dans</th>
 <th class="px-lg py-md font-label-sm text-secondary uppercase tracking-wider"></th>
@@ -103,7 +103,7 @@
 <td></td>
 </tr>
 <tr th:if="${resultats.isEmpty()}">
-<td class="px-lg py-8 text-center text-secondary" colspan="5">Aucun ancien eleve ne correspond a cette recherche.</td>
+<td class="px-lg py-8 text-center text-secondary" colspan="5">Aucun ancien élève ne correspond a cette recherche.</td>
 </tr>
 </tbody>
 </table>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Modifier un eleve - EduSystem Pro</title>
+<title>Modifier un élève - EduSystem Pro</title>
 <link rel="stylesheet" href="/css/fonts.css">
 <script src="/js/tailwind.js"></script>
 <style>
@@ -14,7 +14,7 @@
 <body class="bg-gray-50 text-gray-900">
 <header class="bg-white border-b border-gray-200 px-4 md:px-8 py-4 flex items-center gap-3">
 <a class="text-gray-500" href="/secretariat"><span class="material-symbols-outlined">arrow_back</span></a>
-<h1 class="text-xl font-bold text-blue-900">Modifier l'eleve</h1>
+<h1 class="text-xl font-bold text-blue-900">Modifier l'élève</h1>
 </header>
 
 <main class="max-w-2xl mx-auto px-4 md:px-8 py-4 md:py-8">
@@ -52,7 +52,7 @@
 
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 <div>
-<label class="text-xs text-gray-500 block mb-1">Telephone parent (numero WhatsApp de preference, pour les relances)</label>
+<label class="text-xs text-gray-500 block mb-1">Telephone parent (numéro WhatsApp de preference, pour les relances)</label>
 <input class="w-full p-2 border border-gray-300 rounded-lg" name="telephoneParent" th:value="${eleve.telephoneParent}" type="text"/>
 </div>
 <div>
@@ -82,7 +82,7 @@
 </form>
 
 <div class="mt-6 pt-6 border-t border-gray-200">
-<h2 class="text-sm font-bold text-blue-900 mb-3">Compte portail de l'eleve</h2>
+<h2 class="text-sm font-bold text-blue-900 mb-3">Compte portail de l'élève</h2>
 
 <div th:if="${eleve.compteEmail != null and !eleve.compteEmail.isBlank()}" class="space-y-3">
 <p class="text-sm text-gray-600">Compte actif — connexion avec l'email <strong th:text="${eleve.compteEmail}"></strong>.</p>
@@ -96,7 +96,7 @@
 </div>
 
 <div th:if="${eleve.compteEmail == null or eleve.compteEmail.isBlank()}" class="space-y-3">
-<p class="text-sm text-gray-600">Aucun compte portail n'a encore ete cree pour cet eleve. Renseignez un email et un mot de passe pour lui permettre de se connecter.</p>
+<p class="text-sm text-gray-600">Aucun compte portail n'a encore ete cree pour cet élève. Renseignez un email et un mot de passe pour lui permettre de se connecter.</p>
 <form class="flex flex-wrap items-end gap-3" method="post" th:action="@{/secretariat/eleves/{id}/creer-compte(id=${eleve.id})}">
 <div>
 <label class="text-xs text-gray-500 block mb-1">Email de connexion</label>
@@ -106,7 +106,7 @@
 <label class="text-xs text-gray-500 block mb-1">Mot de passe</label>
 <input class="p-2 border border-gray-300 rounded-lg" minlength="6" name="motDePasse" placeholder="6 caracteres minimum" required="required" type="password"/>
 </div>
-<button class="px-4 py-2 bg-blue-900 text-white rounded-lg font-medium" type="submit">Creer le compte</button>
+<button class="px-4 py-2 bg-blue-900 text-white rounded-lg font-medium" type="submit">Créer le compte</button>
 </form>
 </div>
 </div>

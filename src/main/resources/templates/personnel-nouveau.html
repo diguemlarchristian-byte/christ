@@ -137,7 +137,7 @@
 <div class="bg-white border border-outline-variant rounded-lg p-lg shadow-sm">
 <div class="flex items-center gap-sm mb-lg border-b border-surface-container pb-md">
 <span class="material-symbols-outlined text-primary">work</span>
-<h3 class="font-headline-sm text-headline-sm text-on-surface">Details Professionnels</h3>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Détails Professionnels</h3>
 </div>
 <div class="grid grid-cols-1 md:grid-cols-3 gap-md">
 <div class="flex flex-col gap-xs">
@@ -155,9 +155,9 @@
 </select>
 </div>
 <div class="flex flex-col gap-xs" id="champ-matiere">
-<label class="font-label-md text-label-md text-on-surface-variant">Matiere principale</label>
+<label class="font-label-md text-label-md text-on-surface-variant">Matière principale</label>
 <select class="rounded-lg border-outline-variant focus:ring-2 focus:ring-primary focus:border-primary px-md py-sm font-body-md text-body-md" name="matiereEnseignee">
-<option value="">Selectionnez une matiere</option>
+<option value="">Selectionnez une matière</option>
 <option th:each="m : ${matieres}" th:text="${m.nom}" th:value="${m.nom}"></option>
 </select>
 </div>
@@ -176,7 +176,7 @@
 <div class="bg-white border border-outline-variant rounded-lg p-lg shadow-sm">
 <div class="flex items-center gap-sm mb-lg border-b border-surface-container pb-md">
 <span class="material-symbols-outlined text-primary">school</span>
-<h3 class="font-headline-sm text-headline-sm text-on-surface">Parcours Academique</h3>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Parcours Académique</h3>
 </div>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
 <div class="flex flex-col gap-xs">
@@ -188,7 +188,7 @@
 <textarea class="rounded-lg border-outline-variant focus:ring-2 focus:ring-primary focus:border-primary px-md py-sm font-body-md text-body-md" name="specialisations" placeholder="Analyse Complexe, Algebre Lineaire, Statistique Appliquee..." rows="3"></textarea>
 </div>
 <div class="flex flex-col gap-xs">
-<label class="font-label-md text-label-md text-on-surface-variant">Annees d'Experience</label>
+<label class="font-label-md text-label-md text-on-surface-variant">Années d'Experience</label>
 <input class="rounded-lg border-outline-variant focus:ring-2 focus:ring-primary focus:border-primary px-md py-sm font-body-md text-body-md" min="0" name="anneesExperience" placeholder="0" type="number"/>
 </div>
 </div>
@@ -225,7 +225,7 @@
 <div class="space-y-sm" id="liste-affectations">
 <div class="row-affectation grid grid-cols-1 md:grid-cols-12 gap-md items-center p-sm border border-surface-container-high rounded-lg bg-surface-container-lowest">
 <div class="md:col-span-6 flex flex-col gap-xs">
-<label class="md:hidden font-label-sm text-label-sm text-on-surface-variant">Matiere</label>
+<label class="md:hidden font-label-sm text-label-sm text-on-surface-variant">Matière</label>
 <select class="w-full rounded border-outline-variant focus:ring-2 focus:ring-primary focus:border-primary px-md py-sm font-body-md text-body-md" name="affectationMatiereId">
 <option th:each="m : ${matieres}" th:text="${m.nom}" th:value="${m.id}"></option>
 </select>

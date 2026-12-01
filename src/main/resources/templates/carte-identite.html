@@ -59,13 +59,13 @@
 <main class="ml-0 md:ml-sidebar-width min-h-screen">
 <div class="p-md md:p-lg pb-0 no-print">
 <a class="inline-flex items-center gap-xs text-primary font-label-md text-label-md hover:underline" th:href="@{/gestion-academique}" th:if="${utilisateurConnecte != null and utilisateurConnecte.role == 'ADMIN'}">
-<span class="material-symbols-outlined text-[18px]">arrow_back</span> Retour a Gestion Academique
+<span class="material-symbols-outlined text-[18px]">arrow_back</span> Retour a Gestion Académique
 </a>
 </div>
 <header class="mb-xl flex flex-wrap gap-md justify-between items-end p-md md:p-lg no-print">
 <div>
 <h1 class="font-headline-lg text-headline-lg text-primary mb-xs">Gestion des Cartes d'Identite Scolaires</h1>
-<p class="font-body-md text-on-surface-variant" th:text="'Verification et impression des cartes scolaires - Annee scolaire ' + ${anneeScolaire}">Description</p>
+<p class="font-body-md text-on-surface-variant" th:text="'Verification et impression des cartes scolaires - Année scolaire ' + ${anneeScolaire}">Description</p>
 </div>
 <div class="flex gap-md">
 <button class="flex items-center gap-sm px-lg py-md bg-primary text-on-primary rounded-lg font-label-md hover:opacity-90 transition-all shadow-md" onclick="window.print()" type="button">
@@ -80,13 +80,13 @@
 <!-- Liste des eleves -->
 <div class="bg-white rounded-xl border border-outline-variant overflow-hidden flex flex-col h-full no-print">
 <div class="p-md border-b border-outline-variant bg-surface-container-low flex justify-between items-center">
-<h3 class="font-label-md">Liste des eleves</h3>
-<span class="text-label-sm text-outline" th:text="${eleves.size()} + ' eleve(s)'">0 eleves</span>
+<h3 class="font-label-md">Liste des élèves</h3>
+<span class="text-label-sm text-outline" th:text="${eleves.size()} + ' élève(s)'">0 élèves</span>
 </div>
 <form class="p-sm space-y-sm border-b border-outline-variant" method="get">
 <div class="relative flex items-center">
 <span class="material-symbols-outlined absolute left-md text-outline text-label-md">search</span>
-<input class="w-full pl-10 pr-md py-sm bg-surface-container-low border border-outline-variant rounded-lg text-body-md focus:outline-none focus:border-primary transition-colors" name="q" placeholder="Rechercher un eleve..." th:value="${q}" type="text"/>
+<input class="w-full pl-10 pr-md py-sm bg-surface-container-low border border-outline-variant rounded-lg text-body-md focus:outline-none focus:border-primary transition-colors" name="q" placeholder="Rechercher un élève..." th:value="${q}" type="text"/>
 </div>
 <select class="w-full p-2 border border-outline-variant rounded-lg text-sm" name="classeId" onchange="this.form.submit()">
 <option value="">Toutes les classes</option>
@@ -95,7 +95,7 @@
 </form>
 <div class="flex-1 overflow-y-auto max-h-[500px]">
 <div class="p-sm space-y-1">
-<div th:if="${eleves.isEmpty()}" class="p-lg text-center text-outline">Aucun eleve trouve.</div>
+<div th:if="${eleves.isEmpty()}" class="p-lg text-center text-outline">Aucun élève trouve.</div>
 <a class="flex items-center gap-md p-sm rounded-lg transition-colors block"
    th:classappend="${selection != null and selection.id == e.id} ? 'bg-primary/10 border border-primary/20' : 'hover:bg-surface-container-low'"
    th:each="e : ${eleves}"
@@ -128,11 +128,11 @@
 <span class="material-symbols-outlined text-primary" th:if="${logoPath == null}">school</span>
 </div>
 <div class="text-white">
-<h2 class="font-label-md text-label-md leading-tight" th:text="${nomEtab}">Etablissement</h2>
+<h2 class="font-label-md text-label-md leading-tight" th:text="${nomEtab}">Établissement</h2>
 <p class="text-[10px] opacity-80" th:if="${devise != null and !devise.isEmpty()}" th:text="${devise}">Devise</p>
 </div>
 </div>
-<div class="absolute top-md right-lg text-white/30 font-bold text-headline-sm italic z-10" th:text="${anneeScolaire}">Annee</div>
+<div class="absolute top-md right-lg text-white/30 font-bold text-headline-sm italic z-10" th:text="${anneeScolaire}">Année</div>
 </div>
 <div class="flex-1 flex p-md gap-md">
 <div class="w-28 h-36 bg-surface-container-high rounded-lg border-2 border-primary overflow-hidden shrink-0 flex items-center justify-center">
@@ -150,7 +150,7 @@
 <span class="text-label-sm text-on-surface" th:text="${selection.classe != null ? selection.classe.nom : '?'}">Classe</span>
 </div>
 <div>
-<span class="text-[9px] text-outline uppercase tracking-wider block">ID Eleve</span>
+<span class="text-[9px] text-outline uppercase tracking-wider block">ID Élève</span>
 <span class="text-label-sm font-mono" th:text="${selection.matricule}">Matricule</span>
 </div>
 </div>
@@ -158,7 +158,7 @@
 </div>
 <div class="h-1 bg-primary"></div>
 </div>
-<p class="text-center text-label-sm text-outline">Apercu haute fidelite (Recto)</p>
+<p class="text-center text-label-sm text-outline">Aperçu haute fidelite (Recto)</p>
 
 <!-- Verso -->
 <div class="id-card-shadow bg-white w-full max-w-[450px] aspect-[1.58/1] rounded-xl overflow-hidden border border-outline-variant relative z-0 flex flex-col mx-auto mt-lg">
@@ -173,7 +173,7 @@
 <p class="text-[9px] text-on-surface-variant leading-tight" th:text="'Cette carte est strictement personnelle. En cas de perte, veuillez contacter immediatement l administration. Reglement interieur de ' + ${nomEtab}">Regles</p>
 </div>
 <div class="flex-1 flex flex-col justify-end">
-<span class="text-[9px] text-outline uppercase tracking-wider block">Signature du Chef d'Etablissement</span>
+<span class="text-[9px] text-outline uppercase tracking-wider block">Signature du Chef d'Établissement</span>
 <div class="h-12 border-b border-outline-variant flex items-end pb-1">
 <span class="font-label-sm italic text-secondary" th:if="${chefEtablissement != null}" th:text="${chefEtablissement}">Nom</span>
 </div>
@@ -191,11 +191,11 @@
 </div>
 <div class="h-1 bg-primary"></div>
 </div>
-<p class="text-center text-label-sm text-outline mt-sm">Apercu haute fidelite (Verso)</p>
+<p class="text-center text-label-sm text-outline mt-sm">Aperçu haute fidelite (Verso)</p>
 </div>
 
 <div class="flex items-center justify-center text-outline p-xl" th:if="${selection == null}">
-Aucun eleve selectionne.
+Aucun élève selectionne.
 </div>
 
 </div>

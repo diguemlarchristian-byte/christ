@@ -106,14 +106,14 @@ class DirectionTemplatesTest {
 
         assertTrue(html.contains("Cours sans aucune note"), "le directeur voit son indicateur de saisie");
         assertTrue(html.contains("/direction/suivi"), "et peut ouvrir le detail");
-        assertFalse(html.contains("Resume budgetaire"), "le budget reste hors de son perimetre");
+        assertFalse(html.contains("Résumé budgétaire"), "le budget reste hors de son perimetre");
     }
 
     @Test
     void tableauDeBordDeLAdminGardeLeResumeBudgetaire() {
         String html = moteur().process("dashboard", contexteDashboard(utilisateur("ADMIN"), 0L));
 
-        assertTrue(html.contains("Resume budgetaire"), "l'admin conserve le bloc financier");
+        assertTrue(html.contains("Résumé budgétaire"), "l'admin conserve le bloc financier");
         assertFalse(html.contains("Cours sans aucune note"), "l'indicateur directeur ne le concerne pas");
     }
 

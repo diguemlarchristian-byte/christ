@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Parametres | EduSystem Pro</title>
+<title>Paramètres | EduSystem Pro</title>
 <link rel="stylesheet" href="/css/fonts.css">
 <script src="/js/tailwind.js"></script>
 <style>
@@ -60,7 +60,7 @@
 <!-- Barre superieure -->
 <header class="h-16 fixed top-0 right-0 left-0 md:left-sidebar-width bg-surface-container-lowest border-b border-outline-variant flex justify-between items-center px-md md:px-lg w-full z-40">
 <div class="flex items-center gap-md w-1/2 md:w-1/3">
-<span class="md:hidden font-headline-sm text-headline-sm font-bold text-primary">Parametres</span>
+<span class="md:hidden font-headline-sm text-headline-sm font-bold text-primary">Paramètres</span>
 <div class="hidden md:block relative w-full max-w-sm">
 <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
 <input class="w-full bg-surface-container-low border-none rounded-lg pl-10 py-2 font-body-md text-body-md focus:ring-2 focus:ring-primary-container transition-all" placeholder="Rechercher un reglage..." type="text"/>
@@ -90,14 +90,14 @@
 <div class="mb-lg flex flex-wrap justify-between items-end gap-md">
 <div>
 <h2 class="font-headline-lg text-headline-lg text-primary mb-1">Configuration Globale</h2>
-<p class="text-body-md text-on-surface-variant">Gerez les preferences de votre etablissement et les acces administratifs.</p>
+<p class="text-body-md text-on-surface-variant">Gerez les preferences de votre établissement et les acces administratifs.</p>
 </div>
 <div class="flex flex-wrap gap-sm">
 <a class="flex items-center gap-xs px-lg py-sm rounded-lg border border-outline-variant text-secondary hover:bg-surface-container transition-all font-label-md text-label-md" th:href="@{/gestion-academique}">
-<span class="material-symbols-outlined text-[18px]">school</span> Classes &amp; matieres
+<span class="material-symbols-outlined text-[18px]">school</span> Classes &amp; matières
 </a>
 <a class="flex items-center gap-xs px-lg py-sm rounded-lg border border-outline-variant text-secondary hover:bg-surface-container transition-all font-label-md text-label-md" th:href="@{/parametres/annees}">
-<span class="material-symbols-outlined text-[18px]">history_edu</span> Annees scolaires
+<span class="material-symbols-outlined text-[18px]">history_edu</span> Années scolaires
 </a>
 <a class="flex items-center gap-xs px-lg py-sm rounded-lg bg-primary text-on-primary hover:opacity-90 transition-all font-label-md text-label-md" th:href="@{/passage/assistant}">
 <span class="material-symbols-outlined text-[18px]">rocket_launch</span> Assistant de clôture annuelle
@@ -121,7 +121,7 @@
 <!-- Checklist de premiere configuration : n'apparait plus une fois toutes les etapes terminees -->
 <div class="mb-lg bg-surface-container-lowest border border-outline-variant rounded-xl p-md sm:p-lg" th:if="${checklistFaites < checklistTotal}">
 <div class="flex items-center justify-between mb-md">
-<h4 class="font-headline-sm text-headline-sm text-on-surface">Mise en route de l'etablissement</h4>
+<h4 class="font-headline-sm text-headline-sm text-on-surface">Mise en route de l'établissement</h4>
 <span class="font-label-md text-label-md text-secondary" th:text="${checklistFaites} + ' / ' + ${checklistTotal} + ' etapes'"></span>
 </div>
 <div class="w-full h-2 bg-surface-container rounded-full overflow-hidden mb-md">
@@ -160,11 +160,11 @@
 </div>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-xl">
 <div class="space-y-1">
-<label class="font-label-md text-label-md text-on-surface-variant block">Nom de l'etablissement</label>
+<label class="font-label-md text-label-md text-on-surface-variant block">Nom de l'établissement</label>
 <input class="w-full p-md border border-outline-variant rounded-lg text-body-md" name="nomEtablissement" th:value="${etablissement != null ? etablissement.nom : ''}" type="text"/>
 </div>
 <div class="space-y-1">
-<label class="font-label-md text-label-md text-on-surface-variant block">Annee Academique</label>
+<label class="font-label-md text-label-md text-on-surface-variant block">Année Académique</label>
 <input class="w-full p-md border border-outline-variant rounded-lg text-body-md" name="anneeScolaire" placeholder="Ex: 2025-2026" th:value="${etablissement != null ? etablissement.anneeScolaire : ''}" type="text"/>
 </div>
 <div class="md:col-span-2 space-y-1">
@@ -188,12 +188,12 @@
 </div>
 <!-- Devoirs et bonus : notions trimestrielles, sans objet en regime universitaire -->
 <div class="space-y-1" th:unless="${estUniversite}">
-<label class="font-label-md text-label-md text-on-surface-variant block">Devoirs autorises par matiere et par trimestre</label>
+<label class="font-label-md text-label-md text-on-surface-variant block">Devoirs autorises par matière et par trimestre</label>
 <select class="w-full p-md border border-outline-variant rounded-lg text-body-md" name="NB_DEVOIRS_PAR_TRIMESTRE">
 <option th:selected="${p.get('NB_DEVOIRS_PAR_TRIMESTRE') == null or p.get('NB_DEVOIRS_PAR_TRIMESTRE') == '2'}" value="2">2 devoirs (Devoir 1 + Devoir 2)</option>
 <option th:selected="${p.get('NB_DEVOIRS_PAR_TRIMESTRE') == '3'}" value="3">3 devoirs (Devoir 1 + Devoir 2 + Devoir 3)</option>
 </select>
-<p class="text-label-sm text-on-surface-variant">Au-dela, un avertissement s'affiche a la saisie (l'enseignant peut confirmer pour passer outre). Un seul examen est toujours autorise par matiere et par trimestre. La moyenne des devoirs reellement saisis (2 ou 3) et la note d'examen comptent ensuite chacune pour moitie dans la moyenne de la matiere.</p>
+<p class="text-label-sm text-on-surface-variant">Au-dela, un avertissement s'affiche a la saisie (l'enseignant peut confirmer pour passer outre). Un seul examen est toujours autorise par matière et par trimestre. La moyenne des devoirs reellement saisis (2 ou 3) et la note d'examen comptent ensuite chacune pour moitie dans la moyenne de la matière.</p>
 </div>
 <div class="md:col-span-2 space-y-1" th:unless="${estUniversite}">
 <label class="font-label-md text-label-md text-on-surface-variant block">Bonus Participation &amp; Travaux Pratiques</label>
@@ -207,11 +207,11 @@
 <input class="w-full p-md border border-outline-variant rounded-lg text-body-md" max="2" min="0" name="BONUS_PARTICIPATION_TP_PAR_NOTE" step="0.05" th:value="${p.get('BONUS_PARTICIPATION_TP_PAR_NOTE') ?: '0.25'}" type="number"/>
 </div>
 <div>
-<label class="text-label-sm text-on-surface-variant block mb-1">Bonus maximum par matiere (points)</label>
+<label class="text-label-sm text-on-surface-variant block mb-1">Bonus maximum par matière (points)</label>
 <input class="w-full p-md border border-outline-variant rounded-lg text-body-md" max="5" min="0" name="BONUS_PARTICIPATION_TP_MAX" step="0.25" th:value="${p.get('BONUS_PARTICIPATION_TP_MAX') ?: '1'}" type="number"/>
 </div>
 </div>
-<p class="text-label-sm text-on-surface-variant">Chaque note de Participation ou de Travaux Pratiques dont la valeur atteint le seuil ajoute ce bonus a la moyenne de la matiere concernee, plafonne au maximum indique — jamais de malus si l'eleve n'a pas (encore) de note dans ces categories.</p>
+<p class="text-label-sm text-on-surface-variant">Chaque note de Participation ou de Travaux Pratiques dont la valeur atteint le seuil ajoute ce bonus a la moyenne de la matière concernee, plafonne au maximum indique — jamais de malus si l'élève n'a pas (encore) de note dans ces categories.</p>
 </div>
 </div>
 </div>
@@ -223,24 +223,24 @@
 <div class="bg-primary-container/10 p-3 rounded-lg text-primary">
 <span class="material-symbols-outlined">workspace_premium</span>
 </div>
-<h4 class="font-headline-sm text-headline-sm">Regime academique</h4>
+<h4 class="font-headline-sm text-headline-sm">Regime académique</h4>
 </div>
 <div class="space-y-xl">
 
 <div class="space-y-1">
 <label class="font-label-md text-label-md text-on-surface-variant block">Mode de fonctionnement</label>
 <select class="w-full p-md border border-outline-variant rounded-lg text-body-md" id="regimeAcademique" name="regimeAcademique">
-<option th:selected="${etablissement == null or etablissement.regimeAcademique == null or etablissement.regimeAcademique == 'SCOLAIRE'}" value="SCOLAIRE">Scolaire — trimestres, matieres a coefficient, bulletins</option>
+<option th:selected="${etablissement == null or etablissement.regimeAcademique == null or etablissement.regimeAcademique == 'SCOLAIRE'}" value="SCOLAIRE">Scolaire — trimestres, matières a coefficient, bulletins</option>
 <option th:selected="${etablissement != null and etablissement.regimeAcademique == 'LMD'}" value="LMD">Universitaire (LMD) — semestres, unites d'enseignement, credits</option>
 </select>
-<p class="text-label-sm text-on-surface-variant">Le mode universitaire fait travailler l'etablissement en semestres, unites d'enseignement et credits. Il ouvre l'ecran <b>Structure academique</b>, ou se declarent les parcours, leurs unites et leurs elements constitutifs, et masque les reglages propres au trimestre. Les notes deja saisies ne sont pas modifiees, et les bulletins restent disponibles.</p>
-<p class="text-label-sm text-on-surface-variant mt-sm">Les resultats se lisent alors dans <b>Releves de notes</b>, unite par unite, selon les seuils ci-dessous : chaque unite y est acquise, compensee ou non validee, et les credits obtenus sont totalises. Pour qu'un releve se construise, une classe doit indiquer le parcours qu'elle suit, et chaque element constitutif la matiere qui porte ses notes.</p>
+<p class="text-label-sm text-on-surface-variant">Le mode universitaire fait travailler l'établissement en semestres, unites d'enseignement et credits. Il ouvre l'ecran <b>Structure académique</b>, ou se declarent les parcours, leurs unites et leurs elements constitutifs, et masque les reglages propres au trimestre. Les notes deja saisies ne sont pas modifiees, et les bulletins restent disponibles.</p>
+<p class="text-label-sm text-on-surface-variant mt-sm">Les resultats se lisent alors dans <b>Releves de notes</b>, unite par unite, selon les seuils ci-dessous : chaque unite y est acquise, compensee ou non validee, et les credits obtenus sont totalises. Pour qu'un releve se construise, une classe doit indiquer le parcours qu'elle suit, et chaque element constitutif la matière qui porte ses notes.</p>
 </div>
 
 <!-- Regles de deliberation : n'ont de sens qu'en LMD -->
 <div class="space-y-xl border-t border-outline-variant pt-xl" id="regles-lmd">
 <p class="font-label-md text-label-md text-on-surface">Regles de deliberation</p>
-<p class="text-label-sm text-on-surface-variant -mt-3">Ces regles varient d'un pays et d'un etablissement a l'autre. Verifiez-les avec votre direction des etudes avant la premiere deliberation : elles determinent qui valide son semestre.</p>
+<p class="text-label-sm text-on-surface-variant -mt-3">Ces regles varient d'un pays et d'un établissement a l'autre. Verifiez-les avec votre direction des etudes avant la premiere deliberation : elles determinent qui valide son semestre.</p>
 
 <div class="grid grid-cols-1 md:grid-cols-2 gap-xl">
 <div class="space-y-1">
@@ -281,7 +281,7 @@
 <div class="bg-primary-container/10 p-3 rounded-lg text-primary">
 <span class="material-symbols-outlined">badge</span>
 </div>
-<h4 class="font-headline-sm text-headline-sm">Identite de l'etablissement</h4>
+<h4 class="font-headline-sm text-headline-sm">Identite de l'établissement</h4>
 </div>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-xl">
 <div class="md:col-span-2 space-y-1">
@@ -309,7 +309,7 @@
 <div class="bg-primary-container/10 p-3 rounded-lg text-primary">
 <span class="material-symbols-outlined">image</span>
 </div>
-<h4 class="font-headline-sm text-headline-sm">Logo de l'etablissement</h4>
+<h4 class="font-headline-sm text-headline-sm">Logo de l'établissement</h4>
 </div>
 <!-- Sur telephone le champ fichier et son bouton passent l'un sous l'autre : le widget natif
      "Parcourir... / aucun fichier" reclame plus de 300 px et refuse de se reduire sans min-w-0. -->
@@ -330,7 +330,7 @@
 </div>
 <h4 class="font-headline-sm text-headline-sm">Frais et modalites d'inscription</h4>
 </div>
-<p class="text-label-sm text-on-surface-variant mb-lg">Definissez les sommes a verser (inscription, tranches de scolarite, transport, cantine, autre...). Cette liste apparaitra lors de l'enregistrement d'un paiement pour aider la tresoriere — le montant reste modifiable manuellement au moment du paiement.</p>
+<p class="text-label-sm text-on-surface-variant mb-lg">Definissez les sommes a verser (inscription, tranches de scolarité, transport, cantine, autre...). Cette liste apparaitra lors de l'enregistrement d'un paiement pour aider la tresoriere — le montant reste modifiable manuellement au moment du paiement.</p>
 
 <div class="overflow-x-auto mb-lg" th:if="${!frais.isEmpty()}">
 <table class="w-full text-left text-body-md">
@@ -383,7 +383,7 @@
 <label class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Type</label>
 <select class="w-full p-2 border border-outline-variant rounded-lg text-body-md" id="frais-type" name="typeFrais" required="required">
 <option value="INSCRIPTION">Inscription</option>
-<option value="SCOLARITE">Scolarite (tranche)</option>
+<option value="SCOLARITE">Scolarité (tranche)</option>
 <option value="TRANSPORT">Transport</option>
 <option value="CANTINE">Cantine</option>
 <option value="AUTRE">Autre</option>
@@ -413,7 +413,7 @@
 </div>
 <div class="flex items-center gap-2 md:col-span-3">
 <input class="w-4 h-4" id="frais-obligatoire" name="obligatoire" type="checkbox" value="true"/>
-<label class="text-label-sm text-on-surface-variant" for="frais-obligatoire">Obligatoire pour tous les eleves concernes</label>
+<label class="text-label-sm text-on-surface-variant" for="frais-obligatoire">Obligatoire pour tous les élèves concernes</label>
 </div>
 <div class="md:col-span-3 flex justify-end gap-sm">
 <button class="px-lg py-2 border border-outline-variant rounded-lg font-label-md hidden" id="btn-annuler-frais" type="button">Annuler la modification</button>
@@ -527,21 +527,21 @@
 <span class="material-symbols-outlined text-outline-variant">expand_more</span>
 </summary>
 <div class="p-md border border-t-0 border-outline-variant rounded-b-lg space-y-lg">
-<p class="text-label-sm text-on-surface-variant">Verifiez l'identite d'un parent ou d'un membre du personnel de cet etablissement pour lui generer un nouveau mot de passe temporaire.</p>
+<p class="text-label-sm text-on-surface-variant">Verifiez l'identite d'un parent ou d'un membre du personnel de cet établissement pour lui generer un nouveau mot de passe temporaire.</p>
 
 <!-- Verification parent -->
 <div class="space-y-sm">
-<p class="text-label-sm font-bold text-on-surface uppercase tracking-wider">Parent d'eleve</p>
+<p class="text-label-sm font-bold text-on-surface uppercase tracking-wider">Parent d'élève</p>
 <div th:if="${verifParentErreur}" class="p-sm rounded-lg bg-error-container text-on-error-container text-label-sm" th:text="${verifParentErreur}"></div>
 <div th:if="${verifParentSuccess}" class="p-sm rounded-lg bg-success-container text-on-success-container text-label-sm break-all" th:text="${verifParentSuccess}"></div>
 <input class="w-full p-sm border border-outline-variant rounded-lg text-body-md" form="form-verif-parent" name="nomParent" placeholder="Nom du parent (pere ou mere)" required="required" type="text"/>
-<input class="w-full p-sm border border-outline-variant rounded-lg text-body-md" form="form-verif-parent" name="nomEnfant" placeholder="Nom (et prenom) de l'eleve" required="required" type="text"/>
+<input class="w-full p-sm border border-outline-variant rounded-lg text-body-md" form="form-verif-parent" name="nomEnfant" placeholder="Nom (et prenom) de l'élève" required="required" type="text"/>
 <button class="w-full bg-primary text-on-primary py-sm rounded-lg font-label-md" form="form-verif-parent" type="submit">Verifier et generer un mot de passe</button>
 </div>
 
 <!-- Verification personnel -->
 <div class="space-y-sm pt-md border-t border-outline-variant">
-<p class="text-label-sm font-bold text-on-surface uppercase tracking-wider">Personnel de l'etablissement</p>
+<p class="text-label-sm font-bold text-on-surface uppercase tracking-wider">Personnel de l'établissement</p>
 <div th:if="${verifPersonnelErreur}" class="p-sm rounded-lg bg-error-container text-on-error-container text-label-sm" th:text="${verifPersonnelErreur}"></div>
 <div th:if="${verifPersonnelSuccess}" class="p-sm rounded-lg bg-success-container text-on-success-container text-label-sm break-all" th:text="${verifPersonnelSuccess}"></div>
 <input class="w-full p-sm border border-outline-variant rounded-lg text-body-md" form="form-verif-personnel" name="nomPersonnel" placeholder="Nom" required="required" type="text"/>
@@ -602,9 +602,9 @@
 </div>
 <h4 class="font-headline-sm text-headline-sm">Generation rapide des classes</h4>
 </div>
-<p class="text-label-sm text-secondary mb-lg">Cochez les niveaux proposes par votre etablissement, enregistrez, puis generez en un clic les classes standards (Petite Section... Terminale) pour l'annee active. Les classes deja existantes ne sont jamais dupliquees.</p>
+<p class="text-label-sm text-secondary mb-lg">Cochez les niveaux proposes par votre établissement, enregistrez, puis generez en un clic les classes standards (Petite Section... Terminale) pour l'année active. Les classes deja existantes ne sont jamais dupliquees.</p>
 <div th:if="${classesGenerees != null}" class="mb-lg p-md rounded-lg bg-success-container text-on-success-container font-body-md text-body-md"
-     th:text="${classesGenerees > 0} ? (${classesGenerees} + ' classe(s) creee(s).') : 'Aucune nouvelle classe a creer : tout existe deja pour cette annee.'"></div>
+     th:text="${classesGenerees > 0} ? (${classesGenerees} + ' classe(s) creee(s).') : 'Aucune nouvelle classe a creer : tout existe deja pour cette année.'"></div>
 <form class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-md mb-lg" method="post" th:action="@{/parametres/update}">
 <input name="_tab" type="hidden" value="etablissement"/>
 <label class="flex items-center gap-xs font-body-md text-body-md text-on-surface-variant">
@@ -626,7 +626,7 @@
 </form>
 <form method="post" th:action="@{/parametres/classes/generer}">
 <button class="px-lg py-sm bg-primary text-on-primary rounded-lg font-label-md hover:opacity-90 transition-all flex items-center gap-xs" type="submit">
-<span class="material-symbols-outlined text-[20px]">add_task</span> Generer les classes standards maintenant
+<span class="material-symbols-outlined text-[20px]">add_task</span> Générer les classes standards maintenant
 </button>
 </form>
 </div>
@@ -637,9 +637,9 @@
 <div class="bg-primary-container/10 p-3 rounded-lg text-primary">
 <span class="material-symbols-outlined">assignment_ind</span>
 </div>
-<h4 class="font-headline-sm text-headline-sm">Affectations enseignant / matiere / classe</h4>
+<h4 class="font-headline-sm text-headline-sm">Affectations enseignant / matière / classe</h4>
 </div>
-<p class="text-label-sm text-secondary mb-lg">Determine quel enseignant peut saisir des notes et des devoirs pour quelle matiere, dans quelle classe. A chaque nouvelle annee, ces affectations sont reconduites automatiquement si vous cochez "Reaffecter" lors de la creation de l'annee.</p>
+<p class="text-label-sm text-secondary mb-lg">Determine quel enseignant peut saisir des notes et des devoirs pour quelle matière, dans quelle classe. A chaque nouvelle année, ces affectations sont reconduites automatiquement si vous cochez "Reaffecter" lors de la creation de l'année.</p>
 <div th:if="${autorisationMsg}" class="mb-lg p-md rounded-lg bg-success-container text-on-success-container font-body-md text-body-md" th:text="${autorisationMsg}"></div>
 
 <form class="grid grid-cols-1 sm:grid-cols-4 gap-sm mb-lg items-end" method="post" th:action="@{/parametres/autorisations/ajouter}">
@@ -650,7 +650,7 @@
 </select>
 </div>
 <div class="flex flex-col gap-xs">
-<label class="text-label-sm text-secondary">Matiere</label>
+<label class="text-label-sm text-secondary">Matière</label>
 <select class="rounded-lg border-outline-variant px-sm py-2 text-body-md" name="matiereId" required="required">
 <option th:each="m : ${matieres}" th:text="${m.nom}" th:value="${m.id}"></option>
 </select>
@@ -670,7 +670,7 @@
 <thead class="bg-surface-container-low">
 <tr>
 <th class="px-md py-sm font-label-sm text-secondary uppercase tracking-wider">Enseignant</th>
-<th class="px-md py-sm font-label-sm text-secondary uppercase tracking-wider">Matiere</th>
+<th class="px-md py-sm font-label-sm text-secondary uppercase tracking-wider">Matière</th>
 <th class="px-md py-sm font-label-sm text-secondary uppercase tracking-wider">Classe</th>
 <th class="px-md py-sm font-label-sm text-secondary uppercase tracking-wider text-right">Action</th>
 </tr>

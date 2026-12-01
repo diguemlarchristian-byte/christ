@@ -91,7 +91,7 @@
 <a class="px-md py-sm flex items-center justify-between gap-sm active:bg-surface-container-low transition-colors" th:each="auth : ${autorisations}" th:href="@{/notes/saisie(classeId=${auth.classeId},matiereId=${auth.matiereId})}">
 <div class="min-w-0">
 <p class="font-label-md text-sm truncate" th:text="${classeMap.get(auth.classeId) != null ? classeMap.get(auth.classeId).nom : '?'}">Classe</p>
-<p class="text-xs text-on-surface-variant truncate" th:text="${matiereMap.get(auth.matiereId) != null ? matiereMap.get(auth.matiereId).nom : '?'}">Matiere</p>
+<p class="text-xs text-on-surface-variant truncate" th:text="${matiereMap.get(auth.matiereId) != null ? matiereMap.get(auth.matiereId).nom : '?'}">Matière</p>
 </div>
 <span class="material-symbols-outlined text-outline shrink-0">chevron_right</span>
 </a>
@@ -210,7 +210,7 @@
 <span class="material-symbols-outlined">dashboard</span><span class="font-label-md text-label-md">Tableau de bord</span>
 </a>
 <a class="flex items-center gap-md px-md py-sm rounded-lg text-on-tertiary-container hover:text-white hover:bg-tertiary-container/50 transition-colors" href="/tableau-enseignant/eleves">
-<span class="material-symbols-outlined">group</span><span class="font-label-md text-label-md">Eleves</span>
+<span class="material-symbols-outlined">group</span><span class="font-label-md text-label-md">Élèves</span>
 </a>
 <a class="flex items-center gap-md px-md py-sm rounded-lg text-on-tertiary-container hover:text-white hover:bg-tertiary-container/50 transition-colors" href="/tableau-enseignant/devoirs">
 <span class="material-symbols-outlined">assignment</span><span class="font-label-md text-label-md">Devoirs</span>
@@ -236,7 +236,7 @@
 </nav>
 <div class="px-sm mt-auto space-y-1 pt-md border-t border-tertiary-container/50">
 <a class="flex items-center gap-md px-md py-sm rounded-lg text-on-tertiary-container hover:text-white hover:bg-tertiary-container/50 transition-colors" href="#" onclick="document.getElementById('logout-form').submit(); return false;">
-<span class="material-symbols-outlined">logout</span><span class="font-label-md text-label-md">Deconnexion</span>
+<span class="material-symbols-outlined">logout</span><span class="font-label-md text-label-md">Déconnexion</span>
 </a>
 <form id="logout-form" method="post" th:action="@{/logout}" style="display:none"></form>
 </div>
@@ -254,7 +254,7 @@
 
 <div class="mb-xl">
 <h1 class="font-headline-lg text-headline-lg text-on-surface" th:text="${utilisateurConnecte != null} ? 'Bonjour, ' + ${utilisateurConnecte.prenom} : 'Bonjour'">Bonjour</h1>
-<p class="text-on-surface-variant font-body-lg mt-xs">Voici un apercu de vos classes et matieres pour l'annee en cours.</p>
+<p class="text-on-surface-variant font-body-lg mt-xs">Voici un apercu de vos classes et matières pour l'année en cours.</p>
 </div>
 
 <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter mb-xl">
@@ -267,14 +267,14 @@
 </div>
 <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg">
 <div class="flex items-center justify-between mb-md">
-<span class="text-label-sm text-on-surface-variant uppercase tracking-wider">Mes Matieres</span>
+<span class="text-label-sm text-on-surface-variant uppercase tracking-wider">Mes Matières</span>
 <span class="material-symbols-outlined text-primary">menu_book</span>
 </div>
 <div class="font-headline-lg text-headline-lg text-primary" th:text="${totalMatieres}">0</div>
 </div>
 <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg">
 <div class="flex items-center justify-between mb-md">
-<span class="text-label-sm text-on-surface-variant uppercase tracking-wider">Total Eleves</span>
+<span class="text-label-sm text-on-surface-variant uppercase tracking-wider">Total Élèves</span>
 <span class="material-symbols-outlined text-primary">school</span>
 </div>
 <div class="font-headline-lg text-headline-lg text-primary" th:text="${totalEleves}">0</div>
@@ -283,7 +283,7 @@
 
 <div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden mb-xl">
 <div class="px-lg py-md border-b border-outline-variant">
-<h3 class="font-headline-sm text-headline-sm text-on-surface">Mes Classes &amp; Matieres</h3>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Mes Classes &amp; Matières</h3>
 </div>
 <div th:if="${!hasAutorisations}" class="p-xl text-center text-on-surface-variant">
 <span class="material-symbols-outlined text-[40px] text-outline mb-sm">info</span>
@@ -294,7 +294,7 @@
 <tr>
 <th class="px-lg py-3">Classe</th>
 <th class="px-lg py-3">Niveau</th>
-<th class="px-lg py-3">Matiere</th>
+<th class="px-lg py-3">Matière</th>
 <th class="px-lg py-3 text-right">Actions</th>
 </tr>
 </thead>
@@ -302,7 +302,7 @@
 <tr th:each="auth : ${autorisations}">
 <td class="px-lg py-3 font-label-md" th:text="${classeMap.get(auth.classeId) != null ? classeMap.get(auth.classeId).nom : '?'}">Classe</td>
 <td class="px-lg py-3 text-on-surface-variant" th:text="${classeMap.get(auth.classeId) != null ? classeMap.get(auth.classeId).niveau : '?'}">Niveau</td>
-<td class="px-lg py-3" th:text="${matiereMap.get(auth.matiereId) != null ? matiereMap.get(auth.matiereId).nom : '?'}">Matiere</td>
+<td class="px-lg py-3" th:text="${matiereMap.get(auth.matiereId) != null ? matiereMap.get(auth.matiereId).nom : '?'}">Matière</td>
 <td class="px-lg py-3 text-right">
 <a class="text-primary font-label-md hover:underline" th:href="@{/notes/saisie(classeId=${auth.classeId},matiereId=${auth.matiereId})}">Saisir les notes</a>
 </td>
@@ -378,7 +378,7 @@
 <div class="grid grid-cols-2 md:grid-cols-4 gap-md">
 <a class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg flex flex-col items-center gap-sm hover:border-primary transition-colors" href="/tableau-enseignant/eleves">
 <span class="material-symbols-outlined text-primary text-[28px]">group</span>
-<span class="font-label-md text-label-md text-center">Mes Eleves</span>
+<span class="font-label-md text-label-md text-center">Mes Élèves</span>
 </a>
 <a class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg flex flex-col items-center gap-sm hover:border-primary transition-colors" href="/examens">
 <span class="material-symbols-outlined text-primary text-[28px]">quiz</span>

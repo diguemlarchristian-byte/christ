@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Journal d'activite - EduSystem Pro</title>
+<title>Journal d'activité - EduSystem Pro</title>
 <link rel="stylesheet" href="/css/fonts.css">
 <script src="/js/tailwind.js"></script>
 <script id="tailwind-config" th:inline="javascript">
@@ -46,13 +46,13 @@
 <main class="ml-0 md:ml-sidebar-width p-md md:p-xl">
 <div class="md:hidden -mx-md -mt-md mb-md px-md py-sm flex items-center gap-sm bg-tertiary">
 <a class="text-on-tertiary" href="/dashboard"><span class="material-symbols-outlined">arrow_back</span></a>
-<span class="font-headline-sm text-headline-sm font-bold text-on-tertiary">Journal d'activite</span>
+<span class="font-headline-sm text-headline-sm font-bold text-on-tertiary">Journal d'activité</span>
 </div>
 <div class="max-w-container-max mx-auto">
 
 <div class="mb-xl">
-<h2 class="font-headline-md text-headline-md text-on-surface">Journal d'activite</h2>
-<p class="text-on-surface-variant" th:if="${estAdmin}">Historique de toutes les actions realisees par l'ensemble du personnel de l'etablissement.</p>
+<h2 class="font-headline-md text-headline-md text-on-surface">Journal d'activité</h2>
+<p class="text-on-surface-variant" th:if="${estAdmin}">Historique de toutes les actions realisees par l'ensemble du personnel de l'établissement.</p>
 <p class="text-on-surface-variant" th:unless="${estAdmin}">Historique de vos propres actions dans l'application.</p>
 </div>
 
@@ -74,7 +74,7 @@
 <th class="px-lg py-3 whitespace-nowrap">Utilisateur</th>
 <th class="px-lg py-3 whitespace-nowrap">Module</th>
 <th class="px-lg py-3 whitespace-nowrap">Action</th>
-<th class="px-lg py-3">Detail</th>
+<th class="px-lg py-3">Détail</th>
 </tr>
 </thead>
 <tbody class="divide-y divide-outline-variant">
@@ -88,7 +88,7 @@
 <span class="px-sm py-1 rounded bg-secondary-container text-on-secondary-container text-label-sm" th:text="${a.module}">Module</span>
 </td>
 <td class="px-lg py-3 font-label-md whitespace-nowrap" th:text="${a.action}">Action</td>
-<td class="px-lg py-3 text-on-surface-variant break-words min-w-[280px] max-w-[420px]" th:text="${a.detail}">Detail</td>
+<td class="px-lg py-3 text-on-surface-variant break-words min-w-[280px] max-w-[420px]" th:text="${a.detail}">Détail</td>
 </tr>
 </tbody>
 </table>
@@ -99,7 +99,7 @@
 <div class="flex items-center gap-1" th:if="${totalPages > 1}">
 <a class="px-sm py-1 rounded border border-outline-variant text-label-sm"
    th:classappend="${page == 0} ? 'opacity-40 pointer-events-none' : 'hover:bg-surface-container'"
-   th:href="@{/journal(module=${module},page=${page - 1})}">Precedent</a>
+   th:href="@{/journal(module=${module},page=${page - 1})}">Précédent</a>
 <a class="px-md py-1 rounded border border-outline-variant text-label-sm"
    th:classappend="${p == page} ? 'bg-primary text-on-primary border-primary' : 'hover:bg-surface-container'"
    th:each="p : ${pagesAffichees}"

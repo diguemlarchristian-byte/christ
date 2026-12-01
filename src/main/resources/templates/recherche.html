@@ -45,7 +45,7 @@
 <h1 class="text-xl font-bold text-blue-900">Resultats de recherche</h1>
 </div>
 <form action="/recherche" class="flex items-center gap-2 w-full md:w-auto" method="get">
-<input class="p-2 border border-gray-300 rounded-lg w-full min-w-0 md:w-80" name="q" placeholder="Rechercher un eleve, un enseignant..." th:value="${q}" type="text"/>
+<input class="p-2 border border-gray-300 rounded-lg w-full min-w-0 md:w-80" name="q" placeholder="Rechercher un élève, un enseignant..." th:value="${q}" type="text"/>
 <button class="bg-blue-900 text-white px-4 py-2 rounded-lg" type="submit">
 <span class="material-symbols-outlined text-[18px]">search</span>
 </button>
@@ -63,10 +63,10 @@
 <p class="text-gray-500 mb-6" th:text="'Resultats pour &quot;' + ${q} + '&quot;'">Resultats</p>
 
 <div class="bg-white border border-gray-200 rounded-xl overflow-hidden mb-6" th:if="${eleves != null and !eleves.isEmpty()}">
-<div class="px-5 py-3 border-b border-gray-200"><h3 class="font-semibold">Eleves</h3></div>
+<div class="px-5 py-3 border-b border-gray-200"><h3 class="font-semibold">Élèves</h3></div>
 <div class="divide-y divide-gray-100">
 <a class="px-5 py-3 flex items-center justify-between hover:bg-gray-50" th:each="e : ${eleves}" th:href="@{/secretariat/eleves/{id}/edit(id=${e.id})}">
-<span th:text="${e.prenom} + ' ' + ${e.nom} + ' (' + ${e.matricule} + ')'">Eleve</span>
+<span th:text="${e.prenom} + ' ' + ${e.nom} + ' (' + ${e.matricule} + ')'">Élève</span>
 <span class="material-symbols-outlined text-gray-400">chevron_right</span>
 </a>
 </div>
@@ -87,9 +87,9 @@
 </div>
 
 <div class="bg-white border border-gray-200 rounded-xl overflow-hidden" th:if="${matieres != null and !matieres.isEmpty()}">
-<div class="px-5 py-3 border-b border-gray-200"><h3 class="font-semibold">Matieres</h3></div>
+<div class="px-5 py-3 border-b border-gray-200"><h3 class="font-semibold">Matières</h3></div>
 <div class="divide-y divide-gray-100">
-<a class="px-5 py-3 block hover:bg-gray-50" th:each="m : ${matieres}" th:href="@{/matieres}" th:text="${m.nom}">Matiere</a>
+<a class="px-5 py-3 block hover:bg-gray-50" th:each="m : ${matieres}" th:href="@{/matieres}" th:text="${m.nom}">Matière</a>
 </div>
 </div>
 

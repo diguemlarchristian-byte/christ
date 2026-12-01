@@ -96,9 +96,9 @@
 
 <!-- Parcours academique -->
 <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg" th:if="${personnel.matiereEnseignee != null or personnel.diplomes != null or personnel.specialisations != null}">
-<h3 class="font-headline-sm text-headline-sm text-on-surface mb-md flex items-center gap-sm"><span class="material-symbols-outlined text-primary">school</span> Parcours academique</h3>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-md flex items-center gap-sm"><span class="material-symbols-outlined text-primary">school</span> Parcours académique</h3>
 <div class="space-y-sm font-body-md text-body-md text-on-surface-variant">
-<p th:if="${personnel.matiereEnseignee != null}"><strong class="text-on-surface">Matiere : </strong><span th:text="${personnel.matiereEnseignee}"></span></p>
+<p th:if="${personnel.matiereEnseignee != null}"><strong class="text-on-surface">Matière : </strong><span th:text="${personnel.matiereEnseignee}"></span></p>
 <p th:if="${personnel.anneesExperience != null}"><strong class="text-on-surface">Experience : </strong><span th:text="${personnel.anneesExperience} + ' an(s)'"></span></p>
 <p th:if="${personnel.diplomes != null and !#strings.isEmpty(personnel.diplomes)}"><strong class="text-on-surface">Diplomes : </strong><span th:text="${personnel.diplomes}"></span></p>
 <p th:if="${personnel.specialisations != null and !#strings.isEmpty(personnel.specialisations)}"><strong class="text-on-surface">Specialisations : </strong><span th:text="${personnel.specialisations}"></span></p>
@@ -287,8 +287,8 @@
 <div class="space-y-sm" th:if="${!#lists.isEmpty(salaires)}">
 <div class="flex items-center justify-between p-md border border-outline-variant rounded-lg" th:each="s : ${salaires}">
 <div>
-<p class="font-label-md text-label-md text-on-surface" th:text="${s.mois} + '/' + ${s.annee}">Mois/Annee</p>
-<p class="font-label-sm text-label-sm text-on-surface-variant" th:text="'Brut ' + ${#numbers.formatDecimal(s.totalBrut, 0, 'COMMA', 0, 'POINT')} + ' - retenues ' + ${#numbers.formatDecimal(s.totalRetenuesSalariales, 0, 'COMMA', 0, 'POINT')}">Detail</p>
+<p class="font-label-md text-label-md text-on-surface" th:text="${s.mois} + '/' + ${s.annee}">Mois/Année</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant" th:text="'Brut ' + ${#numbers.formatDecimal(s.totalBrut, 0, 'COMMA', 0, 'POINT')} + ' - retenues ' + ${#numbers.formatDecimal(s.totalRetenuesSalariales, 0, 'COMMA', 0, 'POINT')}">Détail</p>
 </div>
 <p class="font-label-md text-label-md text-primary" th:text="${#numbers.formatDecimal(s.netAPayer, 0, 'COMMA', 0, 'POINT')} + ' FCFA'">Net</p>
 <span class="px-sm py-1 rounded font-label-sm text-label-sm" th:classappend="${s.statut == 'PAYE'} ? 'bg-success-container text-success' : 'bg-secondary-container text-on-secondary-container'" th:text="${s.statut}">Statut</span>
@@ -338,7 +338,7 @@ La fonction "<span th:text="${personnel.fonction}"></span>" ne dispose pas d'esp
 <label class="font-label-sm text-label-sm text-on-surface-variant">Mot de passe</label>
 <input class="rounded-lg border-outline-variant px-md py-2 font-body-md text-body-md" minlength="6" name="motDePasse" placeholder="6 caracteres minimum" required="required" type="password"/>
 </div>
-<button class="px-lg py-2 bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:opacity-90 transition-colors" type="submit">Creer le compte</button>
+<button class="px-lg py-2 bg-primary text-on-primary rounded-lg font-label-md text-label-md hover:opacity-90 transition-colors" type="submit">Créer le compte</button>
 </form>
 </div>
 </div>

@@ -79,7 +79,7 @@ class DevoirSansClasseTemplateTest {
         assertTrue(html.contains("Aucune classe ne vous est encore attribuee"),
             "l'enseignant doit comprendre que rien ne manque a sa saisie");
         assertTrue(html.contains("Demandez a"), "et savoir a qui s'adresser");
-        assertFalse(html.contains("Creer le devoir"),
+        assertFalse(html.contains("Créer le devoir"),
             "proposer un bouton qui ne peut pas aboutir revient a promettre une action impossible");
     }
 
@@ -87,7 +87,7 @@ class DevoirSansClasseTemplateTest {
     void desQuUneClasseEstAttribueeLeFormulaireReparait() {
         String html = rendre(List.of(classe()), List.of(matiere()));
 
-        assertTrue(html.contains("Creer le devoir"), "le formulaire revient des qu'il a de quoi etre rempli");
+        assertTrue(html.contains("Créer le devoir"), "le formulaire revient des qu'il a de quoi etre rempli");
         assertTrue(html.contains("6eme A"), "la classe attribuee est proposee");
         assertTrue(html.contains("Mathematiques"), "la matiere aussi");
         assertFalse(html.contains("Aucune classe ne vous est encore attribuee"),

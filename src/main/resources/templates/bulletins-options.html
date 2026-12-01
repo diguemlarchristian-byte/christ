@@ -77,15 +77,15 @@
 
 <!-- En-tete -->
 <nav class="flex items-center gap-xs font-label-sm text-label-sm text-on-surface-variant mb-xs uppercase tracking-wider">
-<a class="hover:text-primary" th:href="@{/gestion-academique}" th:if="${utilisateurConnecte != null and utilisateurConnecte.role == 'ADMIN'}">Academique</a>
-<span th:unless="${utilisateurConnecte != null and utilisateurConnecte.role == 'ADMIN'}">Academique</span>
+<a class="hover:text-primary" th:href="@{/gestion-academique}" th:if="${utilisateurConnecte != null and utilisateurConnecte.role == 'ADMIN'}">Académique</a>
+<span th:unless="${utilisateurConnecte != null and utilisateurConnecte.role == 'ADMIN'}">Académique</span>
 <span class="material-symbols-outlined text-[14px]">chevron_right</span>
 <span>Bulletins</span>
 <span class="material-symbols-outlined text-[14px]">chevron_right</span>
 <span class="text-primary font-semibold">Impression</span>
 </nav>
 <h2 class="font-headline-lg text-headline-lg text-on-surface mb-1">Options d'Impression des Bulletins</h2>
-<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-xl">Choisissez le mode de generation : un bulletin individuel, tous les bulletins d'une classe, ou l'ensemble de l'etablissement pour un trimestre donne.</p>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-xl">Choisissez le mode de generation : un bulletin individuel, tous les bulletins d'une classe, ou l'ensemble de l'établissement pour un trimestre donne.</p>
 
 <!-- Cartes d'options -->
 <div class="grid grid-cols-1 lg:grid-cols-3 gap-lg mb-xl">
@@ -96,17 +96,17 @@
 <span class="material-symbols-outlined text-headline-md">person</span>
 </div>
 <h3 class="font-headline-sm text-headline-sm mb-xs">Impression individuelle</h3>
-<p class="font-body-md text-body-md text-on-surface-variant mb-xl">Rechercher un eleve par nom ou matricule pour consulter et imprimer son bulletin.</p>
+<p class="font-body-md text-body-md text-on-surface-variant mb-xl">Rechercher un élève par nom ou matricule pour consulter et imprimer son bulletin.</p>
 <form class="space-y-md mt-auto" method="get" th:action="@{/bulletins}">
 <div class="space-y-xs">
-<label class="font-label-sm text-label-sm text-on-surface-variant">Rechercher l'eleve</label>
+<label class="font-label-sm text-label-sm text-on-surface-variant">Rechercher l'élève</label>
 <div class="relative">
 <span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline text-[18px]">search</span>
 <input class="w-full pl-xl pr-md py-sm border border-outline-variant rounded-lg bg-surface focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all font-body-md text-body-md" name="q" placeholder="Nom ou matricule..." type="text"/>
 </div>
 </div>
 <button class="w-full bg-primary text-on-primary py-md rounded-lg font-label-md text-label-md flex items-center justify-center gap-sm hover:opacity-90 active:scale-[0.98] transition-all" type="submit">
-<span class="material-symbols-outlined text-[18px]">search</span> Rechercher un eleve
+<span class="material-symbols-outlined text-[18px]">search</span> Rechercher un élève
 </button>
 </form>
 </div>
@@ -117,7 +117,7 @@
 <span class="material-symbols-outlined text-headline-md">groups</span>
 </div>
 <h3 class="font-headline-sm text-headline-sm mb-xs">Impression par classe</h3>
-<p class="font-body-md text-body-md text-on-surface-variant mb-xl">Generer et imprimer tous les bulletins d'une classe pour un trimestre donne.</p>
+<p class="font-body-md text-body-md text-on-surface-variant mb-xl">Générer et imprimer tous les bulletins d'une classe pour un trimestre donne.</p>
 <form class="space-y-md mt-auto" method="get" th:action="@{/bulletins/impression}">
 <div class="space-y-xs">
 <label class="font-label-sm text-label-sm text-on-surface-variant">Classe</label>
@@ -134,7 +134,7 @@
 </select>
 </div>
 <button class="w-full bg-primary text-on-primary py-md rounded-lg font-label-md text-label-md flex items-center justify-center gap-sm hover:opacity-90 active:scale-[0.98] transition-all" type="submit">
-<span class="material-symbols-outlined text-[18px]">print</span> Generer les bulletins
+<span class="material-symbols-outlined text-[18px]">print</span> Générer les bulletins
 </button>
 </form>
 </div>
@@ -147,8 +147,8 @@
 <div class="w-12 h-12 bg-secondary/10 text-secondary rounded-lg flex items-center justify-center mb-md">
 <span class="material-symbols-outlined text-headline-md">apartment</span>
 </div>
-<h3 class="font-headline-sm text-headline-sm mb-xs">Impression Etablissement</h3>
-<p class="font-body-md text-body-md text-on-surface-variant mb-xl">Generer les bulletins de tous les eleves de l'etablissement pour un trimestre donne.</p>
+<h3 class="font-headline-sm text-headline-sm mb-xs">Impression Établissement</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-xl">Générer les bulletins de tous les élèves de l'établissement pour un trimestre donne.</p>
 <form class="space-y-md mt-auto" method="get" th:action="@{/bulletins/impression}">
 <div class="space-y-xs">
 <label class="font-label-sm text-label-sm text-on-surface-variant">Trimestre</label>
@@ -159,7 +159,7 @@
 </select>
 </div>
 <button class="w-full bg-primary text-on-primary py-md rounded-lg font-label-md text-label-md flex items-center justify-center gap-sm hover:opacity-90 active:scale-[0.98] transition-all" type="submit">
-<span class="material-symbols-outlined text-[18px]">rocket_launch</span> Generer pour tout l'etablissement
+<span class="material-symbols-outlined text-[18px]">rocket_launch</span> Générer pour tout l'établissement
 </button>
 </form>
 </div>

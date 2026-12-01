@@ -66,13 +66,13 @@ Aucune autorisation d'enseignement trouvee.
 <div class="flex items-start justify-between gap-sm">
 <div>
 <p class="font-label-md text-label-md text-on-surface" th:text="${row.enseignantNom}">Nom</p>
-<p class="text-on-surface-variant font-label-sm" th:text="${row.matiereNom} + ' — ' + ${row.classeNom}">Matiere</p>
+<p class="text-on-surface-variant font-label-sm" th:text="${row.matiereNom} + ' — ' + ${row.classeNom}">Matière</p>
 </div>
 <span class="px-md py-1 rounded-full font-label-sm shrink-0"
       th:classappend="${row.statut == 'COMPLET'} ? 'bg-secondary-container text-on-secondary-container' : (${row.statut == 'EN_COURS'} ? 'bg-primary-fixed text-primary' : 'bg-error-container text-on-error-container')"
       th:text="${row.statut == 'COMPLET'} ? 'Complet' : (${row.statut == 'EN_COURS'} ? 'En cours' : 'Non rempli')">Statut</span>
 </div>
-<p class="mt-sm text-on-surface-variant font-body-md" th:text="${row.nbElevesSaisies} + ' / ' + ${row.totalEleves} + ' eleve(s) notes'">0 / 0</p>
+<p class="mt-sm text-on-surface-variant font-body-md" th:text="${row.nbElevesSaisies} + ' / ' + ${row.totalEleves} + ' élève(s) notes'">0 / 0</p>
 </div>
 </section>
 <div th:replace="~{fragments/mobile-nav-admin :: nav('direction-suivi')}"></div>
@@ -103,7 +103,7 @@ Aucune autorisation d'enseignement trouvee.
 <span class="text-primary font-bold">Suivi des saisies</span>
 </nav>
 <h2 class="font-headline-lg text-headline-lg text-on-surface">Suivi pedagogique</h2>
-<p class="text-on-surface-variant font-body-md">Progression de la saisie des notes, par enseignant, matiere et classe.</p>
+<p class="text-on-surface-variant font-body-md">Progression de la saisie des notes, par enseignant, matière et classe.</p>
 </div>
 
 <!-- Synthese : la question du directeur est "qui n'a pas encore saisi ?", pas "voici 80 lignes" -->
@@ -143,7 +143,7 @@ Aucune autorisation d'enseignement trouvee.
 <input class="bg-surface-container-low border border-outline-variant rounded-lg px-md py-2.5 font-body-md" name="filtreEnseignant" placeholder="Nom..." th:value="${filtreEnseignant}" type="text"/>
 </label>
 <label class="block">
-<span class="block text-on-surface-variant font-label-sm mb-xs">Matiere</span>
+<span class="block text-on-surface-variant font-label-sm mb-xs">Matière</span>
 <select class="bg-surface-container-low border border-outline-variant rounded-lg px-md py-2.5 font-body-md text-on-surface" name="filtreMatiere">
 <option value="">Toutes</option>
 <option th:each="m : ${matieres}" th:selected="${filtreMatiere != null and filtreMatiere == m.id}" th:text="${m.nom}" th:value="${m.id}"></option>
@@ -166,10 +166,10 @@ Aucune autorisation d'enseignement trouvee.
 <thead class="bg-surface-container-low border-b border-outline-variant">
 <tr>
 <th class="px-lg py-md font-label-sm text-on-surface-variant uppercase tracking-wider">Enseignant</th>
-<th class="px-lg py-md font-label-sm text-on-surface-variant uppercase tracking-wider">Matiere</th>
+<th class="px-lg py-md font-label-sm text-on-surface-variant uppercase tracking-wider">Matière</th>
 <th class="px-lg py-md font-label-sm text-on-surface-variant uppercase tracking-wider">Classe</th>
 <th class="px-lg py-md font-label-sm text-on-surface-variant uppercase tracking-wider">Derniere saisie</th>
-<th class="px-lg py-md font-label-sm text-on-surface-variant uppercase tracking-wider">Eleves notes</th>
+<th class="px-lg py-md font-label-sm text-on-surface-variant uppercase tracking-wider">Élèves notes</th>
 <th class="px-lg py-md font-label-sm text-on-surface-variant uppercase tracking-wider">Statut</th>
 </tr>
 </thead>
@@ -179,7 +179,7 @@ Aucune autorisation d'enseignement trouvee.
 </tr>
 <tr th:each="row : ${suiviRows}">
 <td class="px-lg py-md font-label-md text-on-surface" th:text="${row.enseignantNom}">Nom</td>
-<td class="px-lg py-md text-on-surface font-body-md" th:text="${row.matiereNom}">Matiere</td>
+<td class="px-lg py-md text-on-surface font-body-md" th:text="${row.matiereNom}">Matière</td>
 <td class="px-lg py-md text-on-surface font-body-md" th:text="${row.classeNom}">Classe</td>
 <td class="px-lg py-md text-on-surface-variant font-body-md" th:text="${row.derniereSaisie != null} ? ${#temporals.format(row.derniereSaisie, 'dd/MM/yyyy HH:mm')} : '--'">--</td>
 <td class="px-lg py-md text-on-surface font-body-md" th:text="${row.nbElevesSaisies} + ' / ' + ${row.totalEleves}">0 / 0</td>

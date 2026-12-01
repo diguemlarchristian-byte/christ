@@ -65,7 +65,7 @@
 <form class="hidden md:block relative w-full max-w-sm" method="get" th:action="@{/bulletins}">
 <input name="classeId" th:value="${classeId}" type="hidden"/>
 <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-outline text-lg">search</span>
-<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-full text-body-md focus:ring-2 focus:ring-primary focus:outline-none transition-all" name="q" placeholder="Rechercher un eleve, un matricule..." th:value="${q}" type="text"/>
+<input class="w-full pl-10 pr-4 py-2 bg-surface-container-low border border-outline-variant rounded-full text-body-md focus:ring-2 focus:ring-primary focus:outline-none transition-all" name="q" placeholder="Rechercher un élève, un matricule..." th:value="${q}" type="text"/>
 </form>
 </div>
 <div class="flex items-center gap-md">
@@ -88,7 +88,7 @@
 <div class="flex flex-col md:flex-row md:items-center justify-between mb-xl gap-md">
 <div>
 <h2 class="font-headline-lg text-headline-lg text-primary">Bulletins</h2>
-<p class="text-body-md text-secondary">Consultez et imprimez le bulletin de chaque eleve.</p>
+<p class="text-body-md text-secondary">Consultez et imprimez le bulletin de chaque élève.</p>
 </div>
 <div class="flex gap-sm" th:if="${utilisateurConnecte == null or utilisateurConnecte.role != 'PARENT'}">
 <a class="px-lg py-2.5 bg-primary text-on-primary font-label-md text-label-md rounded-lg flex items-center gap-2 hover:shadow-lg transition-all" th:href="@{/bulletins/impression(classeId=${classeId})}">
@@ -103,7 +103,7 @@
 <span class="material-symbols-outlined">groups</span>
 </div>
 <div>
-<p class="text-label-sm text-secondary uppercase tracking-wider" th:text="${utilisateurConnecte != null and utilisateurConnecte.role == 'PARENT' ? 'Mes enfants' : (classeId != null ? 'Eleves de la classe' : 'Total eleves')}">Total eleves</p>
+<p class="text-label-sm text-secondary uppercase tracking-wider" th:text="${utilisateurConnecte != null and utilisateurConnecte.role == 'PARENT' ? 'Mes enfants' : (classeId != null ? 'Élèves de la classe' : 'Total élèves')}">Total élèves</p>
 <h3 class="font-headline-md text-headline-md text-on-surface" th:text="${eleves.size()}">0</h3>
 </div>
 </div>
@@ -112,7 +112,7 @@
 <span class="material-symbols-outlined">account_tree</span>
 </div>
 <div>
-<p class="text-label-sm text-secondary uppercase tracking-wider">Classes de l'etablissement</p>
+<p class="text-label-sm text-secondary uppercase tracking-wider">Classes de l'établissement</p>
 <h3 class="font-headline-md text-headline-md text-on-surface" th:text="${classes.size()}">0</h3>
 </div>
 </div>
@@ -120,7 +120,7 @@
 
 <div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden">
 <div class="px-lg py-md border-b border-outline-variant flex justify-between items-center flex-wrap gap-sm">
-<h4 class="font-headline-sm text-headline-sm text-primary">Liste des eleves</h4>
+<h4 class="font-headline-sm text-headline-sm text-primary">Liste des élèves</h4>
 <form class="flex items-center gap-sm" method="get" th:action="@{/bulletins}" th:if="${utilisateurConnecte == null or utilisateurConnecte.role != 'PARENT'}">
 <input name="q" th:value="${q}" type="hidden"/>
 <select class="bg-surface-container-low border-none text-label-sm rounded-lg py-1 px-3 focus:ring-1 focus:ring-primary" name="classeId" onchange="this.form.submit()">
@@ -134,7 +134,7 @@
 <table class="w-full text-left border-collapse">
 <thead>
 <tr class="bg-surface-container-high/50 text-label-sm text-secondary">
-<th class="px-lg py-3 font-semibold uppercase tracking-wider">Eleve</th>
+<th class="px-lg py-3 font-semibold uppercase tracking-wider">Élève</th>
 <th class="px-lg py-3 font-semibold uppercase tracking-wider">Matricule</th>
 <th class="px-lg py-3 font-semibold uppercase tracking-wider">Classe</th>
 <th class="px-lg py-3"></th>
@@ -145,7 +145,7 @@
 <td class="px-lg py-4">
 <div class="flex items-center gap-md">
 <div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-primary font-bold text-[13px] shrink-0" th:text="${#strings.isEmpty(e.prenom) ? '' : #strings.substring(e.prenom,0,1)} + ${#strings.isEmpty(e.nom) ? '' : #strings.substring(e.nom,0,1)}">--</div>
-<p class="font-label-md text-on-surface" th:text="${e.prenom} + ' ' + ${e.nom}">Eleve</p>
+<p class="font-label-md text-on-surface" th:text="${e.prenom} + ' ' + ${e.nom}">Élève</p>
 </div>
 </td>
 <td class="px-lg py-4 text-secondary font-mono text-sm" th:text="${e.matricule}">Matricule</td>
@@ -155,18 +155,18 @@
 </td>
 </tr>
 <tr th:if="${eleves.isEmpty()}">
-<td class="px-lg py-8 text-center text-secondary" colspan="4">Aucun eleve trouve.</td>
+<td class="px-lg py-8 text-center text-secondary" colspan="4">Aucun élève trouve.</td>
 </tr>
 </tbody>
 </table>
 </div>
 
 <div class="md:hidden divide-y divide-outline-variant">
-<p class="p-lg text-center text-secondary text-sm" th:if="${eleves.isEmpty()}">Aucun eleve trouve.</p>
+<p class="p-lg text-center text-secondary text-sm" th:if="${eleves.isEmpty()}">Aucun élève trouve.</p>
 <a class="p-md flex items-center gap-md" th:each="e : ${eleves}" th:href="@{/bulletins/{id}(id=${e.id})}">
 <div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-primary font-bold text-[13px] shrink-0" th:text="${#strings.isEmpty(e.prenom) ? '' : #strings.substring(e.prenom,0,1)} + ${#strings.isEmpty(e.nom) ? '' : #strings.substring(e.nom,0,1)}">--</div>
 <div class="min-w-0 flex-1">
-<p class="font-label-md text-on-surface truncate" th:text="${e.prenom} + ' ' + ${e.nom}">Eleve</p>
+<p class="font-label-md text-on-surface truncate" th:text="${e.prenom} + ' ' + ${e.nom}">Élève</p>
 <p class="text-xs text-secondary" th:text="(${e.classe != null ? e.classe.nom : '?'}) + ' • ' + ${e.matricule}">Classe — Matricule</p>
 </div>
 <span class="material-symbols-outlined text-outline">chevron_right</span>

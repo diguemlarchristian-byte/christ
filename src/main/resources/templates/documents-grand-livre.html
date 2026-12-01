@@ -82,7 +82,7 @@
 <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-xl text-center"
      th:if="${#lists.isEmpty(comptes)}">
   <span class="material-symbols-outlined text-on-surface-variant text-[40px]">menu_book</span>
-  <p class="text-body-md mt-sm">Aucune ecriture sur cette periode.</p>
+  <p class="text-body-md mt-sm">Aucune ecriture sur cette période.</p>
   <p class="text-label-sm text-on-surface-variant mt-1">
     Le grand livre se remplit a partir des depenses et des encaissements enregistres.
   </p>
@@ -105,7 +105,7 @@
     </div>
 
     <p class="p-md text-label-sm text-on-surface-variant" th:if="${!c.estMouvemente()}">
-      Aucun mouvement sur ce compte pendant la periode.
+      Aucun mouvement sur ce compte pendant la période.
     </p>
 
     <div class="overflow-x-auto" th:if="${c.estMouvemente()}">
@@ -152,8 +152,8 @@
 </div>
 
 <p class="text-label-sm text-on-surface-variant mt-md max-w-3xl">
-  Chaque encaissement de scolarite figure au compte <span class="font-medium">70110 Scolarite</span>,
-  avec son numero de recu et le nom de l'eleve. Les depenses portent le poste choisi a la saisie.
+  Chaque encaissement de scolarité figure au compte <span class="font-medium">70110 Scolarité</span>,
+  avec son numéro de recu et le nom de l'élève. Les depenses portent le poste choisi a la saisie.
 </p>
 
 </main>

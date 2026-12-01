@@ -26,18 +26,18 @@
 <p class="px-lg pt-md pb-xs font-label-sm text-label-sm uppercase tracking-widest text-on-tertiary-container/60">Pedagogie</p>
 <a th:class="'flex items-center px-lg py-md gap-md cursor-pointer active:scale-95 transition-all duration-200 ' + (${activePage == 'gestion-academique'} ? 'text-on-primary-fixed border-l-4 border-primary-fixed bg-tertiary-container dark:bg-tertiary' : 'text-on-tertiary-container hover:text-on-tertiary hover:bg-tertiary-container/50')" th:if="${estUniversite != true and peutFaire.contains('ACADEMIQUE')}" href="/gestion-academique">
 <span class="material-symbols-outlined">school</span>
-<span class="font-label-md text-label-md">Gestion Academique</span>
+<span class="font-label-md text-label-md">Gestion Académique</span>
 </a>
 <a th:class="'flex items-center px-lg py-md gap-md cursor-pointer active:scale-95 transition-all duration-200 ' + (${activePage == 'academique-universite'} ? 'text-on-primary-fixed border-l-4 border-primary-fixed bg-tertiary-container dark:bg-tertiary' : 'text-on-tertiary-container hover:text-on-tertiary hover:bg-tertiary-container/50')" th:if="${estUniversite == true and peutFaire.contains('UNIV_MAQUETTE')}" href="/academique-universite">
 <span class="material-symbols-outlined">account_tree</span>
-<span class="font-label-md text-label-md">Structure academique</span>
+<span class="font-label-md text-label-md">Structure académique</span>
 </a>
 <!-- En regime LMD, « Gestion academique » disparait du menu : c'etait pourtant la seule porte
      vers les matieres, dont dependent toutes les notes. Une universite ne pouvait donc plus
      creer les matieres que sa saisie de notes exige. Le lien lui est rendu ici. -->
 <a th:class="'flex items-center px-lg py-md gap-md cursor-pointer active:scale-95 transition-all duration-200 ' + (${activePage == 'matieres'} ? 'text-on-primary-fixed border-l-4 border-primary-fixed bg-tertiary-container dark:bg-tertiary' : 'text-on-tertiary-container hover:text-on-tertiary hover:bg-tertiary-container/50')" th:if="${estUniversite == true and peutFaire.contains('MATIERES')}" href="/matieres">
 <span class="material-symbols-outlined">menu_book</span>
-<span class="font-label-md text-label-md">Matieres</span>
+<span class="font-label-md text-label-md">Matières</span>
 </a>
 <!-- Les resultats du regime universitaire : c'est l'equivalent des Bulletins en regime
      scolaire, et il lui faut donc sa propre entree. -->
@@ -66,10 +66,10 @@
 <span class="font-label-md text-label-md">Bulletins</span>
 </a>
 
-<p class="px-lg pt-md pb-xs font-label-sm text-label-sm uppercase tracking-widest text-on-tertiary-container/60" th:if="${peutFaire.contains('SECRETARIAT') or peutFaire.contains('PASSAGE') or peutFaire.contains('ABSENCES') or peutFaire.contains('INFIRMERIE')}">Eleves &amp; vie scolaire</p>
+<p class="px-lg pt-md pb-xs font-label-sm text-label-sm uppercase tracking-widest text-on-tertiary-container/60" th:if="${peutFaire.contains('SECRETARIAT') or peutFaire.contains('PASSAGE') or peutFaire.contains('ABSENCES') or peutFaire.contains('INFIRMERIE')}">Élèves &amp; vie scolaire</p>
 <a th:class="'flex items-center px-lg py-md gap-md cursor-pointer active:scale-95 transition-all duration-200 ' + (${activePage == 'secretariat'} ? 'text-on-primary-fixed border-l-4 border-primary-fixed bg-tertiary-container dark:bg-tertiary' : 'text-on-tertiary-container hover:text-on-tertiary hover:bg-tertiary-container/50')" th:if="${peutFaire.contains('SECRETARIAT')}" href="/secretariat">
 <span class="material-symbols-outlined">group</span>
-<span class="font-label-md text-label-md" th:text="${estUniversite} ? 'Etudiants' : 'Eleves'">Eleves</span>
+<span class="font-label-md text-label-md" th:text="${estUniversite} ? 'Etudiants' : 'Élèves'">Élèves</span>
 </a>
 <a th:class="'flex items-center px-lg py-md gap-md cursor-pointer active:scale-95 transition-all duration-200 ' + (${activePage == 'demandes'} ? 'text-on-primary-fixed border-l-4 border-primary-fixed bg-tertiary-container dark:bg-tertiary' : 'text-on-tertiary-container hover:text-on-tertiary hover:bg-tertiary-container/50')" th:if="${peutFaire.contains('PREINSCRIPTIONS')}" href="/secretariat/demandes">
 <span class="material-symbols-outlined">how_to_reg</span>
@@ -127,7 +127,7 @@
 </a>
 <a th:class="'flex items-center px-lg py-md gap-md cursor-pointer active:scale-95 transition-all duration-200 ' + (${activePage == 'journal'} ? 'text-on-primary-fixed border-l-4 border-primary-fixed bg-tertiary-container dark:bg-tertiary' : 'text-on-tertiary-container hover:text-on-tertiary hover:bg-tertiary-container/50')" href="/journal">
 <span class="material-symbols-outlined">assessment</span>
-<span class="font-label-md text-label-md">Journal d'activite</span>
+<span class="font-label-md text-label-md">Journal d'activité</span>
 </a>
 <a th:class="'flex items-center px-lg py-md gap-md cursor-pointer active:scale-95 transition-all duration-200 ' + (${activePage == 'assistant'} ? 'text-on-primary-fixed border-l-4 border-primary-fixed bg-tertiary-container dark:bg-tertiary' : 'text-on-tertiary-container hover:text-on-tertiary hover:bg-tertiary-container/50')" th:if="${peutFaire.contains('ASSISTANT')}" href="/assistant">
 <span class="material-symbols-outlined">smart_toy</span>

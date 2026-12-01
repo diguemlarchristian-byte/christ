@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>EduSystem Pro - Inscription Eleve - Etape 2</title>
+<title>EduSystem Pro - Inscription Élève - Etape 2</title>
 <link rel="stylesheet" href="/css/fonts.css">
 <script src="/js/tailwind.js"></script>
 <script id="tailwind-config" th:inline="javascript">
@@ -61,7 +61,7 @@
 <div class="w-full max-w-5xl">
 <div class="mb-lg">
 <h1 class="font-headline-lg text-headline-lg text-primary mb-xs">Coordonnees des Parents</h1>
-<p class="font-body-lg text-body-lg text-secondary">Veuillez renseigner les informations de contact pour le suivi academique et administratif.</p>
+<p class="font-body-lg text-body-lg text-secondary">Veuillez renseigner les informations de contact pour le suivi académique et administratif.</p>
 </div>
 
 <form class="space-y-gutter" method="post" th:action="@{/secretariat/eleves/nouveau/etape-2}">
@@ -80,7 +80,7 @@
 </div>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
 <div>
-<label class="block font-label-md text-label-md text-on-surface-variant mb-xs">Telephone (numero WhatsApp de preference, pour les relances)</label>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-xs">Telephone (numéro WhatsApp de preference, pour les relances)</label>
 <input class="w-full px-md py-sm rounded-lg border border-outline focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all font-body-md" name="pereTelephone" placeholder="+225 07 00 00 00 00" th:value="${donnees.pereTelephone}" type="tel"/>
 </div>
 <div>
@@ -98,7 +98,7 @@
 <div class="flex flex-col gap-sm">
 <input class="w-full px-md py-sm rounded-lg border border-outline focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all font-body-md" id="code-pere" name="pereCodeAcces" placeholder="Code d'acces" th:value="${donnees.pereCodeAcces}" type="text"/>
 <div class="flex gap-sm">
-<button class="flex-1 py-sm px-md bg-primary text-on-primary font-label-sm text-label-sm rounded-lg hover:opacity-90 transition-opacity" onclick="genererCode('code-pere')" type="button">Generer automatiquement</button>
+<button class="flex-1 py-sm px-md bg-primary text-on-primary font-label-sm text-label-sm rounded-lg hover:opacity-90 transition-opacity" onclick="genererCode('code-pere')" type="button">Générer automatiquement</button>
 <button class="flex-1 py-sm px-md border border-outline text-secondary font-label-sm text-label-sm rounded-lg hover:bg-surface-container transition-colors" onclick="attribuerManuel('code-pere')" type="button">Attribuer manuellement</button>
 </div>
 </div>
@@ -118,7 +118,7 @@
 </div>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
 <div>
-<label class="block font-label-md text-label-md text-on-surface-variant mb-xs">Telephone (numero WhatsApp de preference, pour les relances)</label>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-xs">Telephone (numéro WhatsApp de preference, pour les relances)</label>
 <input class="w-full px-md py-sm rounded-lg border border-outline focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all font-body-md" name="mereTelephone" placeholder="+225 07 00 00 00 01" th:value="${donnees.mereTelephone}" type="tel"/>
 </div>
 <div>
@@ -136,7 +136,7 @@
 <div class="flex flex-col gap-sm">
 <input class="w-full px-md py-sm rounded-lg border border-outline focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all font-body-md" id="code-mere" name="mereCodeAcces" placeholder="Code d'acces" th:value="${donnees.mereCodeAcces}" type="text"/>
 <div class="flex gap-sm">
-<button class="flex-1 py-sm px-md bg-primary text-on-primary font-label-sm text-label-sm rounded-lg hover:opacity-90 transition-opacity" onclick="genererCode('code-mere')" type="button">Generer automatiquement</button>
+<button class="flex-1 py-sm px-md bg-primary text-on-primary font-label-sm text-label-sm rounded-lg hover:opacity-90 transition-opacity" onclick="genererCode('code-mere')" type="button">Générer automatiquement</button>
 <button class="flex-1 py-sm px-md border border-outline text-secondary font-label-sm text-label-sm rounded-lg hover:bg-surface-container transition-colors" onclick="attribuerManuel('code-mere')" type="button">Attribuer manuellement</button>
 </div>
 </div>
@@ -171,7 +171,7 @@ Laissez le champ vide si ce parent n'a pas besoin d'un acces separe.
 </select>
 </div>
 <div>
-<label class="block font-label-md text-label-md text-on-surface-variant mb-xs">Numero d'urgence 24h/24</label>
+<label class="block font-label-md text-label-md text-on-surface-variant mb-xs">Numéro d'urgence 24h/24</label>
 <input class="w-full px-md py-sm rounded-lg border border-outline focus:border-error focus:ring-1 focus:ring-error outline-none transition-all font-body-md" name="contactUrgenceTelephone" placeholder="+225..." th:value="${donnees.contactUrgenceTelephone}" type="tel"/>
 </div>
 </div>
@@ -179,7 +179,7 @@ Laissez le champ vide si ce parent n'a pas besoin d'un acces separe.
 
 <div class="pt-xl flex flex-col sm:flex-row items-center justify-between gap-md border-t border-outline-variant">
 <a class="w-full sm:w-auto px-xl h-12 flex items-center justify-center gap-sm font-label-md text-label-md text-secondary border border-outline-variant rounded-lg hover:bg-surface-container transition-all active:scale-95" th:href="@{/secretariat/eleves/nouveau/etape-1}">
-<span class="material-symbols-outlined">arrow_back</span> Precedent
+<span class="material-symbols-outlined">arrow_back</span> Précédent
 </a>
 <button class="w-full sm:w-auto px-xl h-12 flex items-center justify-center gap-sm font-label-md text-label-md text-white bg-primary rounded-lg shadow-sm hover:opacity-90 transition-all active:scale-95" type="submit">
 Suivant <span class="material-symbols-outlined">arrow_forward</span>

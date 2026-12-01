@@ -88,10 +88,10 @@ Exporter
 <span class="material-symbols-outlined text-[16px]">receipt_long</span> Journal de caisse
 </button>
 <button class="fin-tab-btn px-xs pb-sm border-b-2 border-transparent text-on-surface-variant font-label-md whitespace-nowrap transition-colors flex items-center gap-xs" data-tab="scolarite" onclick="finSwitchTab('scolarite')" type="button" th:if="${peutFaire.contains('FIN_CAISSE')}">
-<span class="material-symbols-outlined text-[16px]">school</span> Scolarite &amp; Arrieres
+<span class="material-symbols-outlined text-[16px]">school</span> Scolarité &amp; Arrieres
 </button>
 <button class="fin-tab-btn px-xs pb-sm border-b-2 border-transparent text-on-surface-variant font-label-md whitespace-nowrap transition-colors flex items-center gap-xs" data-tab="depenses" onclick="finSwitchTab('depenses')" type="button" th:if="${peutFaire.contains('FIN_DEPENSES')}">
-<span class="material-symbols-outlined text-[16px]">shopping_cart</span> Depenses
+<span class="material-symbols-outlined text-[16px]">shopping_cart</span> Dépenses
 </button>
 <button class="fin-tab-btn px-xs pb-sm border-b-2 border-transparent text-on-surface-variant font-label-md whitespace-nowrap transition-colors flex items-center gap-xs" data-tab="budget" onclick="finSwitchTab('budget')" type="button" th:if="${peutFaire.contains('FIN_BUDGET')}">
 <span class="material-symbols-outlined text-[16px]">account_balance_wallet</span> Budget
@@ -106,9 +106,9 @@ Exporter
 <span class="material-symbols-outlined text-[16px]">tune</span> Parametrage
 </button>
 </div>
-<p class="no-print text-label-sm text-secondary mt-xs" id="fin-tab-aide">Enregistrez ici les paiements des eleves et les depenses du jour.</p>
+<p class="no-print text-label-sm text-secondary mt-xs" id="fin-tab-aide">Enregistrez ici les paiements des élèves et les depenses du jour.</p>
 <div class="p-lg rounded-lg bg-surface-container-low text-on-surface-variant font-body-md text-body-md" th:if="${!peutFinance}">
-Aucun module financier ne vous a ete confie pour l'instant. Contactez votre administrateur (Parametres &gt; Roles &gt; Acces aux interfaces).
+Aucun module financier ne vous a ete confie pour l'instant. Contactez votre administrateur (Paramètres &gt; Roles &gt; Acces aux interfaces).
 </div>
 
 <!-- ================= ONGLET JOURNAL DE CAISSE ================= -->
@@ -134,23 +134,23 @@ Aucun module financier ne vous a ete confie pour l'instant. Contactez votre admi
      et lire les listes pour savoir ou en etait l'encaissement. -->
 <div class="bg-white border border-outline-variant rounded-xl p-lg shadow-sm">
 <div class="flex items-center justify-between gap-md flex-wrap mb-md">
-<h3 class="font-headline-sm text-headline-sm text-on-surface">Recouvrement de la scolarite</h3>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Recouvrement de la scolarité</h3>
 <button class="text-primary font-label-md hover:underline flex items-center gap-xs" onclick="finSwitchTab('scolarite')" type="button">
-Detail par classe
+Détail par classe
 <span class="material-symbols-outlined text-[18px]">arrow_forward</span>
 </button>
 </div>
 <div class="grid grid-cols-2 md:grid-cols-4 gap-lg">
 <div>
-<p class="text-label-sm text-secondary uppercase tracking-wider">Eleves a jour</p>
+<p class="text-label-sm text-secondary uppercase tracking-wider">Élèves a jour</p>
 <p class="text-headline-md font-bold text-on-surface" th:text="${nbElevesPayes}">0</p>
 </div>
 <div>
-<p class="text-label-sm text-secondary uppercase tracking-wider">Eleves en attente</p>
+<p class="text-label-sm text-secondary uppercase tracking-wider">Élèves en attente</p>
 <p class="text-headline-md font-bold" th:classappend="${nbElevesEnAttente > 0} ? 'text-error' : 'text-on-surface'" th:text="${nbElevesEnAttente}">0</p>
 </div>
 <div>
-<p class="text-label-sm text-secondary uppercase tracking-wider">Taux d'eleves a jour</p>
+<p class="text-label-sm text-secondary uppercase tracking-wider">Taux d'élèves a jour</p>
 <p class="text-headline-md font-bold text-on-surface" th:text="${tauxScolaritesPayees} + ' %'">0 %</p>
 </div>
 <div>
@@ -162,33 +162,33 @@ Detail par classe
 <div class="h-full bg-primary rounded-full" th:style="'width: ' + ${tauxScolaritesPayees} + '%;'"></div>
 </div>
 <p class="mt-xs text-label-sm text-secondary" th:if="${paiementsEnAttente > 0}">
-Le reste a encaisser est estime sur les revenus prevus au budget de l'annee.
+Le reste a encaisser est estime sur les revenus prevus au budget de l'année.
 </p>
 </div>
 
 <!-- Saisie rapide -->
 <div class="bg-white border border-outline-variant rounded-xl shadow-sm p-lg">
 <div class="flex gap-md mb-lg">
-<button class="px-md py-sm rounded-lg font-label-md bg-primary text-on-primary" id="btn-saisie-entree" onclick="finSaisieMode('entree')" type="button">Entree (paiement eleve)</button>
+<button class="px-md py-sm rounded-lg font-label-md bg-primary text-on-primary" id="btn-saisie-entree" onclick="finSaisieMode('entree')" type="button">Entree (paiement élève)</button>
 <button class="px-md py-sm rounded-lg font-label-md bg-surface-container text-on-surface" id="btn-saisie-sortie" onclick="finSaisieMode('sortie')" type="button">Sortie / Autre recette</button>
 </div>
 
 <form class="grid grid-cols-2 md:grid-cols-8 gap-sm items-end" id="form-saisie-entree" method="post" th:action="@{/finances/paiements}">
 <div class="flex flex-col gap-xs col-span-2">
-<label class="text-label-sm text-secondary">Eleve</label>
+<label class="text-label-sm text-secondary">Élève</label>
 <input autocomplete="off" class="rounded-lg border-outline-variant px-sm py-2 text-body-md" id="paiement-eleve-recherche" list="liste-eleves-actifs" oninput="finResoudreEleveActif()" placeholder="Tapez un nom..." required="required" type="text"/>
 <input id="paiement-eleve-id" name="eleveId" type="hidden"/>
 <datalist id="liste-eleves-actifs">
 <option th:each="e : ${eleves}" th:value="${e.nom} + ' ' + ${e.prenom} + (${e.classe} != null ? ' (' + ${e.classe.niveau} + ')' : '')"></option>
 </datalist>
-<p class="text-label-sm text-error hidden" id="paiement-eleve-erreur">Choisissez un eleve dans la liste de suggestions.</p>
+<p class="text-label-sm text-error hidden" id="paiement-eleve-erreur">Choisissez un élève dans la liste de suggestions.</p>
 <a class="text-label-sm text-primary hover:underline flex items-center gap-xs mt-xs" target="_blank" th:href="@{/secretariat/eleves/nouveau}">
-<span class="material-symbols-outlined text-[14px]">person_add</span> Nouvel eleve pas encore inscrit ? L'ajouter (nouvel onglet)
+<span class="material-symbols-outlined text-[14px]">person_add</span> Nouvel élève pas encore inscrit ? L'ajouter (nouvel onglet)
 </a>
 </div>
 <div class="flex flex-col gap-xs col-span-2">
 <label class="text-label-sm text-secondary">Frais (optionnel)</label>
-<input autocomplete="off" class="rounded-lg border-outline-variant px-sm py-2 text-body-md" id="paiement-frais-recherche" list="liste-frais" oninput="finResoudreFrais()" placeholder="Ex: Cantine, Scolarite 1ere tranche..." type="text"/>
+<input autocomplete="off" class="rounded-lg border-outline-variant px-sm py-2 text-body-md" id="paiement-frais-recherche" list="liste-frais" oninput="finResoudreFrais()" placeholder="Ex: Cantine, Scolarité 1ere tranche..." type="text"/>
 <input id="paiement-frais-id" name="fraisScolariteId" type="hidden"/>
 <datalist id="liste-frais">
 <option th:each="f : ${tousLesFrais}" th:value="${f.designation} + ' — ' + ${#numbers.formatDecimal(f.montant, 0, 'COMMA', 0, 'POINT')} + ' F'"></option>
@@ -198,7 +198,7 @@ Le reste a encaisser est estime sur les revenus prevus au budget de l'annee.
 <div class="flex flex-col gap-xs">
 <label class="text-label-sm text-secondary">Type</label>
 <select class="rounded-lg border-outline-variant px-sm py-2 text-body-md" id="paiement-type" name="typePaiement">
-<option value="SCOLARITE">Scolarite</option>
+<option value="SCOLARITE">Scolarité</option>
 <option value="INSCRIPTION">Inscription</option>
 <option value="CANTINE">Cantine</option>
 <option value="TRANSPORT">Transport</option>
@@ -233,7 +233,7 @@ Le reste a encaisser est estime sur les revenus prevus au budget de l'annee.
 <input class="rounded-lg border-outline-variant px-sm py-2 text-body-md" name="designation" placeholder="Ex: Facture d'electricite" required="required" type="text"/>
 </div>
 <div class="flex flex-col gap-xs">
-<label class="text-label-sm text-secondary">Categorie</label>
+<label class="text-label-sm text-secondary">Catégorie</label>
 <select class="rounded-lg border-outline-variant px-sm py-2 text-body-md" name="categorieComptableId">
 <optgroup label="Sorties (depenses)">
 <option th:each="c : ${categoriesCharges}" th:text="${c.code} + ' — ' + ${c.libelle}" th:value="${c.id}"></option>
@@ -281,7 +281,7 @@ Le reste a encaisser est estime sur les revenus prevus au budget de l'annee.
 <input class="rounded-lg border-outline-variant px-sm py-2 text-body-md" max="12" min="1" name="mois" th:value="${journalMoisFiltre}" type="number"/>
 </div>
 <div class="flex flex-col gap-xs">
-<label class="text-label-sm text-secondary">Annee</label>
+<label class="text-label-sm text-secondary">Année</label>
 <input class="rounded-lg border-outline-variant px-sm py-2 text-body-md" min="2020" name="anneeCivile" th:value="${journalAnneeFiltre}" type="number"/>
 </div>
 <button class="px-md py-2 bg-secondary text-on-secondary rounded-lg font-label-md" type="submit">Filtrer</button>
@@ -294,8 +294,8 @@ Le reste a encaisser est estime sur les revenus prevus au budget de l'annee.
 <thead class="bg-surface-container-low">
 <tr>
 <th class="px-lg py-md font-label-sm text-secondary uppercase tracking-wider">Date</th>
-<th class="px-lg py-md font-label-sm text-secondary uppercase tracking-wider">Categorie</th>
-<th class="px-lg py-md font-label-sm text-secondary uppercase tracking-wider">Detail</th>
+<th class="px-lg py-md font-label-sm text-secondary uppercase tracking-wider">Catégorie</th>
+<th class="px-lg py-md font-label-sm text-secondary uppercase tracking-wider">Détail</th>
 <th class="px-lg py-md font-label-sm text-secondary uppercase tracking-wider text-right">Montant</th>
 <th class="px-lg py-md font-label-sm text-secondary uppercase tracking-wider text-right">Solde</th>
 </tr>
@@ -311,7 +311,7 @@ Le reste a encaisser est estime sur les revenus prevus au budget de l'annee.
 <td class="px-lg py-md text-right" th:text="${#numbers.formatDecimal(l.soldeApres, 0, 'COMMA', 0, 'POINT')} + ' F'"></td>
 </tr>
 <tr th:if="${journalLignes.isEmpty()}">
-<td class="px-lg py-8 text-center text-secondary" colspan="5">Aucune ecriture pour cette periode.</td>
+<td class="px-lg py-8 text-center text-secondary" colspan="5">Aucune ecriture pour cette période.</td>
 </tr>
 </tbody>
 </table>
@@ -328,15 +328,15 @@ Le reste a encaisser est estime sur les revenus prevus au budget de l'annee.
 <input name="tab" type="hidden" value="scolarite"/>
 <input id="arriere-eleve-id" name="eleveId" type="hidden"/>
 <div class="flex flex-col gap-xs col-span-2">
-<label class="text-label-sm text-secondary">Eleve</label>
+<label class="text-label-sm text-secondary">Élève</label>
 <input autocomplete="off" class="rounded-lg border-outline-variant px-sm py-2 text-body-md" id="arriere-eleve-recherche" list="liste-eleves" oninput="finResoudreEleve()" placeholder="Tapez un nom..." required="required" type="text"/>
 <datalist id="liste-eleves">
 <option th:each="e : ${elevesRecherche}" th:value="${e.nom} + ' ' + ${e.prenom} + (${e.classe} != null ? ' (' + ${e.classe.niveau} + ')' : '')"></option>
 </datalist>
-<p class="text-label-sm text-error hidden" id="arriere-eleve-erreur">Choisissez un eleve dans la liste de suggestions.</p>
+<p class="text-label-sm text-error hidden" id="arriere-eleve-erreur">Choisissez un élève dans la liste de suggestions.</p>
 </div>
 <div class="flex flex-col gap-xs">
-<label class="text-label-sm text-secondary">Annee d'origine</label>
+<label class="text-label-sm text-secondary">Année d'origine</label>
 <input class="rounded-lg border-outline-variant px-sm py-2 text-body-md" name="anneeScolaireOrigine" placeholder="2024-2025" required="required" type="text"/>
 </div>
 <div class="flex flex-col gap-xs">
@@ -353,8 +353,8 @@ Le reste a encaisser est estime sur les revenus prevus au budget de l'annee.
 <table class="w-full text-left border-collapse">
 <thead class="bg-surface-container-low">
 <tr>
-<th class="px-lg py-sm font-label-sm text-secondary uppercase tracking-wider">Eleve</th>
-<th class="px-lg py-sm font-label-sm text-secondary uppercase tracking-wider">Annee d'origine</th>
+<th class="px-lg py-sm font-label-sm text-secondary uppercase tracking-wider">Élève</th>
+<th class="px-lg py-sm font-label-sm text-secondary uppercase tracking-wider">Année d'origine</th>
 <th class="px-lg py-sm font-label-sm text-secondary uppercase tracking-wider text-right">Montant</th>
 <th class="px-lg py-sm font-label-sm text-secondary uppercase tracking-wider text-right">Regle</th>
 <th class="px-lg py-sm font-label-sm text-secondary uppercase tracking-wider text-right">Reste</th>
@@ -380,7 +380,7 @@ Le reste a encaisser est estime sur les revenus prevus au budget de l'annee.
 </div>
 </div>
 
-<p class="text-label-sm text-secondary" th:text="'Suivi limite aux eleves de l annee scolaire active (' + ${annee} + '). Les arrieres reportes des annees precedentes restent visibles ci-dessus.'"></p>
+<p class="text-label-sm text-secondary" th:text="'Suivi limite aux élèves de l année scolaire active (' + ${annee} + '). Les arrieres reportes des années precedentes restent visibles ci-dessus.'"></p>
 
 <!-- Situation par salle : liste des eleves d'une classe avec solde de l'annee en cours -->
 <div class="no-print flex flex-wrap items-end gap-sm bg-white border border-outline-variant rounded-xl shadow-sm p-lg">
@@ -402,7 +402,7 @@ Le reste a encaisser est estime sur les revenus prevus au budget de l'annee.
 <table class="w-full text-left border-collapse">
 <thead class="bg-surface-container-low">
 <tr>
-<th class="px-lg py-sm font-label-sm text-secondary uppercase tracking-wider">Eleve</th>
+<th class="px-lg py-sm font-label-sm text-secondary uppercase tracking-wider">Élève</th>
 <th class="px-lg py-sm font-label-sm text-secondary uppercase tracking-wider text-right">Du</th>
 <th class="px-lg py-sm font-label-sm text-secondary uppercase tracking-wider text-right">Percu</th>
 <th class="px-lg py-sm font-label-sm text-secondary uppercase tracking-wider text-right">Reste</th>
@@ -431,7 +431,7 @@ Le reste a encaisser est estime sur les revenus prevus au budget de l'annee.
 <a class="flex items-center gap-xs text-green-700 hover:underline text-label-sm font-bold" th:href="${l.lienWhatsapp}" th:if="${l.reste > 0 and l.lienWhatsapp != null}" target="_blank">
 <span class="material-symbols-outlined text-[16px]">chat</span> Relancer
 </a>
-<span class="text-label-sm text-secondary" th:if="${l.reste > 0 and l.lienWhatsapp == null}">Pas de numero</span>
+<span class="text-label-sm text-secondary" th:if="${l.reste > 0 and l.lienWhatsapp == null}">Pas de numéro</span>
 </div>
 </td>
 </tr>
@@ -446,15 +446,15 @@ Le reste a encaisser est estime sur les revenus prevus au budget de l'annee.
 
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-lg">
 <div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant">
-<p class="text-label-sm text-outline uppercase tracking-wider mb-xs">Total des Depenses</p>
+<p class="text-label-sm text-outline uppercase tracking-wider mb-xs">Total des Dépenses</p>
 <h3 class="text-headline-md font-headline-md text-on-surface" th:text="${#numbers.formatDecimal(totalDuMois, 0, 'COMMA', 0, 'POINT')} + ' F'">0 F</h3>
 </div>
 <div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant">
-<p class="text-label-sm text-outline uppercase tracking-wider mb-xs">Vs Mois Precedent</p>
+<p class="text-label-sm text-outline uppercase tracking-wider mb-xs">Vs Mois Précédent</p>
 <h3 class="text-headline-md font-headline-md text-on-surface" th:text="(${variationVsMoisPrecedent} >= 0 ? '+ ' : '') + ${#numbers.formatDecimal(variationVsMoisPrecedent, 0, 'COMMA', 0, 'POINT')} + ' F'">0 F</h3>
 </div>
 <div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant">
-<p class="text-label-sm text-outline uppercase tracking-wider mb-xs">Categorie Majeure</p>
+<p class="text-label-sm text-outline uppercase tracking-wider mb-xs">Catégorie Majeure</p>
 <h3 class="text-headline-md font-headline-md text-on-surface" th:text="${categorieMajeure != null ? categorieMajeure : '—'}">—</h3>
 <p class="text-label-sm text-secondary mt-sm" th:text="${pourcentageCategorieMajeure} + '% du total'">0%</p>
 </div>
@@ -483,11 +483,11 @@ Rapport detaille
 </select>
 </div>
 <div class="flex-1 min-w-[100px]">
-<label class="block text-label-sm text-outline mb-xs">Annee</label>
+<label class="block text-label-sm text-outline mb-xs">Année</label>
 <input class="w-full bg-surface-container-low border border-outline-variant rounded-lg text-body-md px-sm py-xs" min="2020" name="anneeCivile" th:value="${depAnneeFiltre}" type="number"/>
 </div>
 <div class="flex-1 min-w-[150px]">
-<label class="block text-label-sm text-outline mb-xs">Categorie</label>
+<label class="block text-label-sm text-outline mb-xs">Catégorie</label>
 <select class="w-full bg-surface-container-low border border-outline-variant rounded-lg text-body-md px-sm py-xs" name="categorieComptableId">
 <option value="">Toutes les categories</option>
 <option th:each="c : ${categoriesCharges}" th:selected="${categorieComptableFiltre == (c.id + '')}" th:text="${c.code} + ' — ' + ${c.libelle}" th:value="${c.id}"></option>
@@ -512,7 +512,7 @@ Rapport detaille
 <tr>
 <th class="p-md font-label-sm text-label-sm text-outline uppercase border-b border-outline-variant">Date</th>
 <th class="p-md font-label-sm text-label-sm text-outline uppercase border-b border-outline-variant">Description</th>
-<th class="p-md font-label-sm text-label-sm text-outline uppercase border-b border-outline-variant">Categorie</th>
+<th class="p-md font-label-sm text-label-sm text-outline uppercase border-b border-outline-variant">Catégorie</th>
 <th class="p-md font-label-sm text-label-sm text-outline uppercase border-b border-outline-variant text-right">Montant</th>
 <th class="p-md border-b border-outline-variant"></th>
 </tr>
@@ -539,7 +539,7 @@ Rapport detaille
 </td>
 </tr>
 <tr th:if="${depenses.isEmpty()}">
-<td class="p-lg text-center text-secondary" colspan="5">Aucune depense pour cette periode.</td>
+<td class="p-lg text-center text-secondary" colspan="5">Aucune depense pour cette période.</td>
 </tr>
 </tbody>
 </table>
@@ -548,7 +548,7 @@ Rapport detaille
 
 <div class="space-y-lg">
 <div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant">
-<h4 class="font-label-md text-label-md text-on-surface mb-lg">Depenses par Categorie</h4>
+<h4 class="font-label-md text-label-md text-on-surface mb-lg">Dépenses par Catégorie</h4>
 <p class="text-body-md text-secondary text-center mb-lg" th:if="${repartitionDepenses.isEmpty()}">Aucune depense ce mois-ci.</p>
 <div class="relative w-40 h-40 mx-auto mb-lg" th:if="${!repartitionDepenses.isEmpty()}">
 <svg class="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
@@ -571,8 +571,8 @@ Rapport detaille
 </div>
 </div>
 <div class="bg-primary text-on-primary p-lg rounded-xl shadow-lg" th:if="${etablissement != null}">
-<p class="text-label-sm text-primary-fixed-dim uppercase tracking-widest mb-xs">Etablissement</p>
-<h4 class="font-headline-sm text-headline-sm mb-md" th:text="${etablissement.nom}">Etablissement</h4>
+<p class="text-label-sm text-primary-fixed-dim uppercase tracking-widest mb-xs">Établissement</p>
+<h4 class="font-headline-sm text-headline-sm mb-md" th:text="${etablissement.nom}">Établissement</h4>
 <div class="bg-on-primary/10 rounded-lg p-md border border-on-primary/20" th:if="${plusGrosseDepense != null}">
 <p class="text-label-sm text-primary-fixed-dim">Plus grosse depense ce mois-ci</p>
 <p class="font-bold" th:text="${plusGrosseDepense.designation} + ' — ' + ${#numbers.formatDecimal(plusGrosseDepense.montant, 0, 'COMMA', 0, 'POINT')} + ' F'">—</p>
@@ -588,7 +588,7 @@ Rapport detaille
 <div class="flex justify-between items-end flex-wrap gap-md">
 <div>
 <h2 class="font-headline-md text-headline-md text-primary">Budget Previsionnel</h2>
-<p class="text-body-md text-secondary" th:text="'Previsions et realisations — annee ' + ${annee} + '.'">Apercu.</p>
+<p class="text-body-md text-secondary" th:text="'Previsions et realisations — année ' + ${annee} + '.'">Aperçu.</p>
 </div>
 <div class="flex items-center gap-lg">
 <div class="text-right">
@@ -610,7 +610,7 @@ Rapport detaille
 <input class="rounded-lg border-outline-variant px-sm py-2 text-body-md" name="designation" required="required" type="text"/>
 </div>
 <div class="flex flex-col gap-xs col-span-2">
-<label class="text-label-sm text-secondary">Categorie</label>
+<label class="text-label-sm text-secondary">Catégorie</label>
 <select class="rounded-lg border-outline-variant px-sm py-2 text-body-md" name="categorieComptableId" required="required">
 <optgroup label="Recettes">
 <option th:each="c : ${categoriesProduits}" th:text="${c.code} + ' — ' + ${c.libelle}" th:value="${c.id}"></option>
@@ -627,12 +627,12 @@ Rapport detaille
 <div class="flex flex-col gap-xs">
 <label class="text-label-sm text-secondary">Mois</label>
 <select class="rounded-lg border-outline-variant px-sm py-2 text-body-md" name="mois">
-<option value="">Toute l'annee</option>
+<option value="">Toute l'année</option>
 <option th:each="m : ${#numbers.sequence(1, 12)}" th:text="${m}" th:value="${m}"></option>
 </select>
 </div>
 <button class="col-span-2 md:col-span-6 bg-primary text-on-primary px-lg py-2 rounded-lg font-label-md hover:opacity-90 transition-all flex items-center justify-center gap-xs" type="submit">
-<span class="material-symbols-outlined text-[18px]">add</span> Ajouter une ligne budgetaire
+<span class="material-symbols-outlined text-[18px]">add</span> Ajouter une ligne budgétaire
 </button>
 </form>
 
@@ -641,7 +641,7 @@ Rapport detaille
 <thead class="bg-surface-container-low">
 <tr>
 <th class="px-lg py-md font-label-sm text-secondary uppercase tracking-wider">Designation</th>
-<th class="px-lg py-md font-label-sm text-secondary uppercase tracking-wider">Categorie</th>
+<th class="px-lg py-md font-label-sm text-secondary uppercase tracking-wider">Catégorie</th>
 <th class="px-lg py-md font-label-sm text-secondary uppercase tracking-wider text-right">Prevu</th>
 <th class="px-lg py-md font-label-sm text-secondary uppercase tracking-wider text-right">Reel</th>
 <th class="px-lg py-md font-label-sm text-secondary uppercase tracking-wider text-right">Actions</th>
@@ -673,7 +673,7 @@ Rapport detaille
 </td>
 </tr>
 <tr th:if="${lignes.isEmpty()}">
-<td class="px-lg py-8 text-center text-secondary" colspan="5">Aucune ligne budgetaire pour cette annee.</td>
+<td class="px-lg py-8 text-center text-secondary" colspan="5">Aucune ligne budgétaire pour cette année.</td>
 </tr>
 </tbody>
 </table>
@@ -700,7 +700,7 @@ Rapport detaille
 <p class="font-bold text-headline-sm text-on-surface" th:text="${#numbers.formatDecimal(rapportSoldeTheorique, 0, 'COMMA', 0, 'POINT')} + ' F'">0 F</p>
 </div>
 <div>
-<p class="text-label-sm text-secondary uppercase tracking-wider">Solde initial de caisse (debut d'annee)</p>
+<p class="text-label-sm text-secondary uppercase tracking-wider">Solde initial de caisse (debut d'année)</p>
 <p class="font-bold text-headline-sm text-on-surface" th:text="${#numbers.formatDecimal(soldeInitialCaisse, 0, 'COMMA', 0, 'POINT')} + ' F'">0 F</p>
 <a class="text-label-sm text-primary hover:underline" th:if="${peutFaire.contains('FIN_CAISSE')}" th:href="@{/finances(tab='parametrage')}">Modifier dans Parametrage</a>
 </div>
@@ -753,7 +753,7 @@ Rapport detaille
 <thead class="bg-surface-container-low">
 <tr>
 <th class="px-md py-sm font-label-sm text-secondary uppercase tracking-wider">Classe</th>
-<th class="px-md py-sm font-label-sm text-secondary uppercase tracking-wider text-right">Eleves</th>
+<th class="px-md py-sm font-label-sm text-secondary uppercase tracking-wider text-right">Élèves</th>
 <th class="px-md py-sm font-label-sm text-secondary uppercase tracking-wider text-right">Du</th>
 <th class="px-md py-sm font-label-sm text-secondary uppercase tracking-wider text-right">Percu</th>
 <th class="px-md py-sm font-label-sm text-secondary uppercase tracking-wider text-right">Reste a percevoir</th>
@@ -779,7 +779,7 @@ Rapport detaille
 <table class="w-full text-left border-collapse">
 <thead class="bg-surface-container-low">
 <tr>
-<th class="px-md py-sm font-label-sm text-secondary uppercase tracking-wider">Periode</th>
+<th class="px-md py-sm font-label-sm text-secondary uppercase tracking-wider">Période</th>
 <th class="px-md py-sm font-label-sm text-secondary uppercase tracking-wider">Dates</th>
 <th class="px-md py-sm font-label-sm text-secondary uppercase tracking-wider text-right">Prevu</th>
 <th class="px-md py-sm font-label-sm text-secondary uppercase tracking-wider text-right">Realise</th>
@@ -799,7 +799,7 @@ Rapport detaille
 
 <!-- Rapport annuel -->
 <div class="bg-white border border-outline-variant rounded-xl shadow-sm p-lg">
-<h4 class="font-headline-sm text-on-surface mb-md" th:text="'Rapport annuel — annee ' + ${annee}">Rapport annuel</h4>
+<h4 class="font-headline-sm text-on-surface mb-md" th:text="'Rapport annuel — année ' + ${annee}">Rapport annuel</h4>
 
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-lg mb-lg">
 <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg">
@@ -822,8 +822,8 @@ Rapport detaille
 
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-lg">
 <div>
-<h5 class="font-label-md text-label-md text-on-surface mb-md">Repartition des charges par poste</h5>
-<p class="text-body-md text-secondary text-center" th:if="${repartitionChargesAnnee.isEmpty()}">Aucune charge enregistree cette annee.</p>
+<h5 class="font-label-md text-label-md text-on-surface mb-md">Répartition des charges par poste</h5>
+<p class="text-body-md text-secondary text-center" th:if="${repartitionChargesAnnee.isEmpty()}">Aucune charge enregistree cette année.</p>
 <div class="relative w-40 h-40 mx-auto mb-md" th:if="${!repartitionChargesAnnee.isEmpty()}">
 <svg class="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
 <circle cx="18" cy="18" fill="transparent" r="15.915" stroke="#e2e8f0" stroke-width="4"></circle>
@@ -871,7 +871,7 @@ Rapport detaille
 <span class="material-symbols-outlined text-[18px]">download</span> Exporter (Excel)
 </a>
 </div>
-<p class="text-body-md text-secondary text-center py-lg" th:if="${balanceComptes.isEmpty()}">Aucun mouvement classe par poste comptable pour cette annee.</p>
+<p class="text-body-md text-secondary text-center py-lg" th:if="${balanceComptes.isEmpty()}">Aucun mouvement classe par poste comptable pour cette année.</p>
 <div class="overflow-x-auto" th:if="${!balanceComptes.isEmpty()}">
 <table class="w-full text-left text-body-md">
 <thead>
@@ -908,10 +908,10 @@ Rapport detaille
 </div>
 </div>
 </div>
-<p class="text-body-md text-secondary mb-lg" th:if="${econDebut != null and econFin != null}" th:text="'Periode du ' + ${#temporals.format(econDebut, 'dd/MM/yyyy')} + ' au ' + ${#temporals.format(econFin, 'dd/MM/yyyy')}">Periode</p>
+<p class="text-body-md text-secondary mb-lg" th:if="${econDebut != null and econFin != null}" th:text="'Période du ' + ${#temporals.format(econDebut, 'dd/MM/yyyy')} + ' au ' + ${#temporals.format(econFin, 'dd/MM/yyyy')}">Période</p>
 <p class="text-body-md text-secondary mb-lg" th:if="${econDebut == null or econFin == null}">Dates du trimestre non configurees dans les parametres.</p>
 
-<h5 class="font-label-md text-label-md text-primary uppercase mb-md" th:if="${econDebut != null}">I. Details des depenses engagees</h5>
+<h5 class="font-label-md text-label-md text-primary uppercase mb-md" th:if="${econDebut != null}">I. Détails des depenses engagees</h5>
 <div class="space-y-lg" th:if="${econDebut != null}">
 <div th:each="section : ${econSectionsGroupes}">
 <h6 class="font-label-md text-label-md text-on-surface mb-sm" th:text="${section.libelle}">Groupe</h6>
@@ -933,7 +933,7 @@ Rapport detaille
 <td class="p-sm text-right font-semibold" th:text="${#numbers.formatDecimal(d.montant, 0, 'COMMA', 0, 'POINT')}"></td>
 </tr>
 <tr th:if="${section.lignes.isEmpty()}">
-<td class="p-sm text-center text-secondary" colspan="4">Aucune depense sur cette periode.</td>
+<td class="p-sm text-center text-secondary" colspan="4">Aucune depense sur cette période.</td>
 </tr>
 <tr class="bg-surface-container-low font-bold">
 <td class="p-sm" colspan="3">TOTAL</td>
@@ -970,7 +970,7 @@ Rapport detaille
 <tr>
 <th class="p-sm font-label-sm text-label-sm text-outline uppercase">Date</th>
 <th class="p-sm font-label-sm text-label-sm text-outline uppercase">Libelle</th>
-<th class="p-sm font-label-sm text-label-sm text-outline uppercase">Detail</th>
+<th class="p-sm font-label-sm text-label-sm text-outline uppercase">Détail</th>
 <th class="p-sm font-label-sm text-label-sm text-outline uppercase text-right">Entree</th>
 <th class="p-sm font-label-sm text-label-sm text-outline uppercase text-right">Sortie</th>
 <th class="p-sm font-label-sm text-label-sm text-outline uppercase text-right">Solde</th>
@@ -1013,7 +1013,7 @@ La classification des postes comptables (utilisee pour ce rapport trimestriel) s
 
 <div>
 <h3 class="font-headline-sm text-on-surface">Vue d'ensemble visuelle</h3>
-<p class="text-body-md text-secondary" th:text="'Annee scolaire ' + ${annee} + ' — courbe de tresorerie, entrees/sorties et repartition des depenses, visibles en un instant.'">Vue d'ensemble</p>
+<p class="text-body-md text-secondary" th:text="'Année scolaire ' + ${annee} + ' — courbe de tresorerie, entrees/sorties et repartition des depenses, visibles en un instant.'">Vue d'ensemble</p>
 </div>
 
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-lg">
@@ -1022,11 +1022,11 @@ La classification des postes comptables (utilisee pour ce rapport trimestriel) s
 <h3 class="text-headline-md font-bold" th:classappend="${statSoldeActuel >= 0} ? 'text-on-surface' : 'text-error'" th:text="${#numbers.formatDecimal(statSoldeActuel, 0, 'COMMA', 0, 'POINT')} + ' F'">0 F</h3>
 </div>
 <div class="bg-white border border-outline-variant rounded-xl p-lg shadow-sm">
-<p class="text-label-sm text-secondary uppercase tracking-wider">Total produits (annee)</p>
+<p class="text-label-sm text-secondary uppercase tracking-wider">Total produits (année)</p>
 <h3 class="text-headline-md font-bold text-green-700" th:text="${#numbers.formatDecimal(totalProduitsAnnee, 0, 'COMMA', 0, 'POINT')} + ' F'">0 F</h3>
 </div>
 <div class="bg-white border border-outline-variant rounded-xl p-lg shadow-sm">
-<p class="text-label-sm text-secondary uppercase tracking-wider">Total charges (annee)</p>
+<p class="text-label-sm text-secondary uppercase tracking-wider">Total charges (année)</p>
 <h3 class="text-headline-md font-bold text-error" th:text="${#numbers.formatDecimal(totalChargesAnnee, 0, 'COMMA', 0, 'POINT')} + ' F'">0 F</h3>
 </div>
 <div class="bg-white border border-outline-variant rounded-xl p-lg shadow-sm">
@@ -1038,7 +1038,7 @@ La classification des postes comptables (utilisee pour ce rapport trimestriel) s
 <!-- Courbe : evolution du solde de caisse -->
 <div class="bg-white border border-outline-variant rounded-xl shadow-sm p-lg">
 <h4 class="font-headline-sm text-on-surface mb-xs">Courbe — Evolution du solde de caisse</h4>
-<p class="text-label-sm text-secondary mb-md">Solde de caisse cumule, mois par mois, sur l'annee scolaire.</p>
+<p class="text-label-sm text-secondary mb-md">Solde de caisse cumule, mois par mois, sur l'année scolaire.</p>
 <div class="relative h-64">
 <div class="absolute top-0 left-0 text-label-sm text-secondary" th:text="${#numbers.formatDecimal(statSoldeMax, 0, 'COMMA', 0, 'POINT')} + ' F'"></div>
 <div class="absolute bottom-8 left-0 text-label-sm text-secondary" th:text="${#numbers.formatDecimal(statSoldeMin, 0, 'COMMA', 0, 'POINT')} + ' F'"></div>
@@ -1073,8 +1073,8 @@ La classification des postes comptables (utilisee pour ce rapport trimestriel) s
 
 <!-- Secteur : repartition des depenses -->
 <div class="bg-white border border-outline-variant rounded-xl shadow-sm p-lg">
-<h4 class="font-headline-sm text-on-surface mb-md">Secteur — Repartition des depenses par categorie</h4>
-<p class="text-body-md text-secondary text-center" th:if="${repartitionChargesAnnee.isEmpty()}">Aucune charge enregistree cette annee.</p>
+<h4 class="font-headline-sm text-on-surface mb-md">Secteur — Répartition des depenses par catégorie</h4>
+<p class="text-body-md text-secondary text-center" th:if="${repartitionChargesAnnee.isEmpty()}">Aucune charge enregistree cette année.</p>
 <div class="relative w-40 h-40 mx-auto mb-md" th:if="${!repartitionChargesAnnee.isEmpty()}">
 <svg class="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
 <circle cx="18" cy="18" fill="transparent" r="15.915" stroke="#e2e8f0" stroke-width="4"></circle>
@@ -1098,11 +1098,11 @@ La classification des postes comptables (utilisee pour ce rapport trimestriel) s
 
 <!-- Budget : prevu vs realise -->
 <div class="bg-white border border-outline-variant rounded-xl shadow-sm p-lg">
-<h4 class="font-headline-sm text-on-surface mb-md">Budget de l'annee — Prevu vs realise</h4>
+<h4 class="font-headline-sm text-on-surface mb-md">Budget de l'année — Prevu vs realise</h4>
 <div class="space-y-md">
 <div>
 <div class="flex justify-between text-label-sm mb-xs">
-<span class="text-secondary">Depenses realisees</span>
+<span class="text-secondary">Dépenses realisees</span>
 <span class="font-bold" th:text="${#numbers.formatDecimal(depenseAnnuelleTotale, 0, 'COMMA', 0, 'POINT')} + ' F sur ' + ${#numbers.formatDecimal(budgetAnnuelPrevu, 0, 'COMMA', 0, 'POINT')} + ' F prevus'"></span>
 </div>
 <div class="w-full h-3 bg-surface-container-low rounded-full overflow-hidden">
@@ -1126,7 +1126,7 @@ La classification des postes comptables (utilisee pour ce rapport trimestriel) s
 <!-- Solde initial de caisse -->
 <div class="bg-white border border-outline-variant rounded-xl shadow-sm p-lg" th:if="${peutFaire.contains('FIN_CAISSE')}">
 <h4 class="font-headline-sm text-on-surface mb-xs">Solde initial de caisse</h4>
-<p class="text-label-sm text-secondary mb-md">Le montant en caisse au tout debut de l'annee scolaire, utilise comme point de depart pour calculer le solde theorique dans l'onglet Rapports.</p>
+<p class="text-label-sm text-secondary mb-md">Le montant en caisse au tout debut de l'année scolaire, utilise comme point de depart pour calculer le solde theorique dans l'onglet Rapports.</p>
 <form class="flex flex-wrap items-end gap-sm" method="post" th:action="@{/finances/parametres/solde-initial}">
 <input name="tab" type="hidden" value="parametrage"/>
 <input id="param-solde-initial-brut" name="montant" th:value="${#numbers.formatDecimal(soldeInitialCaisse, 1, 'NONE', 0, 'POINT')}" type="hidden"/>
@@ -1141,7 +1141,7 @@ La classification des postes comptables (utilisee pour ce rapport trimestriel) s
 <!-- Plan comptable : creation/modification/desactivation libres, import CSV, modele SYSCOHADA -->
 <div class="bg-white border border-outline-variant rounded-xl shadow-sm p-lg" th:if="${peutFaire.contains('FIN_BUDGET')}">
 <h4 class="font-headline-sm text-on-surface mb-xs">Plan comptable (postes de charges/produits)</h4>
-<p class="text-label-sm text-secondary mb-md">Codifiez vos postes comptables selon les besoins reels de l'etablissement — creation libre, import depuis un fichier deja fourni par votre expert-comptable, ou modele SYSCOHADA simplifie pour demarrer avec des codes officiels. Desactiver un poste le retire des listes de saisie sans toucher aux depenses/budgets deja enregistres.</p>
+<p class="text-label-sm text-secondary mb-md">Codifiez vos postes comptables selon les besoins reels de l'établissement — creation libre, import depuis un fichier deja fourni par votre expert-comptable, ou modele SYSCOHADA simplifie pour demarrer avec des codes officiels. Desactiver un poste le retire des listes de saisie sans toucher aux depenses/budgets deja enregistres.</p>
 
 <!-- Formulaire ajout / modification (reutilise pour les deux, via JS) -->
 <form class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-sm items-end mb-md p-md bg-surface-container-low rounded-lg" id="form-categorie" method="post" th:action="@{/finances/categories}">
@@ -1225,8 +1225,8 @@ La classification des postes comptables (utilisee pour ce rapport trimestriel) s
 </form>
 <div class="flex flex-col justify-between gap-sm p-md border border-outline-variant rounded-lg">
 <div>
-<p class="font-label-md text-body-md text-on-surface mb-xs">Modele SYSCOHADA simplifie</p>
-<p class="text-label-sm text-secondary">Ajoute des postes usuels pour un etablissement scolaire, avec des codes officiels SYSCOHADA (3-4 chiffres). N'ecrase rien de ce qui existe deja.</p>
+<p class="font-label-md text-body-md text-on-surface mb-xs">Modèle SYSCOHADA simplifie</p>
+<p class="text-label-sm text-secondary">Ajoute des postes usuels pour un établissement scolaire, avec des codes officiels SYSCOHADA (3-4 chiffres). N'ecrase rien de ce qui existe deja.</p>
 </div>
 <form method="post" th:action="@{/finances/categories/modele-syscohada}">
 <button class="w-full px-md py-2 border border-primary text-primary rounded-lg font-label-md text-label-sm hover:bg-primary-container/10 transition-colors" type="submit">Appliquer le modele SYSCOHADA</button>
@@ -1280,7 +1280,7 @@ La classification des postes comptables (utilisee pour ce rapport trimestriel) s
 <div class="border border-outline-variant rounded-lg p-md flex items-center justify-between gap-md" th:each="m : ${moisComptables}">
 <div>
 <p class="font-label-md text-label-md text-on-surface" th:text="${#strings.capitalize(m.libelle)}">Mois</p>
-<span class="text-[11px] font-bold uppercase px-2 py-0.5 rounded-full" th:classappend="${m.cloture} ? 'bg-error/10 text-error' : 'bg-success/10 text-success'" th:text="${m.cloture} ? 'Cloture' : 'Ouvert'">Statut</span>
+<span class="text-[11px] font-bold uppercase px-2 py-0.5 rounded-full" th:classappend="${m.cloture} ? 'bg-error/10 text-error' : 'bg-success/10 text-success'" th:text="${m.cloture} ? 'Clôture' : 'Ouvert'">Statut</span>
 </div>
 <form method="post" th:action="${m.cloture} ? @{/finances/parametrage/clotures/reouvrir} : @{/finances/parametrage/clotures/cloturer}">
 <input name="mois" th:value="${m.mois}" type="hidden"/>
