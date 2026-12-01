@@ -153,6 +153,65 @@ class LanceurPosteTest {
         }
     }
 
+    /**
+     * La chaine qui fabrique l'installateur.
+     *
+     * Elle n'est lancee qu'a la main, rarement, et un defaut n'y apparait qu'au moment ou on
+     * en a besoin. Elle merite donc d'etre gardee par un test comme le reste.
+     */
+    @Nested
+    @DisplayName("La chaine de fabrication")
+    class ChaineDeFabrication {
+
+        /**
+         * Windows PowerShell lit un script sans marque d'ordre des octets comme du texte
+         * ANSI. Le premier caractere accentue devient alors deux caracteres, et l'analyse du
+         * script echoue sur une chaine qui ne se ferme plus. Le script livre etait
+         * inutilisable pour cette seule raison.
+         */
+        @Test
+        @DisplayName("les scripts accentues portent la marque UTF-8")
+        void lesScriptsAccentuesPortentLaMarqueUtf8() throws IOException {
+            Path poste = Paths.get("poste");
+            if (!Files.exists(poste)) return;
+
+            try (java.util.stream.Stream<Path> fichiers = Files.walk(poste)) {
+                for (Path script : fichiers.filter(f -> f.toString().endsWith(".ps1")).toList()) {
+                    byte[] octets = Files.readAllBytes(script);
+
+                    boolean accentue = false;
+                    for (byte o : octets) if ((o & 0xFF) > 127) { accentue = true; break; }
+                    if (!accentue) continue;
+
+                    assertTrue(octets.length >= 3
+                               && (octets[0] & 0xFF) == 0xEF
+                               && (octets[1] & 0xFF) == 0xBB
+                               && (octets[2] & 0xFF) == 0xBF,
+                        script + " contient des caracteres accentues sans marque UTF-8. "
+                        + "Windows PowerShell le lira en ANSI et refusera de l'analyser.");
+                }
+            }
+        }
+
+        /**
+         * Le drapeau est le seul lien entre le lanceur et la chaine de fabrication. S'il
+         * change d'un cote sans l'autre, l'installateur produit un logiciel qui demarre
+         * comme un serveur : base introuvable, et aucun message qui l'explique.
+         */
+        @Test
+        @DisplayName("la chaine pose le drapeau que le lanceur attend")
+        void laChainePoseLeDrapeauQueLeLanceurAttend() throws IOException {
+            Path script = Paths.get("poste", "construire-installateur.ps1");
+            if (!Files.exists(script)) return;
+
+            String source = Files.readString(script, StandardCharsets.UTF_8);
+            assertTrue(source.contains("-D" + Lanceur.DRAPEAU_POSTE + "=true"),
+                "la chaine de fabrication doit poser -D" + Lanceur.DRAPEAU_POSTE + "=true, "
+                + "sinon le logiciel installe demarre comme un serveur et cherche une base "
+                + "de donnees qui n'existe pas sur le poste.");
+        }
+    }
+
     @Nested
     @DisplayName("Le port d'ecoute")
     class PortDEcoute {

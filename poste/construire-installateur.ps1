@@ -1,4 +1,4 @@
-# Fabrique l'installateur du logiciel pour un poste de travail.
+﻿# Fabrique l'installateur du logiciel pour un poste de travail.
 #
 # Le resultat est un fichier unique a double-cliquer, qui n'exige rien sur l'ordinateur de
 # destination : ni Java, ni MySQL, ni droits administrateur. Le moteur Java voyage dans le
