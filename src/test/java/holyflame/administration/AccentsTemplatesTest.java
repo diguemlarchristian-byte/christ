@@ -34,28 +34,51 @@ class AccentsTemplatesTest {
     private static final Path GABARITS = Paths.get("src", "main", "resources", "templates");
 
     /**
-     * Les formes fautives et ce qu'il faut ecrire. Liste volontairement courte : elle ne
-     * couvre que le vocabulaire courant des ecrans, pour que l'echec designe toujours une
-     * vraie faute et reste lisible. Un test qui crie au loup, on apprend a l'ignorer.
+     * Le vocabulaire courant des ecrans, en minuscules. Les trois casses sont deduites :
+     * « pedagogie », « Pedagogie » et « PEDAGOGIE » sortent de la meme ligne.
+     *
+     * Les lister a la main fut une erreur : la premiere version de ce garde-fou ne voyait
+     * pas les etiquettes en capitales, et celles de l'ecran d'accueil — PEDAGOGIE, ABSENCES
+     * ENREGISTREES — sont justement les premieres qu'un visiteur lit.
+     *
+     * Liste volontairement courte : elle ne couvre que les mots frequents, pour que chaque
+     * echec designe une vraie faute. Un test qui crie au loup, on apprend a l'ignorer.
      */
-    private static final Map<String, String> FAUTES = Map.ofEntries(
-        Map.entry("Parametres", "Paramètres"),
-        Map.entry("Deconnexion", "Déconnexion"),
-        Map.entry("Academique", "Académique"),
-        Map.entry("Eleves", "Élèves"),
-        Map.entry("Eleve", "Élève"),
-        Map.entry("Matiere", "Matière"),
-        Map.entry("Categorie", "Catégorie"),
-        Map.entry("Periode", "Période"),
-        Map.entry("Scolarite", "Scolarité"),
-        Map.entry("Etablissement", "Établissement"),
-        Map.entry("Annee", "Année"),
-        Map.entry("Activite", "Activité"),
-        Map.entry("PEDAGOGIE", "PÉDAGOGIE"),
-        Map.entry("ELEVES", "ÉLÈVES"),
-        Map.entry("ENREGISTREES", "ENREGISTRÉES"),
-        Map.entry("Resume budgetaire", "Résumé budgétaire"),
-        Map.entry("Deja regle", "Déjà réglé"));
+    private static final String[][] RADICAUX = {
+        { "parametres", "paramètres" }, { "deconnexion", "déconnexion" },
+        { "academique", "académique" }, { "eleve", "élève" }, { "eleves", "élèves" },
+        { "matiere", "matière" }, { "categorie", "catégorie" }, { "periode", "période" },
+        { "scolarite", "scolarité" }, { "etablissement", "établissement" },
+        { "annee", "année" }, { "activite", "activité" }, { "pedagogie", "pédagogie" },
+        { "ecole", "école" }, { "secretariat", "secrétariat" }, { "etape", "étape" },
+        { "acces", "accès" }, { "libelle", "libellé" }, { "unite", "unité" },
+        { "prenom", "prénom" }, { "echeance", "échéance" }, { "deja", "déjà" },
+        { "enregistree", "enregistrée" }, { "enregistrees", "enregistrées" },
+    };
+
+    /** Les locutions, qu'un mot isole ne reparerait pas sans contresens. */
+    private static final String[][] LOCUTIONS = {
+        { "Resume budgetaire", "Résumé budgétaire" },
+        { "Deja regle", "Déjà réglé" },
+        { "Acces refuse", "Accès refusé" },
+    };
+
+    private static final Map<String, String> FAUTES = construireLesFautes();
+
+    private static Map<String, String> construireLesFautes() {
+        Map<String, String> fautes = new java.util.LinkedHashMap<>();
+        for (String[] l : LOCUTIONS) fautes.put(l[0], l[1]);
+        for (String[] r : RADICAUX) {
+            fautes.put(r[0], r[1]);
+            fautes.put(capitaliser(r[0]), capitaliser(r[1]));
+            fautes.put(r[0].toUpperCase(), r[1].toUpperCase());
+        }
+        return fautes;
+    }
+
+    private static String capitaliser(String mot) {
+        return mot.substring(0, 1).toUpperCase() + mot.substring(1);
+    }
 
     @Test
     @DisplayName("aucun ecran n'affiche de mot courant sans ses accents")

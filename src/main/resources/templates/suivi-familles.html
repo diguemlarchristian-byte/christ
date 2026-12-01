@@ -66,7 +66,7 @@
           th:text="${#lists.size(echeancesEnRetard)} + ' versement(s) en retard'">0 versement</span>
   </div>
   <p class="text-body-md text-on-surface-variant mt-1">
-    Des echeances convenues sont depassees sans reglement. Les élèves concernes apparaissent en tete de liste.
+    Des échéances convenues sont depassees sans reglement. Les élèves concernes apparaissent en tete de liste.
   </p>
 </div>
 
@@ -93,7 +93,7 @@
     <summary class="p-md flex flex-wrap items-center gap-md hover:bg-surface-container-low transition-colors">
       <div class="flex-1 min-w-[12rem]">
         <div class="flex flex-wrap items-center gap-sm">
-          <span class="text-label-md" th:text="${e.nom} + ' ' + ${e.prenom}">NOM Prenom</span>
+          <span class="text-label-md" th:text="${e.nom} + ' ' + ${e.prenom}">NOM Prénom</span>
           <span class="text-label-sm text-on-surface-variant" th:text="${e.matricule}">MAT-001</span>
           <span class="text-label-sm text-on-surface-variant"
                 th:if="${e.classe != null}" th:text="${e.classe.nom}">CP1 A</span>
@@ -139,7 +139,7 @@
           <p class="montant text-label-md" th:text="${#numbers.formatDecimal(s.montantDu, 0, 'WHITESPACE', 0, 'POINT')}">0</p>
         </div>
         <div class="p-sm rounded-lg bg-surface-container-low">
-          <p class="text-label-sm text-on-surface-variant">Deja verse</p>
+          <p class="text-label-sm text-on-surface-variant">Déjà verse</p>
           <p class="montant text-label-md text-success" th:text="${#numbers.formatDecimal(s.verse, 0, 'WHITESPACE', 0, 'POINT')}">0</p>
         </div>
       </div>
@@ -199,7 +199,7 @@
         <h3 class="text-label-md mb-sm">Échéancier de paiement</h3>
 
         <p class="text-body-md text-on-surface-variant" th:if="${#lists.isEmpty(s.echeances)}">
-          Aucun echeancier. La famille doit regler la totalite sans date convenue.
+          Aucun échéancier. La famille doit regler la totalite sans date convenue.
         </p>
 
         <div class="overflow-x-auto" th:if="${!#lists.isEmpty(s.echeances)}">
@@ -260,7 +260,7 @@
           <form method="post" th:action="@{'/suivi-familles/echeanciers/' + ${e.id} + '/supprimer'}"
                 th:if="${!#lists.isEmpty(s.echeances)}"
                 onsubmit="return confirm('Retirer cet echeancier ? Les paiements enregistres sont conserves.');">
-            <button class="text-label-sm text-error hover:underline pb-sm" type="submit">Retirer l'echeancier</button>
+            <button class="text-label-sm text-error hover:underline pb-sm" type="submit">Retirer l'échéancier</button>
           </form>
         </div>
         <p class="text-label-sm text-on-surface-variant mt-sm">

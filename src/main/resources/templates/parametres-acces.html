@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>EduSystem Pro - Acces du compte</title>
+<title>EduSystem Pro - Accès du compte</title>
 <link rel="stylesheet" href="/css/fonts.css">
 <script src="/js/tailwind.js"></script>
 <script id="tailwind-config" th:inline="javascript">
@@ -52,7 +52,7 @@
 <div th:replace="~{fragments/mobile-nav-admin :: nav('parametres')}"></div>
 
 <header class="fixed top-0 left-0 right-0 z-40 bg-surface h-16 border-b border-outline-variant flex items-center ml-0 md:ml-[260px] px-md md:px-gutter">
-<span class="font-headline-sm text-headline-sm font-bold text-primary">Acces aux interfaces</span>
+<span class="font-headline-sm text-headline-sm font-bold text-primary">Accès aux interfaces</span>
 </header>
 
 <main class="ml-0 md:ml-sidebar-width mt-16 p-md md:p-gutter max-w-5xl mx-auto">
@@ -66,7 +66,7 @@ Retour a la gestion des roles
 
 <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg mb-lg">
 <h2 class="font-headline-lg text-headline-lg text-primary mb-xs"
-    th:text="'Acces de ' + ${compte.prenom} + ' ' + ${compte.nom}">Acces</h2>
+    th:text="'Accès de ' + ${compte.prenom} + ' ' + ${compte.nom}">Accès</h2>
 
 <p class="font-body-md text-body-md text-on-surface-variant mb-md">
 Cochez ce que cette personne peut faire. Le role
@@ -77,16 +77,16 @@ ne sert que de point de depart : ce tableau decide seul.
 <div class="rounded-lg px-md py-sm font-body-md text-body-md mb-md"
      th:classappend="${personnalise} ? 'bg-secondary-container text-on-secondary-container' : 'bg-surface-container-low text-on-surface-variant'">
 <span th:if="${!personnalise}">
-Ce compte suit aujourd'hui les acces <strong>par defaut de son role</strong>. Enregistrer ce tableau
+Ce compte suit aujourd'hui les accès <strong>par defaut de son role</strong>. Enregistrer ce tableau
 figera une liste propre a cette personne, qui ne bougera plus si les defauts du role changent.
 </span>
 <span th:if="${personnalise}">
-Ce compte a des acces <strong>personnalises</strong>. Le bouton en bas de page les ramene a ceux du role.
+Ce compte a des accès <strong>personnalises</strong>. Le bouton en bas de page les ramene a ceux du role.
 </span>
 </div>
 
 <div th:if="${!profils.isEmpty()}">
-<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-sm">Postes enregistres</h3>
+<h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-sm">Postes enregistrés</h3>
 <div class="flex flex-wrap gap-sm">
 <form class="flex items-center gap-xs" method="post"
       th:action="@{/parametres/roles/{id}/acces/appliquer-profil(id=${compte.id})}"
@@ -142,14 +142,14 @@ Applique d'un clic le jeu de cases de ce poste. Vous pourrez ensuite l'ajuster.
 <div class="flex flex-wrap justify-end gap-sm py-md sticky bottom-0 bg-background/95 backdrop-blur border-t border-outline-variant">
 <a class="px-md py-2 border border-outline-variant text-on-surface-variant rounded-lg font-label-md text-label-sm hover:bg-surface-container-low transition-colors"
    th:href="@{/parametres/roles}">Annuler</a>
-<button class="px-lg py-2 bg-primary text-on-primary rounded-lg font-label-md text-label-sm hover:bg-primary/90 transition-colors" type="submit">Enregistrer les acces</button>
+<button class="px-lg py-2 bg-primary text-on-primary rounded-lg font-label-md text-label-sm hover:bg-primary/90 transition-colors" type="submit">Enregistrer les accès</button>
 </div>
 </form>
 
 <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg mt-lg">
 <h3 class="font-label-md text-label-md text-on-surface-variant uppercase tracking-wider mb-sm">Enregistrer ce poste</h3>
 <p class="text-label-sm text-secondary mb-sm">
-Donne un nom au jeu de cases actuellement enregistre, pour le reappliquer a d'autres comptes.
+Donne un nom au jeu de cases actuellement enregistré, pour le reappliquer a d'autres comptes.
 Utile pour les postes qui reviennent : chef de departement, president de jury, apparitorat.
 </p>
 <form class="flex flex-wrap items-center gap-sm" method="post"
@@ -162,7 +162,7 @@ Utile pour les postes qui reviennent : chef de departement, president de jury, a
 <form method="post" th:if="${personnalise}"
       th:action="@{/parametres/roles/{id}/acces/reinitialiser(id=${compte.id})}" class="mt-md pt-md border-t border-outline-variant">
 <button class="text-label-sm text-on-surface-variant hover:underline" type="submit">
-Revenir aux acces par defaut du role
+Revenir aux accès par defaut du role
 </button>
 </form>
 </div>

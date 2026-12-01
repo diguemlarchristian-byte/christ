@@ -222,7 +222,7 @@
 <span class="text-xs font-semibold inline-block py-1 px-2 uppercase rounded-full"
       th:classappend="${tendanceDelta != null and tendanceDelta >= 0} ? 'bg-primary-container text-on-primary-container' : 'bg-error-container text-on-error-container'"
       th:if="${tendanceDelta != null}"
-      th:text="${tendanceDelta >= 0} ? ('+' + ${tendanceDelta} + ' pts vs trimestre precedent') : (${tendanceDelta} + ' pts vs trimestre precedent')">Tendance</span>
+      th:text="${tendanceDelta >= 0} ? ('+' + ${tendanceDelta} + ' pts vs trimestre précédent') : (${tendanceDelta} + ' pts vs trimestre précédent')">Tendance</span>
 <span class="text-xs font-semibold inline-block py-1 px-2 uppercase rounded-full bg-white/10 text-on-tertiary-container" th:if="${tendanceDelta == null}">Pas de comparaison disponible</span>
 </div>
 <div class="p-md bg-white/5 rounded-lg border border-white/10" th:if="${pointFort != null}">

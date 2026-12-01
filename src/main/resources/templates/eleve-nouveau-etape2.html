@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>EduSystem Pro - Inscription Élève - Etape 2</title>
+<title>EduSystem Pro - Inscription Élève - Étape 2</title>
 <link rel="stylesheet" href="/css/fonts.css">
 <script src="/js/tailwind.js"></script>
 <script id="tailwind-config" th:inline="javascript">
@@ -94,9 +94,9 @@
 </div>
 </div>
 <div class="pt-md border-t border-outline-variant space-y-sm">
-<label class="block font-label-md text-label-md text-on-surface-variant">Code d'acces Portail Parent</label>
+<label class="block font-label-md text-label-md text-on-surface-variant">Code d'accès Portail Parent</label>
 <div class="flex flex-col gap-sm">
-<input class="w-full px-md py-sm rounded-lg border border-outline focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all font-body-md" id="code-pere" name="pereCodeAcces" placeholder="Code d'acces" th:value="${donnees.pereCodeAcces}" type="text"/>
+<input class="w-full px-md py-sm rounded-lg border border-outline focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all font-body-md" id="code-pere" name="pereCodeAcces" placeholder="Code d'accès" th:value="${donnees.pereCodeAcces}" type="text"/>
 <div class="flex gap-sm">
 <button class="flex-1 py-sm px-md bg-primary text-on-primary font-label-sm text-label-sm rounded-lg hover:opacity-90 transition-opacity" onclick="genererCode('code-pere')" type="button">Générer automatiquement</button>
 <button class="flex-1 py-sm px-md border border-outline text-secondary font-label-sm text-label-sm rounded-lg hover:bg-surface-container transition-colors" onclick="attribuerManuel('code-pere')" type="button">Attribuer manuellement</button>
@@ -132,9 +132,9 @@
 </div>
 </div>
 <div class="pt-md border-t border-outline-variant space-y-sm">
-<label class="block font-label-md text-label-md text-on-surface-variant">Code d'acces Portail Parent</label>
+<label class="block font-label-md text-label-md text-on-surface-variant">Code d'accès Portail Parent</label>
 <div class="flex flex-col gap-sm">
-<input class="w-full px-md py-sm rounded-lg border border-outline focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all font-body-md" id="code-mere" name="mereCodeAcces" placeholder="Code d'acces" th:value="${donnees.mereCodeAcces}" type="text"/>
+<input class="w-full px-md py-sm rounded-lg border border-outline focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all font-body-md" id="code-mere" name="mereCodeAcces" placeholder="Code d'accès" th:value="${donnees.mereCodeAcces}" type="text"/>
 <div class="flex gap-sm">
 <button class="flex-1 py-sm px-md bg-primary text-on-primary font-label-sm text-label-sm rounded-lg hover:opacity-90 transition-opacity" onclick="genererCode('code-mere')" type="button">Générer automatiquement</button>
 <button class="flex-1 py-sm px-md border border-outline text-secondary font-label-sm text-label-sm rounded-lg hover:bg-surface-container transition-colors" onclick="attribuerManuel('code-mere')" type="button">Attribuer manuellement</button>
@@ -145,9 +145,9 @@
 </div>
 
 <p class="font-body-md text-body-md text-on-surface-variant -mt-sm">
-Le code d'acces permet a chaque parent de creer son propre compte sur le Portail Parent
+Le code d'accès permet a chaque parent de créer son propre compte sur le Portail Parent
 (page <a class="text-primary underline" th:href="@{/inscription-parent}">/inscription-parent</a>), independamment de l'autre parent.
-Laissez le champ vide si ce parent n'a pas besoin d'un acces separe.
+Laissez le champ vide si ce parent n'a pas besoin d'un accès separe.
 </p>
 
 <!-- Contact d'urgence -->
@@ -159,7 +159,7 @@ Laissez le champ vide si ce parent n'a pas besoin d'un acces separe.
 <div class="grid grid-cols-1 md:grid-cols-3 gap-md">
 <div>
 <label class="block font-label-md text-label-md text-on-surface-variant mb-xs">Nom de la personne</label>
-<input class="w-full px-md py-sm rounded-lg border border-outline focus:border-error focus:ring-1 focus:ring-error outline-none transition-all font-body-md" name="contactUrgenceNom" placeholder="Nom et Prenom" th:value="${donnees.contactUrgenceNom}" type="text"/>
+<input class="w-full px-md py-sm rounded-lg border border-outline focus:border-error focus:ring-1 focus:ring-error outline-none transition-all font-body-md" name="contactUrgenceNom" placeholder="Nom et Prénom" th:value="${donnees.contactUrgenceNom}" type="text"/>
 </div>
 <div>
 <label class="block font-label-md text-label-md text-on-surface-variant mb-xs">Relation</label>

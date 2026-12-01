@@ -73,7 +73,7 @@
                 </thead>
                 <tbody class="divide-y divide-gray-100">
                     <tr th:if="${notes.isEmpty()}">
-                        <td class="px-5 py-8 text-center text-gray-500" colspan="8">Aucune note enregistree.</td>
+                        <td class="px-5 py-8 text-center text-gray-500" colspan="8">Aucune note enregistrée.</td>
                     </tr>
                     <tr th:each="n : ${notes}">
                         <td class="px-5 py-3 font-medium"
@@ -100,7 +100,7 @@
                 </tbody>
             </table>
             <div class="md:hidden divide-y divide-gray-100">
-                <p class="p-lg text-center text-gray-500 text-sm" th:if="${notes.isEmpty()}">Aucune note enregistree.
+                <p class="p-lg text-center text-gray-500 text-sm" th:if="${notes.isEmpty()}">Aucune note enregistrée.
                 </p>
                 <div class="p-md" th:each="n : ${notes}">
                     <div class="flex justify-between items-start mb-xs">

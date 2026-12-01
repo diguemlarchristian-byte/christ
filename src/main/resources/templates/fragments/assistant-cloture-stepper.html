@@ -10,7 +10,7 @@
 </div>
 <div class="flex flex-col">
 <span class="font-label-md text-label-sm" th:classappend="${s == etape} ? 'text-primary font-bold' : 'text-on-surface-variant'"
-      th:text="${s == 1} ? 'Vérification' : (${s == 2} ? 'Délibérations' : (${s == 3} ? 'Passage' : 'Clôture'))">Etape</span>
+      th:text="${s == 1} ? 'Vérification' : (${s == 2} ? 'Délibérations' : (${s == 3} ? 'Passage' : 'Clôture'))">Étape</span>
 <span class="text-[10px] text-outline uppercase tracking-wider" th:if="${s == etape}">En cours</span>
 </div>
 <div class="hidden md:block flex-1 h-px bg-outline-variant mx-sm" th:if="${s < 4}"></div>

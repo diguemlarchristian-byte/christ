@@ -80,7 +80,7 @@
 <div class="flex items-end justify-between mb-xl flex-wrap gap-md">
 <div>
 <h2 class="font-headline-lg text-headline-lg text-primary mb-xs">Gestion des Roles</h2>
-<p class="font-body-md text-body-md text-on-surface-variant">Definissez et gerez les niveaux d'acces pour chaque membre de votre institution académique.</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Definissez et gerez les niveaux d'accès pour chaque membre de votre institution académique.</p>
 </div>
 <a class="bg-primary text-on-primary px-lg py-3 rounded-lg font-label-md flex items-center gap-2 hover:opacity-90 active:scale-95 transition-all shadow-sm" th:href="@{/personnel/nouveau}">
 <span class="material-symbols-outlined">add</span> Ajouter un compte
@@ -115,7 +115,7 @@
 <div class="h-12 w-px bg-outline-variant"></div>
 <div class="text-center px-4">
 <p class="text-headline-lg text-error" th:text="${suspendus}">0</p>
-<p class="text-label-sm text-on-surface-variant">Acces Suspendus</p>
+<p class="text-label-sm text-on-surface-variant">Accès Suspendus</p>
 </div>
 </div>
 </div>
@@ -137,10 +137,10 @@ Ouvrir le centre de securite <span class="material-symbols-outlined text-sm">arr
 <div class="w-12 h-12 rounded-lg bg-primary-container/10 flex items-center justify-center text-primary">
 <span class="material-symbols-outlined text-3xl">verified_user</span>
 </div>
-<span class="bg-error-container text-on-error-container px-3 py-1 rounded-full text-[10px] font-bold uppercase">Acces Total</span>
+<span class="bg-error-container text-on-error-container px-3 py-1 rounded-full text-[10px] font-bold uppercase">Accès Total</span>
 </div>
 <h4 class="font-headline-sm text-headline-sm text-primary mb-xs">Administrateur</h4>
-<p class="font-body-md text-body-md text-on-surface-variant flex-1 mb-lg">Contrôle total sur l'ensemble du systeme, y compris la gestion financiere et les parametres de securite.</p>
+<p class="font-body-md text-body-md text-on-surface-variant flex-1 mb-lg">Contrôle total sur l'ensemble du systeme, y compris la gestion financiere et les paramètres de securite.</p>
 <div class="flex items-center justify-between pt-md border-t border-outline-variant">
 <div class="flex flex-col">
 <span class="font-headline-md text-headline-md text-primary" th:text="${comptesParRole.get('ADMIN')}">0</span>
@@ -220,7 +220,7 @@ Modifier <span class="material-symbols-outlined">chevron_right</span>
 <span class="bg-surface-container text-on-surface-variant px-3 py-1 rounded-full text-[10px] font-bold uppercase">Utilisateur Final</span>
 </div>
 <h4 class="font-headline-sm text-headline-sm text-primary mb-xs">Élève</h4>
-<p class="font-body-md text-body-md text-on-surface-variant flex-1 mb-lg">Acces aux supports de cours, rendu des devoirs et consultation de l'emploi du temps.</p>
+<p class="font-body-md text-body-md text-on-surface-variant flex-1 mb-lg">Accès aux supports de cours, rendu des devoirs et consultation de l'emploi du temps.</p>
 <div class="flex items-center justify-between pt-md border-t border-outline-variant">
 <div class="flex flex-col">
 <span class="font-headline-md text-headline-md text-primary" th:text="${comptesParRole.get('ÉLÈVE')}">0</span>
@@ -248,7 +248,7 @@ Comptes <span th:if="${filtreRole}" th:text="'— ' + ${filtreRole}"></span>
 </select>
 <div class="relative flex-1">
 <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg">search</span>
-<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg py-2 pl-10 pr-4 text-body-md focus:ring-2 focus:ring-primary focus:outline-none" name="q" placeholder="Rechercher par nom, prenom ou email..." th:value="${filtreQ}" type="text"/>
+<input class="w-full bg-surface-container-low border border-outline-variant rounded-lg py-2 pl-10 pr-4 text-body-md focus:ring-2 focus:ring-primary focus:outline-none" name="q" placeholder="Rechercher par nom, prénom ou email..." th:value="${filtreQ}" type="text"/>
 </div>
 <button class="px-lg py-2 bg-primary text-on-primary rounded-lg font-label-md" type="submit">Rechercher</button>
 </form>
@@ -296,7 +296,7 @@ Comptes <span th:if="${filtreRole}" th:text="'— ' + ${filtreRole}"></span>
 </form>
 <a class="px-md py-2 border border-primary text-primary rounded-lg font-label-md text-label-sm hover:bg-primary-container/10 transition-colors"
    th:if="${compte.role != 'ADMIN' and compte.role != 'SUPER_ADMIN'}"
-   th:href="@{/parametres/roles/{id}/acces(id=${compte.id})}">Gerer les acces</a>
+   th:href="@{/parametres/roles/{id}/acces(id=${compte.id})}">Gerer les accès</a>
 <span class="text-label-sm text-on-surface-variant" th:if="${utilisateurConnecte != null and compte.id == utilisateurConnecte.id}">Votre propre compte</span>
 <span class="text-label-sm text-on-surface-variant" th:if="${compte.role == 'SUPER_ADMIN'}">Non modifiable ici</span>
 </div>
@@ -341,7 +341,7 @@ Comptes <span th:if="${filtreRole}" th:text="'— ' + ${filtreRole}"></span>
 </form>
 <a class="w-full text-center px-md py-2 border border-primary text-primary rounded-lg font-label-md text-label-sm hover:bg-primary-container/10 transition-colors"
    th:if="${compte.role != 'ADMIN' and compte.role != 'SUPER_ADMIN'}"
-   th:href="@{/parametres/roles/{id}/acces(id=${compte.id})}">Gerer les acces</a>
+   th:href="@{/parametres/roles/{id}/acces(id=${compte.id})}">Gerer les accès</a>
 <span class="text-label-sm text-on-surface-variant" th:if="${utilisateurConnecte != null and compte.id == utilisateurConnecte.id}">Votre propre compte</span>
 <span class="text-label-sm text-on-surface-variant" th:if="${compte.role == 'SUPER_ADMIN'}">Non modifiable ici</span>
 </div>

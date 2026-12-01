@@ -245,13 +245,13 @@ PAYÉ
 </div>
 <div class="flex-1">
 <p class="font-label-md text-label-md text-primary">Besoin d'une copie pour vos dossiers ?</p>
-<p class="font-body-md text-body-md text-on-surface-variant" th:text="'Une copie numerique de ce recu a ete envoyee a l adresse email enregistree du parent (' + ${emailDestinataire} + ').'">--</p>
+<p class="font-body-md text-body-md text-on-surface-variant" th:text="'Une copie numerique de ce reçu a ete envoyee a l adresse email enregistrée du parent (' + ${emailDestinataire} + ').'">--</p>
 </div>
 <a class="text-primary font-label-md hover:underline" th:href="@{/finances}">Voir l'historique</a>
 </div>
 <div class="no-print w-full max-w-[800px] mt-xl p-lg bg-error-container/40 border border-error/20 rounded-xl flex items-center gap-md" th:if="${emailDestinataire == null or emailDestinataire.isEmpty()}">
 <span class="material-symbols-outlined text-error">warning</span>
-<p class="font-body-md text-body-md text-on-surface-variant">Aucune adresse email n'est enregistree pour les parents de cet élève — le recu n'a pas pu etre envoye par email.</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Aucune adresse email n'est enregistrée pour les parents de cet élève — le reçu n'a pas pu etre envoye par email.</p>
 </div>
 
 </main>

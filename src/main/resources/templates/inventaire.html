@@ -70,7 +70,7 @@
 <p class="text-2xl font-bold text-blue-900" th:text="${totalArticles}">0</p>
 </div>
 <div class="bg-white border border-gray-200 rounded-xl p-5">
-<p class="text-xs text-gray-500 uppercase tracking-wider mb-1">Unites en service</p>
+<p class="text-xs text-gray-500 uppercase tracking-wider mb-1">Unités en service</p>
 <p class="text-2xl font-bold text-green-700" th:text="${totalEnService}">0</p>
 </div>
 <div class="bg-white border border-gray-200 rounded-xl p-5">
@@ -137,7 +137,7 @@
 <tbody class="divide-y divide-gray-100">
 <tr th:if="${articles.isEmpty()}">
 <td class="px-5 py-8 text-center text-gray-500" colspan="9"
-    th:text="${filtreActif} ? 'Aucun article ne correspond a cette recherche.' : 'Aucun article enregistre.'">Aucun article enregistre.</td>
+    th:text="${filtreActif} ? 'Aucun article ne correspond a cette recherche.' : 'Aucun article enregistré.'">Aucun article enregistré.</td>
 </tr>
 <th:block th:each="a : ${articles}">
 <tr>
@@ -185,10 +185,10 @@
 <div class="flex justify-between gap-md"><dt class="text-gray-500">N° de serie</dt><dd th:text="${a.numSerie != null and !#strings.isEmpty(a.numSerie)} ? ${a.numSerie} : '—'">—</dd></div>
 <div class="flex justify-between gap-md"><dt class="text-gray-500">Acquis le</dt><dd th:text="${a.dateAcquisition != null} ? ${#temporals.format(a.dateAcquisition, 'dd/MM/yyyy')} : '—'">—</dd></div>
 <div class="flex justify-between gap-md" th:if="${peutRattacherDepense}">
-<dt class="text-gray-500">Depense</dt>
+<dt class="text-gray-500">Dépense</dt>
 <dd th:if="${a.depenseId != null and depensesParId.containsKey(a.depenseId)}"
     th:with="d=${depensesParId.get(a.depenseId)}"
-    th:text="${d.designation} + ' — ' + ${#numbers.formatDecimal(d.montant, 0, 'COMMA', 0, 'POINT')} + ' F'">Depense</dd>
+    th:text="${d.designation} + ' — ' + ${#numbers.formatDecimal(d.montant, 0, 'COMMA', 0, 'POINT')} + ' F'">Dépense</dd>
 <dd th:unless="${a.depenseId != null and depensesParId.containsKey(a.depenseId)}" class="text-gray-400">Non rattachee</dd>
 </div>
 </dl>
@@ -215,7 +215,7 @@
 
 <div>
 <h4 class="text-xs uppercase tracking-wider text-gray-500 mb-sm">Historique</h4>
-<p class="text-sm text-gray-400" th:if="${!historique.containsKey(a.id)}">Aucun mouvement enregistre.</p>
+<p class="text-sm text-gray-400" th:if="${!historique.containsKey(a.id)}">Aucun mouvement enregistré.</p>
 <ul class="space-y-2 max-h-56 overflow-y-auto" th:if="${historique.containsKey(a.id)}">
 <li class="text-sm border-l-2 border-gray-300 pl-sm" th:each="m : ${historique.get(a.id)}">
 <p class="font-medium" th:text="${typesMouvement.getOrDefault(m.type, m.type)} + ' — ' + ${m.quantite}">Mouvement</p>
@@ -237,7 +237,7 @@
 
 <div class="md:hidden divide-y divide-gray-100">
 <p class="p-lg text-center text-gray-500 text-sm" th:if="${articles.isEmpty()}"
-   th:text="${filtreActif} ? 'Aucun article ne correspond a cette recherche.' : 'Aucun article enregistre.'">Aucun article enregistre.</p>
+   th:text="${filtreActif} ? 'Aucun article ne correspond a cette recherche.' : 'Aucun article enregistré.'">Aucun article enregistré.</p>
 <div class="p-md" th:each="a : ${articles}">
 <div class="flex justify-between items-start mb-xs">
 <p class="font-medium text-sm" th:text="${a.nom}">Nom</p>
@@ -324,7 +324,7 @@
 </div>
 </div>
 <p class="text-xs text-gray-500 -mt-1">
-Les unites en reparation ou hors service ne se saisissent pas ici : elles s'enregistrent
+Les unités en reparation ou hors service ne se saisissent pas ici : elles s'enregistrent
 en mouvement depuis la fiche de l'article, pour rester tracees.
 </p>
 <div>
@@ -346,11 +346,11 @@ en mouvement depuis la fiche de l'article, pour rester tracees.
 <input class="w-full p-2 border border-gray-300 rounded-lg" id="f-date" name="dateAcquisition" type="date"/>
 </div>
 <div th:if="${peutRattacherDepense}">
-<label class="text-xs text-gray-500 block mb-1">Depense qui a paye cet article</label>
+<label class="text-xs text-gray-500 block mb-1">Dépense qui a paye cet article</label>
 <select class="w-full p-2 border border-gray-300 rounded-lg" id="f-depense" name="depenseId">
 <option value="">Aucune</option>
 <option th:each="d : ${depenses}" th:value="${d.id}"
-        th:text="${(d.dateDepense != null ? #temporals.format(d.dateDepense, 'dd/MM/yyyy') + ' — ' : '')} + ${d.designation} + ' — ' + ${#numbers.formatDecimal(d.montant, 0, 'COMMA', 0, 'POINT')} + ' F'">Depense</option>
+        th:text="${(d.dateDepense != null ? #temporals.format(d.dateDepense, 'dd/MM/yyyy') + ' — ' : '')} + ${d.designation} + ' — ' + ${#numbers.formatDecimal(d.montant, 0, 'COMMA', 0, 'POINT')} + ' F'">Dépense</option>
 </select>
 </div>
 <div>

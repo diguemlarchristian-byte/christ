@@ -101,7 +101,7 @@ class CoherenceRegimeUniversitaireTest {
         // existe desormais, la garde a donc ete retournee — l'ecran doit le nommer.
         assertTrue(releveSemestrielExiste(),
             "le releve semestriel a disparu : la description du regime le promet toujours");
-        assertTrue(description.contains("Releves de notes"),
+        assertTrue(description.contains("Relevés de notes"),
             "la bascule en LMD doit dire ou les resultats se lisent");
         assertTrue(description.contains("acquise, compensee ou non validee"),
             "et ce que le releve etablit pour chaque unite");
@@ -129,7 +129,7 @@ class CoherenceRegimeUniversitaireTest {
 
         assertTrue(description.contains("Structure académique"),
             "elle doit nommer l'ecran que la bascule ouvre reellement");
-        assertTrue(description.contains("masque les reglages propres au trimestre"),
+        assertTrue(description.contains("masque les réglages propres au trimestre"),
             "et prevenir de ce qu'elle retire");
         assertTrue(description.contains("bulletins restent disponibles"),
             "un administrateur doit savoir qu'il ne perd pas ses bulletins");

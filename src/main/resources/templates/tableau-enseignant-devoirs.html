@@ -79,7 +79,7 @@
 <div th:if="${successMsg}" class="mb-lg p-md rounded-lg bg-success/10 text-success font-medium" th:text="${successMsg}"></div>
 
 <div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden">
-<p class="text-center text-on-surface-variant py-xl" th:if="${#lists.isEmpty(devoirs)}">Aucun devoir cree pour le moment.</p>
+<p class="text-center text-on-surface-variant py-xl" th:if="${#lists.isEmpty(devoirs)}">Aucun devoir créé pour le moment.</p>
 <div class="divide-y divide-outline-variant" th:if="${!#lists.isEmpty(devoirs)}">
 <div class="p-lg flex flex-wrap items-center justify-between gap-md" th:each="d : ${devoirs}">
 <div class="flex-1 min-w-[220px]">
@@ -88,7 +88,7 @@
 <span class="text-[10px] text-outline uppercase font-bold" th:if="${d.priorite != null}" th:text="${d.priorite}">Priorite</span>
 </div>
 <a class="font-bold text-primary hover:underline" th:href="@{/tableau-enseignant/devoirs/{id}(id=${d.id})}" th:text="${d.titre}">Titre</a>
-<p class="text-sm text-on-surface-variant" th:text="(${d.classe != null ? d.classe.nom : '?'}) + (${d.matiere != null} ? ' • ' + d.matiere.nom : '') + ' • Echeance ' + ${#temporals.format(d.dateEcheance, 'dd/MM/yyyy')}">Détails</p>
+<p class="text-sm text-on-surface-variant" th:text="(${d.classe != null ? d.classe.nom : '?'}) + (${d.matiere != null} ? ' • ' + d.matiere.nom : '') + ' • Échéance ' + ${#temporals.format(d.dateEcheance, 'dd/MM/yyyy')}">Détails</p>
 </div>
 <div class="text-right" th:with="stats=${statsParDevoir.get(d.id)}">
 <p class="font-bold text-primary" th:text="${stats[1]} + ' / ' + ${stats[0]} + ' termine(s)'">0/0</p>

@@ -81,7 +81,7 @@ Titulaire :
 </thead>
 <tbody class="divide-y divide-gray-100">
 <tr th:if="${classes.isEmpty()}">
-<td class="px-5 py-8 text-center text-gray-500" colspan="5">Aucune classe creee.</td>
+<td class="px-5 py-8 text-center text-gray-500" colspan="5">Aucune classe créée.</td>
 </tr>
 <tr class="ligne-classe" th:data-annee="${c.anneeScolaire}" th:data-capacite="${c.capacite}" th:data-id="${c.id}" th:data-niveau="${c.niveau}" th:data-nom="${c.nom}" th:data-notes="${c.notes}" th:data-salle="${c.salle}" th:data-titulaire="${c.professeurTitulaireId}" th:each="c : ${classes}">
 <td class="px-5 py-3 font-medium" th:text="${c.nom}">Nom</td>

@@ -74,7 +74,7 @@
 <h3 class="font-headline-sm text-headline-sm text-on-surface mb-md">Créer une nouvelle année</h3>
 <form class="flex flex-col gap-md" method="post" th:action="@{/parametres/annees/creer}">
 <div class="flex flex-col gap-xs">
-<label class="font-label-md text-label-md text-on-surface-variant">Libelle</label>
+<label class="font-label-md text-label-md text-on-surface-variant">Libellé</label>
 <input class="rounded-lg border-outline-variant px-md py-sm font-body-md text-body-md" name="libelle" placeholder="Ex: 2026-2027" required="required" type="text"/>
 </div>
 <div class="flex flex-col gap-xs">
@@ -135,7 +135,7 @@
 <span class="text-secondary font-body-md text-body-md px-md" th:if="${a.statut == 'ACTIVE'}">Année en cours d'utilisation</span>
 </div>
 </div>
-<div class="p-lg text-center text-secondary font-body-md text-body-md" th:if="${annees.isEmpty()}">Aucune année scolaire enregistree pour le moment.</div>
+<div class="p-lg text-center text-secondary font-body-md text-body-md" th:if="${annees.isEmpty()}">Aucune année scolaire enregistrée pour le moment.</div>
 </div>
 </div>
 

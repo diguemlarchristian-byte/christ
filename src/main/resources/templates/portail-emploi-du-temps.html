@@ -158,14 +158,14 @@
 <span class="material-symbols-outlined text-[32px]">event_available</span>
 </div>
 <div class="flex-grow">
-<h3 class="font-headline-sm text-headline-sm text-primary">Prochaine echeance</h3>
-<p class="font-body-md text-body-md text-secondary" th:text="${prochaineEcheanceLibelle} + ' — ' + ${#temporals.format(prochaineEcheanceDate, 'dd MMMM yyyy')}">Echeance</p>
+<h3 class="font-headline-sm text-headline-sm text-primary">Prochaine échéance</h3>
+<p class="font-body-md text-body-md text-secondary" th:text="${prochaineEcheanceLibelle} + ' — ' + ${#temporals.format(prochaineEcheanceDate, 'dd MMMM yyyy')}">Échéance</p>
 </div>
 <a class="px-lg py-sm bg-primary text-on-primary font-label-md text-label-md rounded-lg" th:href="@{/portail/devoirs}">Voir</a>
 </div>
 <div class="lg:col-span-8 bg-surface-container-lowest p-lg border border-outline-variant rounded-xl flex items-center gap-lg text-on-surface-variant" th:if="${prochaineEcheanceLibelle == null}">
 <span class="material-symbols-outlined text-[32px] text-outline">event_available</span>
-<p class="font-body-md text-body-md">Aucune echeance a venir pour le moment.</p>
+<p class="font-body-md text-body-md">Aucune échéance a venir pour le moment.</p>
 </div>
 
 <div class="lg:col-span-4 bg-tertiary p-lg border border-outline-variant rounded-xl text-on-tertiary">

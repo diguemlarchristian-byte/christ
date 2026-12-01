@@ -124,7 +124,7 @@ class InventaireTemplateTest {
 
         assertTrue(html.contains("En reparation"), "le compteur des unites en reparation est affiche");
         assertTrue(html.contains("Hors service"), "celui des unites reformees aussi");
-        assertTrue(html.contains("Unites en service"), "et celui des unites utilisables");
+        assertTrue(html.contains("Unités en service"), "et celui des unites utilisables");
     }
 
     @Test

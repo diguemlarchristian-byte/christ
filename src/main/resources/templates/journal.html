@@ -79,7 +79,7 @@
 </thead>
 <tbody class="divide-y divide-outline-variant">
 <tr th:if="${actions.isEmpty()}">
-<td class="px-lg py-8 text-center text-on-surface-variant" colspan="5">Aucune action enregistree pour le moment.</td>
+<td class="px-lg py-8 text-center text-on-surface-variant" colspan="5">Aucune action enregistrée pour le moment.</td>
 </tr>
 <tr th:each="a : ${actions}">
 <td class="px-lg py-3 text-on-surface-variant whitespace-nowrap" th:text="${#temporals.format(a.date, 'dd/MM/yyyy HH:mm')}">--</td>

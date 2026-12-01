@@ -34,7 +34,7 @@
 
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
 <div class="bg-white border border-gray-200 rounded-xl p-5">
-<p class="text-xs text-gray-500 uppercase tracking-wider mb-1">Absences enregistrees</p>
+<p class="text-xs text-gray-500 uppercase tracking-wider mb-1">Absences enregistrées</p>
 <p class="text-2xl font-bold text-blue-900" th:text="${absences.size()}">0</p>
 </div>
 <div class="bg-white border border-gray-200 rounded-xl p-5">
@@ -55,7 +55,7 @@
 </thead>
 <tbody class="divide-y divide-gray-100">
 <tr th:if="${absences.isEmpty()}">
-<td class="px-5 py-8 text-center text-gray-500" colspan="6">Aucune absence enregistree pour l'instant.</td>
+<td class="px-5 py-8 text-center text-gray-500" colspan="6">Aucune absence enregistrée pour l'instant.</td>
 </tr>
 <tr th:each="a : ${absences}">
 <td class="px-5 py-3 font-medium" th:text="${a.eleve != null ? a.eleve.prenom + ' ' + a.eleve.nom : '?'}">Élève</td>
@@ -80,7 +80,7 @@
 <h3 class="font-semibold">Programmes de cours</h3>
 <a class="text-blue-900 text-sm font-medium" th:href="@{/surveillance/programmes/nouveau}">+ Nouveau programme</a>
 </div>
-<div th:if="${programmes.isEmpty()}" class="p-8 text-center text-gray-500">Aucun programme cree.</div>
+<div th:if="${programmes.isEmpty()}" class="p-8 text-center text-gray-500">Aucun programme créé.</div>
 <div class="divide-y divide-gray-100">
 <div class="px-5 py-4 flex justify-between items-start" th:each="p : ${programmes}">
 <div>

@@ -22,7 +22,7 @@
 </div>
 </header>
 <div th:fragment="mobile-progress(etapeActuelle, libelleEtape)" class="md:hidden px-md py-sm bg-tertiary flex items-center justify-between gap-md">
-<span class="font-label-md text-label-md text-on-tertiary" th:text="'Etape ' + ${etapeActuelle} + '/5 — ' + ${libelleEtape}">Etape</span>
+<span class="font-label-md text-label-md text-on-tertiary" th:text="'Étape ' + ${etapeActuelle} + '/5 — ' + ${libelleEtape}">Étape</span>
 <div class="w-24 bg-on-tertiary/20 h-1 rounded-full overflow-hidden shrink-0">
 <div class="bg-primary-fixed h-full" th:style="${'width:' + (etapeActuelle * 20) + '%'}"></div>
 </div>
@@ -41,7 +41,7 @@
 <span class="material-symbols-outlined" th:classappend="${etapeActuelle > 1 ? 'text-green-400' : (etapeActuelle == 1 ? 'text-primary-fixed' : '')}" th:text="${etapeActuelle > 1 ? 'check_circle' : 'person'}" style="font-variation-settings: 'FILL' 1;"></span>
 <div class="flex flex-col">
 <span class="font-label-md text-label-md" th:classappend="${etapeActuelle == 1 ? 'font-bold' : ''}">Informations Personnelles</span>
-<span th:if="${etapeActuelle == 1}" class="text-[10px] uppercase font-bold text-on-tertiary-container/70">Etape en cours</span>
+<span th:if="${etapeActuelle == 1}" class="text-[10px] uppercase font-bold text-on-tertiary-container/70">Étape en cours</span>
 </div>
 </a>
 
@@ -52,7 +52,7 @@
 <span class="material-symbols-outlined" th:classappend="${etapeActuelle > 2 ? 'text-green-400' : (etapeActuelle == 2 ? 'text-primary-fixed' : '')}" th:text="${etapeActuelle > 2 ? 'check_circle' : 'diversity_3'}" style="font-variation-settings: 'FILL' 1;"></span>
 <div class="flex flex-col">
 <span class="font-label-md text-label-md" th:classappend="${etapeActuelle == 2 ? 'font-bold' : ''}">Coordonnees Parents</span>
-<span th:if="${etapeActuelle == 2}" class="text-[10px] uppercase font-bold text-on-tertiary-container/70">Etape en cours</span>
+<span th:if="${etapeActuelle == 2}" class="text-[10px] uppercase font-bold text-on-tertiary-container/70">Étape en cours</span>
 </div>
 </a>
 
@@ -62,8 +62,8 @@
    th:href="@{/secretariat/eleves/nouveau/etape-3}">
 <span class="material-symbols-outlined" th:classappend="${etapeActuelle > 3 ? 'text-green-400' : (etapeActuelle == 3 ? 'text-primary-fixed' : '')}" th:text="${etapeActuelle > 3 ? 'check_circle' : 'school'}" style="font-variation-settings: 'FILL' 1;"></span>
 <div class="flex flex-col">
-<span class="font-label-md text-label-md" th:classappend="${etapeActuelle == 3 ? 'font-bold' : ''}">Informations Academiques</span>
-<span th:if="${etapeActuelle == 3}" class="text-[10px] uppercase font-bold text-on-tertiary-container/70">Etape en cours</span>
+<span class="font-label-md text-label-md" th:classappend="${etapeActuelle == 3 ? 'font-bold' : ''}">Informations Académiques</span>
+<span th:if="${etapeActuelle == 3}" class="text-[10px] uppercase font-bold text-on-tertiary-container/70">Étape en cours</span>
 </div>
 </a>
 
@@ -74,7 +74,7 @@
 <span class="material-symbols-outlined" th:classappend="${etapeActuelle > 4 ? 'text-green-400' : (etapeActuelle == 4 ? 'text-primary-fixed' : '')}" th:text="${etapeActuelle > 4 ? 'check_circle' : 'payments'}" style="font-variation-settings: 'FILL' 1;"></span>
 <div class="flex flex-col">
 <span class="font-label-md text-label-md" th:classappend="${etapeActuelle == 4 ? 'font-bold' : ''}">Frais &amp; Reglement</span>
-<span th:if="${etapeActuelle == 4}" class="text-[10px] uppercase font-bold text-on-tertiary-container/70">Etape en cours</span>
+<span th:if="${etapeActuelle == 4}" class="text-[10px] uppercase font-bold text-on-tertiary-container/70">Étape en cours</span>
 </div>
 </a>
 
@@ -85,7 +85,7 @@
 <span class="material-symbols-outlined" th:classappend="${etapeActuelle == 5 ? 'text-primary-fixed' : ''}" style="font-variation-settings: 'FILL' 1;">description</span>
 <div class="flex flex-col">
 <span class="font-label-md text-label-md" th:classappend="${etapeActuelle == 5 ? 'font-bold' : ''}">Pieces Justificatives</span>
-<span th:if="${etapeActuelle == 5}" class="text-[10px] uppercase font-bold text-on-tertiary-container/70">Etape en cours</span>
+<span th:if="${etapeActuelle == 5}" class="text-[10px] uppercase font-bold text-on-tertiary-container/70">Étape en cours</span>
 </div>
 </a>
 

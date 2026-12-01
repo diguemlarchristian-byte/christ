@@ -80,7 +80,7 @@
   <span class="material-symbols-outlined text-on-surface-variant text-[40px]">balance</span>
   <p class="text-body-md mt-sm">Aucune ecriture sur cette période.</p>
   <p class="text-label-sm text-on-surface-variant mt-1">
-    La balance se remplit a partir des depenses et des encaissements enregistres.
+    La balance se remplit a partir des dépenses et des encaissements enregistrés.
   </p>
 </div>
 
@@ -94,14 +94,14 @@
           <th class="text-left p-sm text-label-sm text-on-surface-variant">Intitule</th>
           <th class="text-right p-sm text-label-sm text-on-surface-variant">Ecritures</th>
           <th class="text-right p-sm text-label-sm text-on-surface-variant">Debit</th>
-          <th class="text-right p-sm text-label-sm text-on-surface-variant">Credit</th>
+          <th class="text-right p-sm text-label-sm text-on-surface-variant">Crédit</th>
           <th class="text-right p-sm text-label-sm text-on-surface-variant">Solde</th>
         </tr>
       </thead>
       <tbody>
         <tr class="border-b border-outline-variant/40" th:each="l : ${balance.lignes}">
           <td class="p-sm montant text-left font-medium" th:text="${l.code}">60110</td>
-          <td class="p-sm" th:text="${l.libelle}">Libelle</td>
+          <td class="p-sm" th:text="${l.libelle}">Libellé</td>
           <td class="p-sm montant text-on-surface-variant" th:text="${l.nbEcritures}">0</td>
           <td class="p-sm montant" th:text="${l.totalDebit} > 0 ? ${#numbers.formatDecimal(l.totalDebit, 0, 'WHITESPACE', 0, 'POINT')} : '—'">0</td>
           <td class="p-sm montant" th:text="${l.totalCredit} > 0 ? ${#numbers.formatDecimal(l.totalCredit, 0, 'WHITESPACE', 0, 'POINT')} : '—'">0</td>
@@ -131,7 +131,7 @@
 
 <p class="text-label-sm text-on-surface-variant mt-md max-w-3xl">
   Les encaissements de scolarité sont imputes au compte <span class="font-medium">70110 Scolarité</span>.
-  Les ecritures etant saisies en partie simple, les colonnes debit et credit ne s'equilibrent pas :
+  Les ecritures etant saisies en partie simple, les colonnes debit et crédit ne s'equilibrent pas :
   leur ecart est le resultat de la période.
 </p>
 

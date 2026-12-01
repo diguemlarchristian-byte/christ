@@ -123,7 +123,7 @@
 <p class="font-body-md text-body-md text-secondary mb-md" th:text="(${s.devoir.matiere != null ? s.devoir.matiere.nom : 'General'})">Matière</p>
 <div class="flex items-center gap-sm text-secondary mb-md">
 <span class="material-symbols-outlined text-[18px]">calendar_today</span>
-<span class="font-label-md text-label-md" th:text="'Echeance : ' + ${#temporals.format(s.devoir.dateEcheance, 'dd MMM yyyy')}">Echeance</span>
+<span class="font-label-md text-label-md" th:text="'Échéance : ' + ${#temporals.format(s.devoir.dateEcheance, 'dd MMM yyyy')}">Échéance</span>
 </div>
 <form method="post" th:action="@{/portail/devoirs/soumissions/{id}/commencer(id=${s.id})}">
 <button class="w-full px-md py-sm bg-primary text-on-primary font-label-md rounded-lg hover:opacity-90 transition-opacity" type="submit">Commencer</button>
@@ -137,7 +137,7 @@
 </form>
 </div>
 <h4 class="font-headline-sm text-headline-sm text-primary mb-md" th:text="${t.titre}">Titre</h4>
-<p class="font-label-md text-label-md text-secondary mb-md" th:if="${t.dateEcheance != null}" th:text="'Echeance : ' + ${#temporals.format(t.dateEcheance, 'dd MMM yyyy')}">Echeance</p>
+<p class="font-label-md text-label-md text-secondary mb-md" th:if="${t.dateEcheance != null}" th:text="'Échéance : ' + ${#temporals.format(t.dateEcheance, 'dd MMM yyyy')}">Échéance</p>
 <form method="post" th:action="@{/portail/devoirs/taches/{id}/statut(id=${t.id})}">
 <input name="statut" type="hidden" value="EN_COURS"/>
 <button class="w-full px-md py-sm bg-primary text-on-primary font-label-md rounded-lg hover:opacity-90 transition-opacity" type="submit">Commencer</button>
@@ -168,7 +168,7 @@
 </form>
 <div class="flex items-center gap-sm text-secondary mb-md">
 <span class="material-symbols-outlined text-[18px]">calendar_today</span>
-<span class="font-label-md text-label-md" th:text="'Echeance : ' + ${#temporals.format(s.devoir.dateEcheance, 'dd MMM yyyy')}">Echeance</span>
+<span class="font-label-md text-label-md" th:text="'Échéance : ' + ${#temporals.format(s.devoir.dateEcheance, 'dd MMM yyyy')}">Échéance</span>
 </div>
 <form enctype="multipart/form-data" method="post" th:action="@{/portail/devoirs/soumissions/{id}/terminer(id=${s.id})}">
 <input class="w-full text-label-sm mb-sm" name="fichier" type="file"/>
@@ -238,7 +238,7 @@
 <input class="w-full p-2 border border-outline-variant rounded-lg" name="titre" required="required" type="text"/>
 </div>
 <div>
-<label class="text-label-sm text-secondary block mb-1">Echeance (optionnel)</label>
+<label class="text-label-sm text-secondary block mb-1">Échéance (optionnel)</label>
 <input class="w-full p-2 border border-outline-variant rounded-lg" name="dateEcheance" type="date"/>
 </div>
 <div class="flex justify-end gap-sm pt-md">

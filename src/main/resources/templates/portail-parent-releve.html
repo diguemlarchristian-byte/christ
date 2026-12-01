@@ -58,10 +58,10 @@
 </tr>
 <tr th:each="p : ${paiements}">
 <td class="px-md py-sm" th:text="${#temporals.format(p.datePaiement, 'dd/MM/yyyy')}">--</td>
-<td class="px-md py-sm" th:text="${p.fraisScolarite != null ? p.fraisScolarite.designation : p.typePaiement}">Designation</td>
+<td class="px-md py-sm" th:text="${p.fraisScolarite != null ? p.fraisScolarite.designation : p.typePaiement}">Désignation</td>
 <td class="px-md py-sm" th:text="${p.eleve != null ? p.eleve.prenom + ' ' + p.eleve.nom : '?'}">Enfant</td>
 <td class="px-md py-sm" th:text="${p.modePaiement}">Mode</td>
-<td class="px-md py-sm" th:text="${p.recuNumero}">Recu</td>
+<td class="px-md py-sm" th:text="${p.recuNumero}">Reçu</td>
 <td class="px-md py-sm text-right font-medium" th:text="${#numbers.formatDecimal(p.montantVerse, 0, 'COMMA', 0, 'POINT')} + ' F'">0 F</td>
 </tr>
 </tbody>

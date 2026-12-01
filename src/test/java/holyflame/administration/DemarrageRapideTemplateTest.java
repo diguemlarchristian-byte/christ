@@ -45,7 +45,7 @@ class DemarrageRapideTemplateTest {
 
         assertTrue(html.contains("Ecole primaire"), "les types d'etablissement sont proposes");
         assertTrue(html.contains("Groupe scolaire complet"));
-        assertTrue(html.contains("6 classes creees"),
+        assertTrue(html.contains("6 classes créées"),
             "chaque type annonce le nombre de classes, pour qu'on sache ce qu'on obtient");
         assertTrue(html.contains("/inscription-ecole"),
             "l'assistant detaille reste accessible pour qui veut tout regler");

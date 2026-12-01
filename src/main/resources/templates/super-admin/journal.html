@@ -37,8 +37,8 @@
 <h2 class="text-2xl font-bold text-slate-900">Journal de mes actions</h2>
 <p class="text-gray-500">
 Ce que vous avez fait sur les établissements de la plateforme. Ces actions n'apparaissent
-dans le journal d'aucune ecole : leurs administrateurs n'ont pas a y lire des actes qu'ils
-n'ont pas commis, et le journal d'une ecole disparait avec elle.
+dans le journal d'aucune école : leurs administrateurs n'ont pas a y lire des actes qu'ils
+n'ont pas commis, et le journal d'une école disparait avec elle.
 </p>
 </div>
 
@@ -68,7 +68,7 @@ n'ont pas commis, et le journal d'une ecole disparait avec elle.
      Thymeleaf y ferme le litteral, et la page entiere cesse de se rendre. -->
 <td class="px-5 py-8 text-center text-gray-500" colspan="4">
 <span th:if="${action != null and !action.isEmpty()}">Aucune action de ce type pour l'instant.</span>
-<span th:unless="${action != null and !action.isEmpty()}">Aucune action enregistree pour l'instant.</span>
+<span th:unless="${action != null and !action.isEmpty()}">Aucune action enregistrée pour l'instant.</span>
 </td>
 </tr>
 <tr th:each="a : ${actions}">
@@ -82,7 +82,7 @@ n'ont pas commis, et le journal d'une ecole disparait avec elle.
                          ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-700')"
       th:text="${#strings.replace(#strings.toLowerCase(a.action), '_', ' ')}">action</span>
 </td>
-<td class="px-5 py-3" th:text="${a.detail}">detail</td>
+<td class="px-5 py-3" th:text="${a.detail}">détail</td>
 <td class="px-5 py-3 text-gray-500" th:text="${a.utilisateurEmail}">compte</td>
 </tr>
 </tbody>

@@ -48,7 +48,7 @@ class PageErreurTemplateTest {
     void accesRefuseExpliqueQuIlManqueUneAutorisation() {
         String html = rendre(403, "/personnel");
 
-        assertTrue(html.contains("Acces refuse"), "le titre annonce un acces refuse");
+        assertTrue(html.contains("Accès refusé"), "le titre annonce un acces refuse");
         assertTrue(html.contains("Vous n'avez pas les autorisations"), "le message du 403 est rendu");
         assertTrue(html.contains("/personnel"), "le chemin refuse est rappele");
         assertFalse(html.contains("existe pas ou a ete deplacee"), "le message du 404 ne doit pas s'afficher");

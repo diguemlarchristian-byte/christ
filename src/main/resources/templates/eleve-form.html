@@ -38,7 +38,7 @@
 <input class="w-full p-2 border border-gray-300 rounded-lg" name="nom" required="required" th:value="${eleve.nom}" type="text"/>
 </div>
 <div>
-<label class="text-xs text-gray-500 block mb-1">Prenom</label>
+<label class="text-xs text-gray-500 block mb-1">Prénom</label>
 <input class="w-full p-2 border border-gray-300 rounded-lg" name="prenom" required="required" th:value="${eleve.prenom}" type="text"/>
 </div>
 </div>
@@ -96,7 +96,7 @@
 </div>
 
 <div th:if="${eleve.compteEmail == null or eleve.compteEmail.isBlank()}" class="space-y-3">
-<p class="text-sm text-gray-600">Aucun compte portail n'a encore ete cree pour cet élève. Renseignez un email et un mot de passe pour lui permettre de se connecter.</p>
+<p class="text-sm text-gray-600">Aucun compte portail n'a encore ete créé pour cet élève. Renseignez un email et un mot de passe pour lui permettre de se connecter.</p>
 <form class="flex flex-wrap items-end gap-3" method="post" th:action="@{/secretariat/eleves/{id}/creer-compte(id=${eleve.id})}">
 <div>
 <label class="text-xs text-gray-500 block mb-1">Email de connexion</label>

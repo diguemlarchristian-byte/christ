@@ -56,7 +56,7 @@
 <span th:class="'text-xs px-3 py-1 rounded-full font-semibold ' + (${emailConfigure} ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800')"
       th:text="${emailConfigure} ? 'Email actif' : 'Email non configure (BREVO_API_KEY absente)'">Email</span>
 <span th:class="'text-xs px-3 py-1 rounded-full font-semibold ' + (${smsConfigure} ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800')"
-      th:text="${smsConfigure} ? 'SMS actif' : 'SMS non configure (BREVO_API_KEY absente ou credits SMS non actives)'">SMS</span>
+      th:text="${smsConfigure} ? 'SMS actif' : 'SMS non configure (BREVO_API_KEY absente ou crédits SMS non actives)'">SMS</span>
 </div>
 
 <div class="bg-white border border-gray-200 rounded-xl p-lg mb-xl">
@@ -94,7 +94,7 @@
 <label class="text-xs text-gray-500 block mb-1">Message</label>
 <textarea class="w-full p-2 border border-gray-300 rounded-lg" name="contenu" required="required" rows="4"></textarea>
 </div>
-<p class="text-xs text-gray-400">Note : l'envoi reel par email necessite une configuration SMTP. Le message est enregistre et marque comme envoye dans l'historique.</p>
+<p class="text-xs text-gray-400">Note : l'envoi reel par email necessite une configuration SMTP. Le message est enregistré et marque comme envoye dans l'historique.</p>
 <button class="px-lg py-2 bg-blue-900 text-white rounded-lg font-medium" type="submit">Envoyer</button>
 </form>
 </div>
@@ -130,9 +130,9 @@
 <div class="bg-white border border-gray-200 rounded-xl overflow-hidden" id="modeles">
 <div class="px-5 py-3 border-b border-gray-200 flex justify-between items-center">
 <h3 class="font-semibold">Modèles de message</h3>
-<button class="text-blue-900 text-sm font-medium" onclick="document.getElementById('modal-modele').classList.remove('hidden')" type="button">+ Nouveau modele</button>
+<button class="text-blue-900 text-sm font-medium" onclick="document.getElementById('modal-modele').classList.remove('hidden')" type="button">+ Nouveau modèle</button>
 </div>
-<div th:if="${modeles.isEmpty()}" class="p-8 text-center text-gray-500">Aucun modele enregistre.</div>
+<div th:if="${modeles.isEmpty()}" class="p-8 text-center text-gray-500">Aucun modèle enregistré.</div>
 <div class="divide-y divide-gray-100">
 <div class="px-5 py-3 flex justify-between items-center" th:each="mo : ${modeles}">
 <div>
@@ -151,12 +151,12 @@
 <div class="hidden fixed inset-0 bg-black/40 z-50 flex items-center justify-center p-lg" id="modal-modele">
 <div class="bg-white rounded-xl p-xl max-w-md w-full">
 <div class="flex justify-between items-center mb-lg">
-<h3 class="font-bold text-lg">Nouveau modele</h3>
+<h3 class="font-bold text-lg">Nouveau modèle</h3>
 <button onclick="document.getElementById('modal-modele').classList.add('hidden')" type="button"><span class="material-symbols-outlined">close</span></button>
 </div>
 <form class="space-y-3" method="post" th:action="@{/communication/modeles}">
 <div>
-<label class="text-xs text-gray-500 block mb-1">Nom du modele</label>
+<label class="text-xs text-gray-500 block mb-1">Nom du modèle</label>
 <input class="w-full p-2 border border-gray-300 rounded-lg" name="nom" required="required" type="text"/>
 </div>
 <div>

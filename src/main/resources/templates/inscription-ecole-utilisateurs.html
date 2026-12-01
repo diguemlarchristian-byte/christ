@@ -5,7 +5,7 @@
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <meta name="_csrf" th:content="${_csrf.token}"/>
 <meta name="_csrf_header" th:content="${_csrf.headerName}"/>
-<title>EduSystem Pro | Creation d'ecole - Utilisateurs</title>
+<title>EduSystem Pro | Creation d'école - Utilisateurs</title>
 <link rel="stylesheet" href="/css/fonts.css">
 <script src="/js/tailwind.js"></script>
 <style>
@@ -122,7 +122,7 @@
 <!-- Indicateur d'etapes -->
 <section class="w-full">
 <div class="flex items-center justify-between mb-sm">
-<span class="font-label-sm text-label-sm text-primary uppercase tracking-wider">Etape 4 sur 4</span>
+<span class="font-label-sm text-label-sm text-primary uppercase tracking-wider">Étape 4 sur 4</span>
 <span class="font-label-sm text-label-sm text-primary font-bold">Utilisateurs</span>
 </div>
 <div class="flex gap-1 h-1.5 w-full">
@@ -134,7 +134,7 @@
 </section>
 <div>
 <h2 class="font-headline-md text-headline-md text-primary">Gestion des Utilisateurs Administratifs</h2>
-<p class="text-body-md text-on-surface-variant mt-xs">Definissez le premier membre de votre equipe administrative. Il recevra ses identifiants pour acceder a l'établissement une fois cree.</p>
+<p class="text-body-md text-on-surface-variant mt-xs">Definissez le premier membre de votre equipe administrative. Il recevra ses identifiants pour acceder a l'établissement une fois créé.</p>
 </div>
 <div th:if="${erreur}" class="p-md rounded-xl bg-[#ffdad6] text-[#93000a] font-body-md text-body-md" th:text="${erreur}"></div>
 <!-- Formulaire d'ajout d'administrateur -->
@@ -150,7 +150,7 @@
 </div>
 <div class="space-y-xs">
 <label class="font-label-md text-label-md text-on-surface-variant ml-xs">Adresse E-mail</label>
-<input class="w-full bg-white border border-outline-variant rounded-xl px-md py-sm focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" name="adminEmail" placeholder="jean.dupont@ecole.fr" required="required" type="email"/>
+<input class="w-full bg-white border border-outline-variant rounded-xl px-md py-sm focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" name="adminEmail" placeholder="jean.dupont@école.fr" required="required" type="email"/>
 </div>
 <div class="space-y-xs">
 <label class="font-label-md text-label-md text-on-surface-variant ml-xs">Role Administratif</label>
@@ -168,7 +168,7 @@
 <div class="flex gap-sm p-md bg-secondary-container/30 border border-secondary-container rounded-xl">
 <span class="material-symbols-outlined text-on-secondary-container shrink-0">info</span>
 <p class="font-body-md text-body-md text-on-secondary-container">
-Un mot de passe temporaire sera genere et affiche a la fin de l'inscription pour permettre a l'administrateur d'activer son compte.
+Un mot de passe temporaire sera généré et affiche a la fin de l'inscription pour permettre a l'administrateur d'activer son compte.
 </p>
 </div>
 </form>
@@ -186,7 +186,7 @@ Un mot de passe temporaire sera genere et affiche a la fin de l'inscription pour
 </div>
 <div class="flex-1 overflow-hidden">
 <div class="font-label-md text-label-md text-on-surface truncate">Marie Lefebvre</div>
-<div class="font-label-sm text-label-sm text-secondary truncate">marie.l@ecole.fr</div>
+<div class="font-label-sm text-label-sm text-secondary truncate">marie.l@école.fr</div>
 <div class="flex gap-xs mt-1">
 <span class="font-label-sm text-label-sm bg-primary-fixed text-on-primary-fixed-variant px-2 py-0.5 rounded">Proprietaire</span>
 <span class="font-label-sm text-label-sm bg-primary-fixed text-on-primary-fixed-variant px-2 py-0.5 rounded">Directeur</span>
@@ -199,7 +199,7 @@ Un mot de passe temporaire sera genere et affiche a la fin de l'inscription pour
 </div>
 <div class="flex-1 overflow-hidden">
 <div class="font-label-md text-label-md text-on-surface truncate">Marc Vasseur</div>
-<div class="font-label-sm text-label-sm text-secondary truncate">m.vasseur@ecole.fr</div>
+<div class="font-label-sm text-label-sm text-secondary truncate">m.vasseur@école.fr</div>
 <div class="flex gap-xs mt-1">
 <span class="font-label-sm text-label-sm bg-tertiary-fixed text-on-tertiary-fixed-variant px-2 py-0.5 rounded">IT Admin</span>
 </div>
@@ -211,9 +211,9 @@ Un mot de passe temporaire sera genere et affiche a la fin de l'inscription pour
 </div>
 <div class="flex-1 overflow-hidden">
 <div class="font-label-md text-label-md text-on-surface truncate">Sarah Kone</div>
-<div class="font-label-sm text-label-sm text-secondary truncate">sarah.k@ecole.fr</div>
+<div class="font-label-sm text-label-sm text-secondary truncate">sarah.k@école.fr</div>
 <div class="flex gap-xs mt-1">
-<span class="font-label-sm text-label-sm bg-secondary-fixed text-on-secondary-fixed-variant px-2 py-0.5 rounded">Secretariat</span>
+<span class="font-label-sm text-label-sm bg-secondary-fixed text-on-secondary-fixed-variant px-2 py-0.5 rounded">Secrétariat</span>
 </div>
 </div>
 </div>
@@ -239,7 +239,7 @@ Finaliser
 <div class="flex items-center gap-md">
 <span class="font-headline-sm text-headline-sm font-bold text-primary">EduSystem Pro</span>
 <span class="text-outline mx-sm">/</span>
-<span class="text-label-md font-label-md text-on-surface-variant">Creation d'ecole - Utilisateurs</span>
+<span class="text-label-md font-label-md text-on-surface-variant">Creation d'école - Utilisateurs</span>
 </div>
 <div class="flex items-center gap-md">
 <button class="material-symbols-outlined text-primary hover:text-primary transition-colors">help</button>
@@ -335,7 +335,7 @@ Finaliser
 <div class="mb-xl text-center">
 <h1 class="font-headline-lg text-headline-lg text-primary mb-xs">Gestion des Utilisateurs Administratifs</h1>
 <p class="font-body-lg text-body-lg text-secondary max-w-2xl mx-auto">
-                    Definissez les premiers membres de votre equipe administrative. Ils recevront une invitation securisee pour configurer leur acces une fois l'établissement cree.
+                    Definissez les premiers membres de votre equipe administrative. Ils recevront une invitation securisee pour configurer leur accès une fois l'établissement créé.
                 </p>
 </div>
 <div class="bento-grid">
@@ -354,7 +354,7 @@ Finaliser
 </div>
 <div class="space-y-xs">
 <label class="font-label-md text-label-md text-on-surface-variant ml-xs">Adresse E-mail</label>
-<input class="w-full bg-white border border-outline-variant rounded-xl px-md py-sm focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" name="adminEmail" placeholder="j.dupont@ecole.fr" required="required" type="email"/>
+<input class="w-full bg-white border border-outline-variant rounded-xl px-md py-sm focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all" name="adminEmail" placeholder="j.dupont@école.fr" required="required" type="email"/>
 </div>
 </div>
 <div class="space-y-xs">
@@ -370,7 +370,7 @@ Finaliser
 <div class="p-md bg-secondary-container/30 border border-secondary-container rounded-xl flex gap-md items-start">
 <span class="material-symbols-outlined text-on-secondary-container mt-xs">info</span>
 <p class="font-body-md text-body-md text-on-secondary-container">
-                                Les invitations sont valables pendant 72 heures. Vous pourrez modifier ces roles et en ajouter d'autres ulterieurement dans les parametres.
+                                Les invitations sont valables pendant 72 heures. Vous pourrez modifier ces roles et en ajouter d'autres ulterieurement dans les paramètres.
                             </p>
 </div>
 </form>
@@ -444,9 +444,9 @@ Finaliser
 <div class="flex items-center gap-md">
 <a class="border border-outline text-secondary px-lg py-md rounded-xl font-label-md hover:bg-surface-variant transition-all active:scale-95 flex items-center gap-sm" href="/inscription-ecole/branding">
 <span class="material-symbols-outlined">arrow_back</span>
-                    Etape Précédente : Image de marque
+                    Étape Précédente : Image de marque
                 </a>
-<span class="text-on-surface-variant font-label-sm opacity-60">Etape 4 sur 4</span>
+<span class="text-on-surface-variant font-label-sm opacity-60">Étape 4 sur 4</span>
 </div>
 <div class="flex items-center gap-lg">
 <div class="hidden md:block text-right">

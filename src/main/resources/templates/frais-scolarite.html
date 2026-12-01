@@ -82,7 +82,7 @@
 
       <form class="space-y-md" method="post" th:action="@{/frais}">
         <div class="space-y-1">
-          <label class="text-label-md text-on-surface-variant block" for="designation">Designation</label>
+          <label class="text-label-md text-on-surface-variant block" for="designation">Désignation</label>
           <input class="w-full p-sm border border-outline-variant rounded-lg text-body-md" id="designation"
                  name="designation" placeholder="Ex : Scolarité 2e trimestre" required type="text"/>
         </div>
@@ -95,7 +95,7 @@
             </select>
           </div>
           <div class="space-y-1">
-            <label class="text-label-md text-on-surface-variant block" for="echeance">Echeance</label>
+            <label class="text-label-md text-on-surface-variant block" for="echeance">Échéance</label>
             <select class="w-full p-sm border border-outline-variant rounded-lg text-body-md" id="echeance" name="echeance">
               <option th:each="e : ${echeances}" th:text="${e}" th:value="${e}"></option>
             </select>
@@ -114,7 +114,7 @@
             <option value="">Tous les niveaux</option>
             <option th:each="n : ${niveaux}" th:text="${n}" th:value="${n}"></option>
           </select>
-          <p class="text-label-sm text-on-surface-variant">Laissez « tous les niveaux » si le frais concerne toute l'ecole.</p>
+          <p class="text-label-sm text-on-surface-variant">Laissez « tous les niveaux » si le frais concerne toute l'école.</p>
         </div>
 
         <label class="flex items-start gap-sm cursor-pointer pt-1">
@@ -171,7 +171,7 @@
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
           <div class="space-y-1 md:col-span-2">
-            <label class="text-label-sm text-on-surface-variant block">Designation</label>
+            <label class="text-label-sm text-on-surface-variant block">Désignation</label>
             <input class="w-full p-sm border border-outline-variant rounded-lg text-body-md"
                    name="designation" required th:value="${f.designation}" type="text"/>
           </div>
@@ -182,7 +182,7 @@
             </select>
           </div>
           <div class="space-y-1">
-            <label class="text-label-sm text-on-surface-variant block">Echeance</label>
+            <label class="text-label-sm text-on-surface-variant block">Échéance</label>
             <select class="w-full p-sm border border-outline-variant rounded-lg text-body-md" name="echeance">
               <option th:each="e : ${echeances}" th:selected="${e == f.echeance}" th:text="${e}" th:value="${e}"></option>
             </select>

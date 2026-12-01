@@ -73,7 +73,7 @@
    th:data-nom="${#strings.toLowerCase(conv.nom)}"
    th:href="@{/portail-parent/messages(avec=${conv.email})}">
 <div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center shrink-0">
-<span class="material-symbols-outlined text-on-secondary-container" th:text="${conv.role == 'Secretariat'} ? 'account_balance' : 'person'">person</span>
+<span class="material-symbols-outlined text-on-secondary-container" th:text="${conv.role == 'Secrétariat'} ? 'account_balance' : 'person'">person</span>
 </div>
 <div class="flex-grow min-w-0">
 <div class="flex justify-between items-start mb-1">
@@ -114,7 +114,7 @@
 <header class="h-14 border-b border-outline-variant flex items-center gap-sm px-md shrink-0 bg-surface">
 <a class="p-1 -ml-1" th:href="@{/portail-parent/messages}"><span class="material-symbols-outlined">arrow_back</span></a>
 <div class="w-9 h-9 rounded-full bg-secondary-container flex items-center justify-center border border-outline-variant shrink-0">
-<span class="material-symbols-outlined text-on-secondary-container text-[18px]" th:text="${contactActif != null and contactActif.role == 'Secretariat'} ? 'account_balance' : 'person'">person</span>
+<span class="material-symbols-outlined text-on-secondary-container text-[18px]" th:text="${contactActif != null and contactActif.role == 'Secrétariat'} ? 'account_balance' : 'person'">person</span>
 </div>
 <div class="min-w-0 flex-1">
 <h2 class="font-label-md text-label-md text-on-surface truncate" th:text="${contactActif != null ? contactActif.nom : correspondantActif}">Nom</h2>
@@ -335,7 +335,7 @@
    th:href="@{/portail-parent/messages(avec=${conv.email})}">
 <div class="flex gap-md">
 <div class="w-12 h-12 rounded-full bg-secondary-container flex items-center justify-center shrink-0">
-<span class="material-symbols-outlined text-on-secondary-container" th:text="${conv.role == 'Secretariat'} ? 'account_balance' : 'person'">person</span>
+<span class="material-symbols-outlined text-on-secondary-container" th:text="${conv.role == 'Secrétariat'} ? 'account_balance' : 'person'">person</span>
 </div>
 <div class="flex-grow min-w-0">
 <div class="flex justify-between items-start mb-1">
@@ -344,7 +344,7 @@
 </div>
 <p class="text-body-md text-label-sm text-on-surface-variant truncate" th:text="${conv.dernierMessage != null ? conv.dernierMessage : 'Demarrer la conversation...'}">Dernier message</p>
 <div class="flex justify-between items-center mt-1">
-<span class="text-[11px] text-on-surface-variant" th:text="${conv.role == 'Secretariat' ? 'Secretariat' : conv.role}">Role</span>
+<span class="text-[11px] text-on-surface-variant" th:text="${conv.role == 'Secrétariat' ? 'Secrétariat' : conv.role}">Role</span>
 <span class="w-2.5 h-2.5 bg-primary rounded-full" th:if="${conv.nonLus > 0}"></span>
 </div>
 </div>
@@ -358,11 +358,11 @@
 <div class="h-16 border-b border-outline-variant flex items-center justify-between px-lg shrink-0">
 <div class="flex items-center gap-md">
 <div class="w-10 h-10 rounded-full bg-secondary-container flex items-center justify-center border border-outline-variant">
-<span class="material-symbols-outlined text-on-secondary-container" th:text="${contactActif != null and contactActif.role == 'Secretariat'} ? 'account_balance' : 'person'">person</span>
+<span class="material-symbols-outlined text-on-secondary-container" th:text="${contactActif != null and contactActif.role == 'Secrétariat'} ? 'account_balance' : 'person'">person</span>
 </div>
 <div>
 <h2 class="font-label-md text-label-md text-on-surface" th:text="${contactActif != null ? contactActif.nom : correspondantActif}">Nom</h2>
-<p class="text-[11px] text-on-surface-variant" th:if="${contactActif != null and contactActif.role == 'Secretariat'}">Secretariat</p>
+<p class="text-[11px] text-on-surface-variant" th:if="${contactActif != null and contactActif.role == 'Secretariat'}">Secrétariat</p>
 <p class="text-[11px] text-on-surface-variant" th:if="${contactActif != null and contactActif.role == 'Enseignant' and !#lists.isEmpty(contactActif.matieres)}" th:text="${T(java.lang.String).join(', ', contactActif.matieres)}">Matières</p>
 </div>
 </div>
@@ -392,7 +392,7 @@
 <div th:if="${!#strings.isEmpty(ligne.message.contenu)}" class="flex gap-md max-w-[80%]"
      th:classappend="${#strings.equalsIgnoreCase(ligne.message.expediteurEmail, emailParent)} ? 'self-end flex-row-reverse' : ''">
 <div class="w-8 h-8 rounded-full bg-secondary-container shrink-0 flex items-center justify-center self-end border border-outline-variant">
-<span class="material-symbols-outlined text-[16px] text-on-secondary-container" th:text="${#strings.equalsIgnoreCase(ligne.message.expediteurEmail, emailParent) ? 'person' : (contactActif != null and contactActif.role == 'Secretariat' ? 'account_balance' : 'person')}">person</span>
+<span class="material-symbols-outlined text-[16px] text-on-secondary-container" th:text="${#strings.equalsIgnoreCase(ligne.message.expediteurEmail, emailParent) ? 'person' : (contactActif != null and contactActif.role == 'Secrétariat' ? 'account_balance' : 'person')}">person</span>
 </div>
 <div class="flex flex-col gap-xs" th:classappend="${#strings.equalsIgnoreCase(ligne.message.expediteurEmail, emailParent)} ? 'items-end' : ''">
 <div class="p-md rounded-xl shadow-sm"
@@ -480,10 +480,10 @@
 <aside class="hidden xl:flex w-72 bg-surface-container border-l border-outline-variant flex-col p-lg" th:if="${correspondantActif != null}">
 <div class="text-center mb-xl">
 <div class="w-24 h-24 rounded-2xl bg-secondary-container mx-auto mb-md flex items-center justify-center shadow-inner border border-outline-variant">
-<span class="material-symbols-outlined text-[48px] text-on-secondary-container" th:text="${contactActif != null and contactActif.role == 'Secretariat'} ? 'account_balance' : 'person'">person</span>
+<span class="material-symbols-outlined text-[48px] text-on-secondary-container" th:text="${contactActif != null and contactActif.role == 'Secrétariat'} ? 'account_balance' : 'person'">person</span>
 </div>
 <h3 class="font-headline-sm text-headline-sm text-on-surface" th:text="${contactActif != null ? contactActif.nom : correspondantActif}">Nom</h3>
-<p class="text-label-sm text-on-surface-variant uppercase tracking-tighter" th:text="${contactActif != null and contactActif.role == 'Secretariat' ? 'Établissement' : (contactActif != null ? contactActif.role : '')}">Role</p>
+<p class="text-label-sm text-on-surface-variant uppercase tracking-tighter" th:text="${contactActif != null and contactActif.role == 'Secrétariat' ? 'Établissement' : (contactActif != null ? contactActif.role : '')}">Role</p>
 </div>
 <div class="space-y-xl flex-1 overflow-y-auto">
 <div>
@@ -507,7 +507,7 @@
 <div class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center border border-outline-variant">
 <span class="material-symbols-outlined text-[14px]">person</span>
 </div>
-<span class="text-label-sm text-on-surface" th:text="${membre.prenom + ' ' + membre.nom + ' (' + (membre.role == 'ADMIN' ? 'Direction' : 'Secretariat') + ')'}">Nom</span>
+<span class="text-label-sm text-on-surface" th:text="${membre.prenom + ' ' + membre.nom + ' (' + (membre.role == 'ADMIN' ? 'Direction' : 'Secrétariat') + ')'}">Nom</span>
 </div>
 </div>
 </div>

@@ -134,7 +134,7 @@ Rouvrir
 </button>
 </form>
 <p class="text-label-sm text-on-surface-variant" th:unless="${estAdmin}">
-Seul un administrateur peut rouvrir un mois cloture.
+Seul un administrateur peut rouvrir un mois clôture.
 </p>
 </div>
 
@@ -147,7 +147,7 @@ Seul un administrateur peut rouvrir un mois cloture.
 Paie ouverte — <span th:text="${nomsMois[moisFiltre - 1]} + ' ' + ${anneeFiltre}">mois</span>
 </p>
 <p class="text-label-sm text-on-surface-variant" th:if="${peutCloturer}">
-Tout le personnel actif est paye : ce mois peut etre cloture.
+Tout le personnel actif est paye : ce mois peut etre clôture.
 </p>
 <p class="text-label-sm text-on-surface-variant" th:unless="${peutCloturer}" th:text="${obstacleCloture}">
 Ce qui manque
@@ -170,7 +170,7 @@ Ce qui manque
 <h3 class="text-headline-md font-bold text-error" th:text="${#numbers.formatDecimal(totalEnAttente, 0, 'COMMA', 0, 'POINT')} + ' F'">0 F</h3>
 </div>
 <div class="bg-white border border-outline-variant p-lg rounded-xl">
-<p class="text-label-sm text-secondary uppercase tracking-wider">Deja paye ce mois</p>
+<p class="text-label-sm text-secondary uppercase tracking-wider">Déjà paye ce mois</p>
 <h3 class="text-headline-md font-bold text-success" th:text="${#numbers.formatDecimal(totalPaye, 0, 'COMMA', 0, 'POINT')} + ' F'">0 F</h3>
 </div>
 <div class="bg-white border border-outline-variant p-lg rounded-xl">

@@ -64,7 +64,7 @@
 <span class="material-symbols-outlined text-primary">account_balance_wallet</span>
 </div>
 <div class="text-headline-lg text-primary font-bold" th:text="${#numbers.formatDecimal(soldeTotalARegler, 0, 'COMMA', 0, 'POINT')} + ' F'">0 F</div>
-<p class="text-on-surface-variant mt-2 text-sm" th:if="${prochaineEcheance != null}" th:text="'Échéance la plus proche : ' + ${#temporals.format(prochaineEcheance, 'dd MMMM yyyy')}">Echeance</p>
+<p class="text-on-surface-variant mt-2 text-sm" th:if="${prochaineEcheance != null}" th:text="'Échéance la plus proche : ' + ${#temporals.format(prochaineEcheance, 'dd MMMM yyyy')}">Échéance</p>
 <p class="text-on-surface-variant mt-2 text-sm" th:if="${prochaineEcheance == null}">Aucune échéance connue pour le moment.</p>
 <div class="mt-md pt-md border-t border-outline-variant flex items-center justify-between">
 <span class="text-sm font-medium" th:classappend="${nbEnRetard > 0} ? 'text-error' : 'text-on-surface-variant'" th:text="${nbEnRetard} + ' facture(s) en retard'">0 facture en retard</span>
@@ -90,7 +90,7 @@
       th:text="${p.fraisScolarite != null ? p.fraisScolarite.typeFrais : p.typePaiement} == 'CANTINE' ? 'restaurant' : ((${p.fraisScolarite != null ? p.fraisScolarite.typeFrais : p.typePaiement} == 'TRANSPORT') ? 'directions_bus' : ((${p.fraisScolarite != null ? p.fraisScolarite.typeFrais : p.typePaiement} == 'INSCRIPTION') ? 'app_registration' : ((${p.fraisScolarite != null ? p.fraisScolarite.typeFrais : p.typePaiement} == 'SCOLARITÉ') ? 'school' : 'receipt_long')))">receipt_long</span>
 </div>
 <div class="min-w-0">
-<p class="font-label-md text-on-surface text-sm truncate" th:text="(${p.fraisScolarite != null ? p.fraisScolarite.designation : p.typePaiement}) + ' - ' + (${p.eleve != null ? p.eleve.prenom : '?'})">Designation</p>
+<p class="font-label-md text-on-surface text-sm truncate" th:text="(${p.fraisScolarite != null ? p.fraisScolarite.designation : p.typePaiement}) + ' - ' + (${p.eleve != null ? p.eleve.prenom : '?'})">Désignation</p>
 <p class="text-xs text-on-surface-variant" th:text="${#temporals.format(p.datePaiement, 'dd MMM yyyy')}">Date</p>
 </div>
 </div>
@@ -117,7 +117,7 @@
 <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md ligne-facture-mobile" th:data-categorie="${l.categorie}" th:each="l : ${lignes}">
 <div class="flex justify-between items-start mb-sm gap-sm">
 <div class="min-w-0">
-<p class="font-label-md text-on-surface text-sm" th:text="${l.designation}">Designation</p>
+<p class="font-label-md text-on-surface text-sm" th:text="${l.designation}">Désignation</p>
 <p class="text-xs text-on-surface-variant" th:text="${l.enfant.prenom} + ' ' + ${l.enfant.nom}">Enfant</p>
 </div>
 <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium shrink-0"
@@ -277,12 +277,12 @@ Telecharger Relevé Annuel
 <span class="material-symbols-outlined text-primary">account_balance_wallet</span>
 </div>
 <div class="text-headline-lg text-primary font-bold" th:text="${#numbers.formatDecimal(soldeTotalARegler, 0, 'COMMA', 0, 'POINT')} + ' F'">0 F</div>
-<p class="text-on-surface-variant mt-2" th:if="${prochaineEcheance != null}" th:text="'Echeance la plus proche : ' + ${#temporals.format(prochaineEcheance, 'dd MMMM yyyy')}">Echeance</p>
-<p class="text-on-surface-variant mt-2" th:if="${prochaineEcheance == null}">Aucune echeance connue pour le moment.</p>
+<p class="text-on-surface-variant mt-2" th:if="${prochaineEcheance != null}" th:text="'Échéance la plus proche : ' + ${#temporals.format(prochaineEcheance, 'dd MMMM yyyy')}">Échéance</p>
+<p class="text-on-surface-variant mt-2" th:if="${prochaineEcheance == null}">Aucune échéance connue pour le moment.</p>
 </div>
 <div class="mt-6 pt-4 border-t border-outline-variant flex items-center justify-between">
 <span class="text-body-md font-medium" th:classappend="${nbEnRetard > 0} ? 'text-error' : 'text-on-surface-variant'" th:text="${nbEnRetard} + ' facture(s) en retard'">0 facture en retard</span>
-<a class="text-primary font-label-md hover:underline" href="#factures">Voir le detail</a>
+<a class="text-primary font-label-md hover:underline" href="#factures">Voir le détail</a>
 </div>
 </div>
 
@@ -299,14 +299,14 @@ Telecharger Relevé Annuel
       th:text="${p.fraisScolarite != null ? p.fraisScolarite.typeFrais : p.typePaiement} == 'CANTINE' ? 'restaurant' : ((${p.fraisScolarite != null ? p.fraisScolarite.typeFrais : p.typePaiement} == 'TRANSPORT') ? 'directions_bus' : ((${p.fraisScolarite != null ? p.fraisScolarite.typeFrais : p.typePaiement} == 'INSCRIPTION') ? 'app_registration' : ((${p.fraisScolarite != null ? p.fraisScolarite.typeFrais : p.typePaiement} == 'SCOLARITÉ') ? 'school' : 'receipt_long')))">receipt_long</span>
 </div>
 <div>
-<p class="font-label-md text-on-surface" th:text="(${p.fraisScolarite != null ? p.fraisScolarite.designation : p.typePaiement}) + ' - ' + (${p.eleve != null ? p.eleve.prenom : '?'})">Designation</p>
+<p class="font-label-md text-on-surface" th:text="(${p.fraisScolarite != null ? p.fraisScolarite.designation : p.typePaiement}) + ' - ' + (${p.eleve != null ? p.eleve.prenom : '?'})">Désignation</p>
 <p class="text-xs text-on-surface-variant" th:text="${#temporals.format(p.datePaiement, 'dd MMM yyyy')} + ' - ' + ${p.modePaiement}">Date</p>
 </div>
 </div>
 <span class="font-label-md text-primary" th:text="${#numbers.formatDecimal(p.montantVerse, 0, 'COMMA', 0, 'POINT')} + ' F'">0 F</span>
 </div>
 </div>
-<p class="text-on-surface-variant" th:if="${derniersPaiements.isEmpty()}">Aucun paiement enregistre pour le moment.</p>
+<p class="text-on-surface-variant" th:if="${derniersPaiements.isEmpty()}">Aucun paiement enregistré pour le moment.</p>
 </div>
 </div>
 
@@ -315,7 +315,7 @@ Telecharger Relevé Annuel
 <h3 class="font-headline-sm text-headline-sm text-on-surface">Factures &amp; Frais</h3>
 <div class="flex gap-2">
 <select class="text-label-sm border border-outline-variant rounded px-2 py-1 bg-surface-container-lowest text-on-surface-variant" id="filtre-categorie">
-<option value="">Toutes les categories</option>
+<option value="">Toutes les catégories</option>
 <option th:each="cat : ${categories}" th:text="${cat}" th:value="${cat}"></option>
 </select>
 </div>
@@ -324,9 +324,9 @@ Telecharger Relevé Annuel
 <table class="w-full text-left border-collapse">
 <thead class="bg-surface-container text-on-surface-variant font-label-sm uppercase tracking-wider">
 <tr>
-<th class="px-lg py-3 font-semibold">Designation</th>
+<th class="px-lg py-3 font-semibold">Désignation</th>
 <th class="px-lg py-3 font-semibold">Montant</th>
-<th class="px-lg py-3 font-semibold">Date d'echeance</th>
+<th class="px-lg py-3 font-semibold">Date d'échéance</th>
 <th class="px-lg py-3 font-semibold">Statut</th>
 <th class="px-lg py-3 font-semibold text-right">Actions</th>
 </tr>
@@ -338,7 +338,7 @@ Telecharger Relevé Annuel
 <tr class="hover:bg-surface-container-low transition-colors ligne-facture" th:data-categorie="${l.categorie}" th:each="l : ${lignes}">
 <td class="px-lg py-4">
 <div class="flex flex-col">
-<span class="font-label-md text-on-surface" th:text="${l.designation}">Designation</span>
+<span class="font-label-md text-on-surface" th:text="${l.designation}">Désignation</span>
 <span class="text-xs text-on-surface-variant" th:text="${l.enfant.prenom} + ' ' + ${l.enfant.nom} + (${l.enfant.classe != null} ? ' (' + ${l.enfant.classe.niveau} + ')' : '')">Enfant</span>
 </div>
 </td>
@@ -385,7 +385,7 @@ Telecharger Relevé Annuel
 </div>
 <div>
 <h4 class="font-label-md text-on-surface">Besoin d'assistance ?</h4>
-<p class="text-body-md text-on-surface-variant">Contactez l'administration pour un echeancier.</p>
+<p class="text-body-md text-on-surface-variant">Contactez l'administration pour un échéancier.</p>
 </div>
 <a class="ml-auto bg-surface-container-lowest border border-outline text-on-surface-variant px-4 py-1.5 rounded text-xs font-label-md hover:bg-surface-container-high transition-colors"
    th:if="${adminEmail != null}" th:href="@{/portail-parent/messages(avec=${adminEmail})}">Message</a>

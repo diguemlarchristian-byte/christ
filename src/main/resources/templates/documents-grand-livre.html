@@ -84,7 +84,7 @@
   <span class="material-symbols-outlined text-on-surface-variant text-[40px]">menu_book</span>
   <p class="text-body-md mt-sm">Aucune ecriture sur cette période.</p>
   <p class="text-label-sm text-on-surface-variant mt-1">
-    Le grand livre se remplit a partir des depenses et des encaissements enregistres.
+    Le grand livre se remplit a partir des dépenses et des encaissements enregistrés.
   </p>
 </div>
 
@@ -113,10 +113,10 @@
         <thead>
           <tr class="border-b border-outline-variant">
             <th class="text-left p-sm text-label-sm text-on-surface-variant">Date</th>
-            <th class="text-left p-sm text-label-sm text-on-surface-variant">Libelle</th>
+            <th class="text-left p-sm text-label-sm text-on-surface-variant">Libellé</th>
             <th class="text-left p-sm text-label-sm text-on-surface-variant">Tiers</th>
             <th class="text-right p-sm text-label-sm text-on-surface-variant">Debit</th>
-            <th class="text-right p-sm text-label-sm text-on-surface-variant">Credit</th>
+            <th class="text-right p-sm text-label-sm text-on-surface-variant">Crédit</th>
             <th class="text-right p-sm text-label-sm text-on-surface-variant">Solde</th>
             <th class="text-center p-sm text-label-sm text-on-surface-variant no-print">Piece</th>
           </tr>
@@ -124,7 +124,7 @@
         <tbody>
           <tr class="border-b border-outline-variant/40" th:each="e : ${c.ecritures}">
             <td class="p-sm montant text-left" th:text="${e.date != null} ? ${#temporals.format(e.date, 'dd/MM/yyyy')} : '—'">01/01/2026</td>
-            <td class="p-sm" th:text="${e.libelle}">Libelle</td>
+            <td class="p-sm" th:text="${e.libelle}">Libellé</td>
             <td class="p-sm text-on-surface-variant" th:text="${e.tiers != null} ? ${e.tiers} : '—'">Tiers</td>
             <td class="p-sm montant" th:text="${e.debit} > 0 ? ${#numbers.formatDecimal(e.debit, 0, 'WHITESPACE', 0, 'POINT')} : '—'">0</td>
             <td class="p-sm montant" th:text="${e.credit} > 0 ? ${#numbers.formatDecimal(e.credit, 0, 'WHITESPACE', 0, 'POINT')} : '—'">0</td>
@@ -153,7 +153,7 @@
 
 <p class="text-label-sm text-on-surface-variant mt-md max-w-3xl">
   Chaque encaissement de scolarité figure au compte <span class="font-medium">70110 Scolarité</span>,
-  avec son numéro de recu et le nom de l'élève. Les depenses portent le poste choisi a la saisie.
+  avec son numéro de reçu et le nom de l'élève. Les dépenses portent le poste choisi a la saisie.
 </p>
 
 </main>

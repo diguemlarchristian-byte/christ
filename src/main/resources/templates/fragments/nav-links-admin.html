@@ -23,7 +23,7 @@
 <span class="font-label-md text-label-md">Tableau de bord</span>
 </a>
 
-<p class="px-lg pt-md pb-xs font-label-sm text-label-sm uppercase tracking-widest text-on-tertiary-container/60">Pedagogie</p>
+<p class="px-lg pt-md pb-xs font-label-sm text-label-sm uppercase tracking-widest text-on-tertiary-container/60">Pédagogie</p>
 <a th:class="'flex items-center px-lg py-md gap-md cursor-pointer active:scale-95 transition-all duration-200 ' + (${activePage == 'gestion-academique'} ? 'text-on-primary-fixed border-l-4 border-primary-fixed bg-tertiary-container dark:bg-tertiary' : 'text-on-tertiary-container hover:text-on-tertiary hover:bg-tertiary-container/50')" th:if="${estUniversite != true and peutFaire.contains('ACADEMIQUE')}" href="/gestion-academique">
 <span class="material-symbols-outlined">school</span>
 <span class="font-label-md text-label-md">Gestion Académique</span>
@@ -43,7 +43,7 @@
      scolaire, et il lui faut donc sa propre entree. -->
 <a th:class="'flex items-center px-lg py-md gap-md cursor-pointer active:scale-95 transition-all duration-200 ' + (${activePage == 'releve-notes'} ? 'text-on-primary-fixed border-l-4 border-primary-fixed bg-tertiary-container dark:bg-tertiary' : 'text-on-tertiary-container hover:text-on-tertiary hover:bg-tertiary-container/50')" th:if="${estUniversite == true and peutFaire.contains('UNIV_RELEVE')}" href="/releve-notes">
 <span class="material-symbols-outlined">workspace_premium</span>
-<span class="font-label-md text-label-md">Releves de notes</span>
+<span class="font-label-md text-label-md">Relevés de notes</span>
 </a>
 <a th:class="'flex items-center px-lg py-md gap-md cursor-pointer active:scale-95 transition-all duration-200 ' + (${activePage == 'direction-suivi'} ? 'text-on-primary-fixed border-l-4 border-primary-fixed bg-tertiary-container dark:bg-tertiary' : 'text-on-tertiary-container hover:text-on-tertiary hover:bg-tertiary-container/50')" th:if="${peutFaire.contains('DIRECTION')}" href="/direction/suivi">
 <span class="material-symbols-outlined">fact_check</span>

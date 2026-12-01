@@ -106,9 +106,9 @@ Exporter
 <span class="material-symbols-outlined text-[16px]">tune</span> Parametrage
 </button>
 </div>
-<p class="no-print text-label-sm text-secondary mt-xs" id="fin-tab-aide">Enregistrez ici les paiements des élèves et les depenses du jour.</p>
+<p class="no-print text-label-sm text-secondary mt-xs" id="fin-tab-aide">Enregistrez ici les paiements des élèves et les dépenses du jour.</p>
 <div class="p-lg rounded-lg bg-surface-container-low text-on-surface-variant font-body-md text-body-md" th:if="${!peutFinance}">
-Aucun module financier ne vous a ete confie pour l'instant. Contactez votre administrateur (Paramètres &gt; Roles &gt; Acces aux interfaces).
+Aucun module financier ne vous a ete confie pour l'instant. Contactez votre administrateur (Paramètres &gt; Roles &gt; Accès aux interfaces).
 </div>
 
 <!-- ================= ONGLET JOURNAL DE CAISSE ================= -->
@@ -229,7 +229,7 @@ Le reste a encaisser est estime sur les revenus prevus au budget de l'année.
 
 <form class="grid grid-cols-2 md:grid-cols-6 gap-sm items-end hidden" enctype="multipart/form-data" id="form-saisie-sortie" method="post" th:action="@{/finances/depenses}">
 <div class="flex flex-col gap-xs col-span-2">
-<label class="text-label-sm text-secondary">Designation</label>
+<label class="text-label-sm text-secondary">Désignation</label>
 <input class="rounded-lg border-outline-variant px-sm py-2 text-body-md" name="designation" placeholder="Ex: Facture d'electricite" required="required" type="text"/>
 </div>
 <div class="flex flex-col gap-xs">
@@ -489,7 +489,7 @@ Rapport detaille
 <div class="flex-1 min-w-[150px]">
 <label class="block text-label-sm text-outline mb-xs">Catégorie</label>
 <select class="w-full bg-surface-container-low border border-outline-variant rounded-lg text-body-md px-sm py-xs" name="categorieComptableId">
-<option value="">Toutes les categories</option>
+<option value="">Toutes les catégories</option>
 <option th:each="c : ${categoriesCharges}" th:selected="${categorieComptableFiltre == (c.id + '')}" th:text="${c.code} + ' — ' + ${c.libelle}" th:value="${c.id}"></option>
 </select>
 </div>
@@ -539,7 +539,7 @@ Rapport detaille
 </td>
 </tr>
 <tr th:if="${depenses.isEmpty()}">
-<td class="p-lg text-center text-secondary" colspan="5">Aucune depense pour cette période.</td>
+<td class="p-lg text-center text-secondary" colspan="5">Aucune dépense pour cette période.</td>
 </tr>
 </tbody>
 </table>
@@ -549,7 +549,7 @@ Rapport detaille
 <div class="space-y-lg">
 <div class="bg-surface-container-lowest p-lg rounded-xl border border-outline-variant">
 <h4 class="font-label-md text-label-md text-on-surface mb-lg">Dépenses par Catégorie</h4>
-<p class="text-body-md text-secondary text-center mb-lg" th:if="${repartitionDepenses.isEmpty()}">Aucune depense ce mois-ci.</p>
+<p class="text-body-md text-secondary text-center mb-lg" th:if="${repartitionDepenses.isEmpty()}">Aucune dépense ce mois-ci.</p>
 <div class="relative w-40 h-40 mx-auto mb-lg" th:if="${!repartitionDepenses.isEmpty()}">
 <svg class="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
 <circle cx="18" cy="18" fill="transparent" r="15.915" stroke="#e2e8f0" stroke-width="4"></circle>
@@ -574,7 +574,7 @@ Rapport detaille
 <p class="text-label-sm text-primary-fixed-dim uppercase tracking-widest mb-xs">Établissement</p>
 <h4 class="font-headline-sm text-headline-sm mb-md" th:text="${etablissement.nom}">Établissement</h4>
 <div class="bg-on-primary/10 rounded-lg p-md border border-on-primary/20" th:if="${plusGrosseDepense != null}">
-<p class="text-label-sm text-primary-fixed-dim">Plus grosse depense ce mois-ci</p>
+<p class="text-label-sm text-primary-fixed-dim">Plus grosse dépense ce mois-ci</p>
 <p class="font-bold" th:text="${plusGrosseDepense.designation} + ' — ' + ${#numbers.formatDecimal(plusGrosseDepense.montant, 0, 'COMMA', 0, 'POINT')} + ' F'">—</p>
 </div>
 </div>
@@ -606,7 +606,7 @@ Rapport detaille
 <form class="grid grid-cols-2 md:grid-cols-6 gap-sm p-lg border-b border-outline-variant bg-surface-container-low items-end" method="post" th:action="@{/finances/budget}">
 <input name="anneeScolaire" th:value="${annee}" type="hidden"/>
 <div class="flex flex-col gap-xs col-span-2">
-<label class="text-label-sm text-secondary">Designation</label>
+<label class="text-label-sm text-secondary">Désignation</label>
 <input class="rounded-lg border-outline-variant px-sm py-2 text-body-md" name="designation" required="required" type="text"/>
 </div>
 <div class="flex flex-col gap-xs col-span-2">
@@ -640,7 +640,7 @@ Rapport detaille
 <table class="w-full text-left border-collapse">
 <thead class="bg-surface-container-low">
 <tr>
-<th class="px-lg py-md font-label-sm text-secondary uppercase tracking-wider">Designation</th>
+<th class="px-lg py-md font-label-sm text-secondary uppercase tracking-wider">Désignation</th>
 <th class="px-lg py-md font-label-sm text-secondary uppercase tracking-wider">Catégorie</th>
 <th class="px-lg py-md font-label-sm text-secondary uppercase tracking-wider text-right">Prevu</th>
 <th class="px-lg py-md font-label-sm text-secondary uppercase tracking-wider text-right">Reel</th>
@@ -717,7 +717,7 @@ Rapport detaille
 </div>
 <button class="px-md py-2 bg-primary text-on-primary rounded-lg font-label-md" type="submit">Enregistrer le comptage</button>
 </form>
-<p class="text-label-sm text-secondary mb-lg">Le solde theorique est calcule automatiquement a partir de toutes les entrees et sorties enregistrees. "Nouveau comptage" sert a comparer ce calcul avec l'argent reellement compte en caisse : entrez le montant compte physiquement, l'ecart eventuel s'affiche dans le tableau ci-dessous pour reperer rapidement une erreur de saisie ou une perte.</p>
+<p class="text-label-sm text-secondary mb-lg">Le solde theorique est calcule automatiquement a partir de toutes les entrees et sorties enregistrées. "Nouveau comptage" sert a comparer ce calcul avec l'argent reellement compte en caisse : entrez le montant compte physiquement, l'ecart eventuel s'affiche dans le tableau ci-dessous pour reperer rapidement une erreur de saisie ou une perte.</p>
 <div class="overflow-x-auto">
 <table class="w-full text-left border-collapse">
 <thead class="bg-surface-container-low">
@@ -738,7 +738,7 @@ Rapport detaille
 <td class="px-md py-sm text-secondary" th:text="${c.note}"></td>
 </tr>
 <tr th:if="${comptagesCaisse.isEmpty()}">
-<td class="px-md py-8 text-center text-secondary" colspan="5">Aucun comptage enregistre.</td>
+<td class="px-md py-8 text-center text-secondary" colspan="5">Aucun comptage enregistré.</td>
 </tr>
 </tbody>
 </table>
@@ -823,7 +823,7 @@ Rapport detaille
 <div class="grid grid-cols-1 lg:grid-cols-2 gap-lg">
 <div>
 <h5 class="font-label-md text-label-md text-on-surface mb-md">Répartition des charges par poste</h5>
-<p class="text-body-md text-secondary text-center" th:if="${repartitionChargesAnnee.isEmpty()}">Aucune charge enregistree cette année.</p>
+<p class="text-body-md text-secondary text-center" th:if="${repartitionChargesAnnee.isEmpty()}">Aucune charge enregistrée cette année.</p>
 <div class="relative w-40 h-40 mx-auto mb-md" th:if="${!repartitionChargesAnnee.isEmpty()}">
 <svg class="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
 <circle cx="18" cy="18" fill="transparent" r="15.915" stroke="#e2e8f0" stroke-width="4"></circle>
@@ -877,7 +877,7 @@ Rapport detaille
 <thead>
 <tr class="text-label-sm text-on-surface-variant uppercase border-b border-outline-variant">
 <th class="py-2 pr-md">Code</th>
-<th class="py-2 pr-md">Libelle</th>
+<th class="py-2 pr-md">Libellé</th>
 <th class="py-2 pr-md">Sens</th>
 <th class="py-2 pr-md text-right">Montant</th>
 </tr>
@@ -909,9 +909,9 @@ Rapport detaille
 </div>
 </div>
 <p class="text-body-md text-secondary mb-lg" th:if="${econDebut != null and econFin != null}" th:text="'Période du ' + ${#temporals.format(econDebut, 'dd/MM/yyyy')} + ' au ' + ${#temporals.format(econFin, 'dd/MM/yyyy')}">Période</p>
-<p class="text-body-md text-secondary mb-lg" th:if="${econDebut == null or econFin == null}">Dates du trimestre non configurees dans les parametres.</p>
+<p class="text-body-md text-secondary mb-lg" th:if="${econDebut == null or econFin == null}">Dates du trimestre non configurees dans les paramètres.</p>
 
-<h5 class="font-label-md text-label-md text-primary uppercase mb-md" th:if="${econDebut != null}">I. Détails des depenses engagees</h5>
+<h5 class="font-label-md text-label-md text-primary uppercase mb-md" th:if="${econDebut != null}">I. Détails des dépenses engagees</h5>
 <div class="space-y-lg" th:if="${econDebut != null}">
 <div th:each="section : ${econSectionsGroupes}">
 <h6 class="font-label-md text-label-md text-on-surface mb-sm" th:text="${section.libelle}">Groupe</h6>
@@ -919,7 +919,7 @@ Rapport detaille
 <table class="w-full text-left border-collapse text-sm">
 <thead class="bg-surface-container-low">
 <tr>
-<th class="p-sm font-label-sm text-label-sm text-outline uppercase">Libelle</th>
+<th class="p-sm font-label-sm text-label-sm text-outline uppercase">Libellé</th>
 <th class="p-sm font-label-sm text-label-sm text-outline uppercase text-right">Quantite</th>
 <th class="p-sm font-label-sm text-label-sm text-outline uppercase text-right">Prix unitaire</th>
 <th class="p-sm font-label-sm text-label-sm text-outline uppercase text-right">Montant</th>
@@ -933,7 +933,7 @@ Rapport detaille
 <td class="p-sm text-right font-semibold" th:text="${#numbers.formatDecimal(d.montant, 0, 'COMMA', 0, 'POINT')}"></td>
 </tr>
 <tr th:if="${section.lignes.isEmpty()}">
-<td class="p-sm text-center text-secondary" colspan="4">Aucune depense sur cette période.</td>
+<td class="p-sm text-center text-secondary" colspan="4">Aucune dépense sur cette période.</td>
 </tr>
 <tr class="bg-surface-container-low font-bold">
 <td class="p-sm" colspan="3">TOTAL</td>
@@ -951,7 +951,7 @@ Rapport detaille
 <p class="font-headline-sm text-headline-sm text-green-700" th:text="${#numbers.formatDecimal(econTotalEntrees, 0, 'COMMA', 0, 'POINT')} + ' F'">0</p>
 </div>
 <div>
-<p class="text-label-sm text-secondary uppercase">Total des depenses engagees</p>
+<p class="text-label-sm text-secondary uppercase">Total des dépenses engagees</p>
 <p class="font-headline-sm text-headline-sm text-error" th:text="${#numbers.formatDecimal(econTotalDepenses, 0, 'COMMA', 0, 'POINT')} + ' F'">0</p>
 </div>
 <div>
@@ -969,7 +969,7 @@ Rapport detaille
 <thead class="bg-surface-container-low">
 <tr>
 <th class="p-sm font-label-sm text-label-sm text-outline uppercase">Date</th>
-<th class="p-sm font-label-sm text-label-sm text-outline uppercase">Libelle</th>
+<th class="p-sm font-label-sm text-label-sm text-outline uppercase">Libellé</th>
 <th class="p-sm font-label-sm text-label-sm text-outline uppercase">Détail</th>
 <th class="p-sm font-label-sm text-label-sm text-outline uppercase text-right">Entree</th>
 <th class="p-sm font-label-sm text-label-sm text-outline uppercase text-right">Sortie</th>
@@ -1013,7 +1013,7 @@ La classification des postes comptables (utilisee pour ce rapport trimestriel) s
 
 <div>
 <h3 class="font-headline-sm text-on-surface">Vue d'ensemble visuelle</h3>
-<p class="text-body-md text-secondary" th:text="'Année scolaire ' + ${annee} + ' — courbe de tresorerie, entrees/sorties et repartition des depenses, visibles en un instant.'">Vue d'ensemble</p>
+<p class="text-body-md text-secondary" th:text="'Année scolaire ' + ${annee} + ' — courbe de tresorerie, entrees/sorties et répartition des dépenses, visibles en un instant.'">Vue d'ensemble</p>
 </div>
 
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-lg">
@@ -1073,8 +1073,8 @@ La classification des postes comptables (utilisee pour ce rapport trimestriel) s
 
 <!-- Secteur : repartition des depenses -->
 <div class="bg-white border border-outline-variant rounded-xl shadow-sm p-lg">
-<h4 class="font-headline-sm text-on-surface mb-md">Secteur — Répartition des depenses par catégorie</h4>
-<p class="text-body-md text-secondary text-center" th:if="${repartitionChargesAnnee.isEmpty()}">Aucune charge enregistree cette année.</p>
+<h4 class="font-headline-sm text-on-surface mb-md">Secteur — Répartition des dépenses par catégorie</h4>
+<p class="text-body-md text-secondary text-center" th:if="${repartitionChargesAnnee.isEmpty()}">Aucune charge enregistrée cette année.</p>
 <div class="relative w-40 h-40 mx-auto mb-md" th:if="${!repartitionChargesAnnee.isEmpty()}">
 <svg class="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
 <circle cx="18" cy="18" fill="transparent" r="15.915" stroke="#e2e8f0" stroke-width="4"></circle>
@@ -1109,7 +1109,7 @@ La classification des postes comptables (utilisee pour ce rapport trimestriel) s
 <div class="h-full rounded-full" th:classappend="${tauxBudgetUtiliseDep <= 100} ? 'bg-primary' : 'bg-error'" th:style="'width:' + (${tauxBudgetUtiliseDep <= 100 ? tauxBudgetUtiliseDep : 100}) + '%'"></div>
 </div>
 </div>
-<p class="text-label-sm text-secondary" th:text="${tauxBudgetUtiliseDep} + '% du budget annuel deja depense. Budget restant : ' + ${#numbers.formatDecimal(budgetRestant, 0, 'COMMA', 0, 'POINT')} + ' F.'"></p>
+<p class="text-label-sm text-secondary" th:text="${tauxBudgetUtiliseDep} + '% du budget annuel déjà dépense. Budget restant : ' + ${#numbers.formatDecimal(budgetRestant, 0, 'COMMA', 0, 'POINT')} + ' F.'"></p>
 </div>
 </div>
 
@@ -1120,7 +1120,7 @@ La classification des postes comptables (utilisee pour ce rapport trimestriel) s
 
 <div>
 <h3 class="font-headline-sm text-on-surface">Parametrage de la tresorerie</h3>
-<p class="text-body-md text-secondary">Ces reglages s'appliquent a l'ensemble du module Finances — inutile de demander a l'administrateur pour ces actions courantes.</p>
+<p class="text-body-md text-secondary">Ces réglages s'appliquent a l'ensemble du module Finances — inutile de demander a l'administrateur pour ces actions courantes.</p>
 </div>
 
 <!-- Solde initial de caisse -->
@@ -1141,7 +1141,7 @@ La classification des postes comptables (utilisee pour ce rapport trimestriel) s
 <!-- Plan comptable : creation/modification/desactivation libres, import CSV, modele SYSCOHADA -->
 <div class="bg-white border border-outline-variant rounded-xl shadow-sm p-lg" th:if="${peutFaire.contains('FIN_BUDGET')}">
 <h4 class="font-headline-sm text-on-surface mb-xs">Plan comptable (postes de charges/produits)</h4>
-<p class="text-label-sm text-secondary mb-md">Codifiez vos postes comptables selon les besoins reels de l'établissement — creation libre, import depuis un fichier deja fourni par votre expert-comptable, ou modele SYSCOHADA simplifie pour demarrer avec des codes officiels. Desactiver un poste le retire des listes de saisie sans toucher aux depenses/budgets deja enregistres.</p>
+<p class="text-label-sm text-secondary mb-md">Codifiez vos postes comptables selon les besoins reels de l'établissement — creation libre, import depuis un fichier déjà fourni par votre expert-comptable, ou modèle SYSCOHADA simplifie pour demarrer avec des codes officiels. Desactiver un poste le retire des listes de saisie sans toucher aux dépenses/budgets déjà enregistrés.</p>
 
 <!-- Formulaire ajout / modification (reutilise pour les deux, via JS) -->
 <form class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-sm items-end mb-md p-md bg-surface-container-low rounded-lg" id="form-categorie" method="post" th:action="@{/finances/categories}">
@@ -1151,13 +1151,13 @@ La classification des postes comptables (utilisee pour ce rapport trimestriel) s
 <input class="rounded-lg border-outline-variant px-sm py-2 text-body-md" id="categorie-code" name="code" placeholder="Ex: 6055" required="required" type="text"/>
 </div>
 <div class="flex flex-col gap-xs lg:col-span-2">
-<label class="text-label-sm text-secondary">Libelle</label>
+<label class="text-label-sm text-secondary">Libellé</label>
 <input class="rounded-lg border-outline-variant px-sm py-2 text-body-md" id="categorie-libelle" name="libelle" placeholder="Ex: Fournitures d'entretien" required="required" type="text"/>
 </div>
 <div class="flex flex-col gap-xs">
 <label class="text-label-sm text-secondary">Sens</label>
 <select class="rounded-lg border-outline-variant px-sm py-2 text-body-md" id="categorie-sens" name="sens">
-<option value="CHARGE">Charge (depense)</option>
+<option value="CHARGE">Charge (dépense)</option>
 <option value="PRODUIT">Produit (recette)</option>
 </select>
 </div>
@@ -1181,7 +1181,7 @@ La classification des postes comptables (utilisee pour ce rapport trimestriel) s
 <thead class="bg-surface-container-low sticky top-0">
 <tr>
 <th class="p-sm font-label-sm text-label-sm text-outline uppercase">Code</th>
-<th class="p-sm font-label-sm text-label-sm text-outline uppercase">Libelle</th>
+<th class="p-sm font-label-sm text-label-sm text-outline uppercase">Libellé</th>
 <th class="p-sm font-label-sm text-label-sm text-outline uppercase">Sens</th>
 <th class="p-sm font-label-sm text-label-sm text-outline uppercase">Groupe</th>
 <th class="p-sm font-label-sm text-label-sm text-outline uppercase">Statut</th>
@@ -1219,17 +1219,17 @@ La classification des postes comptables (utilisee pour ce rapport trimestriel) s
 <div class="flex flex-col gap-xs flex-1 min-w-48">
 <label class="text-label-sm text-secondary">Importer un plan comptable (CSV)</label>
 <input class="text-body-md" name="fichier" required="required" type="file" accept=".csv,.txt"/>
-<p class="text-[11px] text-secondary mt-1">Format : code;libelle;sens;groupe (sens/groupe optionnels). Les codes deja existants ne sont jamais ecrases.</p>
+<p class="text-[11px] text-secondary mt-1">Format : code;libellé;sens;groupe (sens/groupe optionnels). Les codes déjà existants ne sont jamais ecrases.</p>
 </div>
 <button class="px-md py-2 border border-primary text-primary rounded-lg font-label-md text-label-sm hover:bg-primary-container/10 transition-colors" type="submit">Importer</button>
 </form>
 <div class="flex flex-col justify-between gap-sm p-md border border-outline-variant rounded-lg">
 <div>
 <p class="font-label-md text-body-md text-on-surface mb-xs">Modèle SYSCOHADA simplifie</p>
-<p class="text-label-sm text-secondary">Ajoute des postes usuels pour un établissement scolaire, avec des codes officiels SYSCOHADA (3-4 chiffres). N'ecrase rien de ce qui existe deja.</p>
+<p class="text-label-sm text-secondary">Ajoute des postes usuels pour un établissement scolaire, avec des codes officiels SYSCOHADA (3-4 chiffres). N'ecrase rien de ce qui existe déjà.</p>
 </div>
 <form method="post" th:action="@{/finances/categories/modele-syscohada}">
-<button class="w-full px-md py-2 border border-primary text-primary rounded-lg font-label-md text-label-sm hover:bg-primary-container/10 transition-colors" type="submit">Appliquer le modele SYSCOHADA</button>
+<button class="w-full px-md py-2 border border-primary text-primary rounded-lg font-label-md text-label-sm hover:bg-primary-container/10 transition-colors" type="submit">Appliquer le modèle SYSCOHADA</button>
 </form>
 </div>
 </div>
@@ -1275,7 +1275,7 @@ La classification des postes comptables (utilisee pour ce rapport trimestriel) s
 <!-- Clotures mensuelles : verrouillage comptable independant de la cloture d'annee scolaire -->
 <div class="bg-white border border-outline-variant rounded-xl shadow-sm p-lg" th:if="${peutFaire.contains('FIN_BUDGET')}">
 <h4 class="font-headline-sm text-on-surface mb-xs">Clotures mensuelles</h4>
-<p class="text-label-sm text-secondary mb-md">Un mois cloture verrouille toutes les depenses datees dans ce mois (creation, modification, suppression) — evite qu'une ecriture deja verifiee soit modifiee apres coup.</p>
+<p class="text-label-sm text-secondary mb-md">Un mois clôture verrouille toutes les dépenses datees dans ce mois (creation, modification, suppression) — evite qu'une ecriture déjà verifiee soit modifiee apres coup.</p>
 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-md">
 <div class="border border-outline-variant rounded-lg p-md flex items-center justify-between gap-md" th:each="m : ${moisComptables}">
 <div>

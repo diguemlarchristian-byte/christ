@@ -57,7 +57,7 @@
 
 <div th:if="${param.uploaded}" class="mb-lg p-md rounded-lg bg-secondary-container text-on-secondary-container font-body-md text-body-md">Document televerse avec succes.</div>
 <div th:if="${param.error}" class="mb-lg p-md rounded-lg bg-error-container text-on-error-container font-body-md text-body-md">Erreur lors du televersement du document.</div>
-<div th:if="${param.erreurSalaire != null and param.erreurSalaire[0] == 'doublon'}" class="mb-lg p-md rounded-lg bg-error-container text-on-error-container font-body-md text-body-md">Un bulletin de paie existe deja pour ce mois et cet employe. Supprimez-le d'abord (s'il n'est pas encore paye) avant d'en creer un nouveau.</div>
+<div th:if="${param.erreurSalaire != null and param.erreurSalaire[0] == 'doublon'}" class="mb-lg p-md rounded-lg bg-error-container text-on-error-container font-body-md text-body-md">Un bulletin de paie existe déjà pour ce mois et cet employe. Supprimez-le d'abord (s'il n'est pas encore paye) avant d'en créer un nouveau.</div>
 <div th:if="${successMsg}" class="mb-lg p-md rounded-lg bg-secondary-container text-on-secondary-container font-body-md text-body-md" th:text="${successMsg}"></div>
 <div th:if="${erreurMsg}" class="mb-lg p-md rounded-lg bg-error-container text-on-error-container font-body-md text-body-md" th:text="${erreurMsg}"></div>
 
@@ -66,7 +66,7 @@
 <div class="lg:col-span-1 space-y-lg">
 <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg text-center">
 <div class="w-24 h-24 mx-auto rounded-full bg-primary-fixed flex items-center justify-center text-primary font-bold text-headline-lg mb-md" th:text="${#strings.isEmpty(personnel.prenom) ? '' : #strings.substring(personnel.prenom,0,1)} + ${#strings.isEmpty(personnel.nom) ? '' : #strings.substring(personnel.nom,0,1)}">--</div>
-<h2 class="font-headline-md text-headline-md text-on-surface" th:text="${personnel.prenom} + ' ' + ${personnel.nom}">Nom Prenom</h2>
+<h2 class="font-headline-md text-headline-md text-on-surface" th:text="${personnel.prenom} + ' ' + ${personnel.nom}">Nom Prénom</h2>
 <span class="inline-block mt-xs bg-secondary-container text-on-secondary-container px-sm py-1 rounded font-label-sm text-label-sm" th:text="${personnel.fonction}">Fonction</span>
 <div class="mt-md flex items-center justify-center gap-xs font-label-sm text-label-sm">
 <span class="w-2 h-2 rounded-full" th:classappend="${personnel.statut == 'ACTIF'} ? 'bg-green-500' : 'bg-outline'"></span>
@@ -208,7 +208,7 @@
 </div>
 </div>
 </div>
-<p class="text-center text-on-surface-variant font-body-md text-body-md py-md" th:if="${#lists.isEmpty(contrats)}">Aucun contrat enregistre pour le moment.</p>
+<p class="text-center text-on-surface-variant font-body-md text-body-md py-md" th:if="${#lists.isEmpty(contrats)}">Aucun contrat enregistré pour le moment.</p>
 </div>
 
 <!-- Conges -->
@@ -272,7 +272,7 @@
 </div>
 </div>
 </div>
-<p class="text-center text-on-surface-variant font-body-md text-body-md py-md" th:if="${#lists.isEmpty(conges)}">Aucune demande de conge enregistree pour le moment.</p>
+<p class="text-center text-on-surface-variant font-body-md text-body-md py-md" th:if="${#lists.isEmpty(conges)}">Aucune demande de conge enregistrée pour le moment.</p>
 </div>
 
 <!-- Salaires -->
@@ -305,7 +305,7 @@
 </div>
 </div>
 </div>
-<p class="text-center text-on-surface-variant font-body-md text-body-md py-md" th:if="${#lists.isEmpty(salaires)}">Aucun salaire enregistre pour le moment.</p>
+<p class="text-center text-on-surface-variant font-body-md text-body-md py-md" th:if="${#lists.isEmpty(salaires)}">Aucun salaire enregistré pour le moment.</p>
 </div>
 
 <!-- Compte de connexion -->
@@ -328,7 +328,7 @@ La fonction "<span th:text="${personnel.fonction}"></span>" ne dispose pas d'esp
 </div>
 
 <div th:if="${roleApplicatif != null and !compteExistant}">
-<p class="font-body-md text-body-md text-on-surface-variant mb-md">Aucun compte de connexion n'a encore ete cree pour ce personnel.</p>
+<p class="font-body-md text-body-md text-on-surface-variant mb-md">Aucun compte de connexion n'a encore ete créé pour ce personnel.</p>
 <form class="flex flex-wrap items-end gap-md" method="post" th:action="@{/personnel/{id}/creer-compte(id=${personnel.id})}">
 <div class="flex flex-col gap-xs">
 <label class="font-label-sm text-label-sm text-on-surface-variant">Email de connexion</label>

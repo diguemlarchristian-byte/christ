@@ -117,7 +117,7 @@
 </div>
 <p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Dépenses Totales</p>
 <h3 class="font-headline-lg text-headline-lg mt-xs" th:text="${#numbers.formatDecimal(totalPeriode, 0, 'COMMA', 0, 'POINT')} + ' F'">0 F</h3>
-<p class="text-body-md text-on-surface-variant mt-sm" th:text="(${variationVsPeriodePrecedente} >= 0 ? '+ ' : '') + ${#numbers.formatDecimal(variationVsPeriodePrecedente, 0, 'COMMA', 0, 'POINT')} + ' F vs période precedente'">vs</p>
+<p class="text-body-md text-on-surface-variant mt-sm" th:text="(${variationVsPeriodePrecedente} >= 0 ? '+ ' : '') + ${#numbers.formatDecimal(variationVsPeriodePrecedente, 0, 'COMMA', 0, 'POINT')} + ' F vs période précédente'">vs</p>
 </div>
 <div class="bg-surface-container-lowest p-xl rounded-xl border border-outline-variant">
 <div class="flex justify-between items-start mb-md">
@@ -140,7 +140,7 @@
 </div>
 <p class="font-label-sm text-label-sm text-on-surface-variant uppercase tracking-widest">Services Publics (Eau/Elec)</p>
 <h3 class="font-headline-lg text-headline-lg mt-xs" th:text="(${variationServicesPublics} >= 0 ? '+ ' : '') + ${#numbers.formatDecimal(variationServicesPublics, 0, 'COMMA', 0, 'POINT')} + ' F'">0 F</h3>
-<p class="text-body-md text-on-surface-variant mt-sm">Variation vs période precedente</p>
+<p class="text-body-md text-on-surface-variant mt-sm">Variation vs période précédente</p>
 </div>
 </div>
 
@@ -158,7 +158,7 @@
 </div>
 </div>
 </div>
-<p class="text-body-md text-on-surface-variant" th:if="${repartition.isEmpty()}">Aucune depense sur cette période.</p>
+<p class="text-body-md text-on-surface-variant" th:if="${repartition.isEmpty()}">Aucune dépense sur cette période.</p>
 </div>
 
 <div class="bg-surface-container-lowest p-xl rounded-xl border border-outline-variant flex flex-col">

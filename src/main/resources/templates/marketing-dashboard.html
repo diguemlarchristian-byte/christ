@@ -75,11 +75,11 @@
 
 <section class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md">
 <h3 class="font-headline-sm text-headline-sm flex items-center gap-sm mb-md"><span class="material-symbols-outlined text-primary text-[18px]">public</span>Activation du site</h3>
-<p class="text-xs text-on-surface-variant mb-md" th:text="'Le site public de ' + ${nomEtablissement} + ' sera accessible a l’adresse /ecole/{adresse}.'">Adresse publique</p>
+<p class="text-xs text-on-surface-variant mb-md" th:text="'Le site public de ' + ${nomEtablissement} + ' sera accessible a l’adresse /école/{adresse}.'">Adresse publique</p>
 <form class="flex flex-col gap-md" method="post" th:action="@{/marketing/activer}">
 <div class="flex flex-col gap-xs">
 <label class="font-label-md text-label-md text-on-surface-variant">Adresse du site (slug)</label>
-<input class="rounded-lg border-outline-variant px-md py-sm font-body-md text-body-md" name="slug" th:value="${site.slug}" placeholder="mon-ecole" required="required" type="text"/>
+<input class="rounded-lg border-outline-variant px-md py-sm font-body-md text-body-md" name="slug" th:value="${site.slug}" placeholder="mon-école" required="required" type="text"/>
 </div>
 <label class="flex items-center gap-sm text-sm">
 <input name="actif" th:checked="${site.actif}" type="checkbox" value="true"/>
@@ -315,11 +315,11 @@ fait attendre des familles pour rien.
 
 <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-lg">
 <h3 class="font-headline-sm text-headline-sm flex items-center gap-sm mb-xs"><span class="material-symbols-outlined text-primary">public</span>Activation du site</h3>
-<p class="text-body-md text-on-surface-variant mb-lg" th:text="'Le site public de ' + ${nomEtablissement} + ' sera accessible a l’adresse /ecole/{adresse} une fois active.'">Adresse publique</p>
+<p class="text-body-md text-on-surface-variant mb-lg" th:text="'Le site public de ' + ${nomEtablissement} + ' sera accessible a l’adresse /école/{adresse} une fois active.'">Adresse publique</p>
 <form class="grid grid-cols-1 md:grid-cols-3 gap-md items-end" method="post" th:action="@{/marketing/activer}">
 <div class="flex flex-col gap-xs md:col-span-2">
 <label class="font-label-md text-label-md text-on-surface-variant">Adresse du site (slug)</label>
-<input class="rounded-lg border-outline-variant px-md py-sm font-body-md text-body-md" name="slug" th:value="${site.slug}" placeholder="mon-ecole" required="required" type="text"/>
+<input class="rounded-lg border-outline-variant px-md py-sm font-body-md text-body-md" name="slug" th:value="${site.slug}" placeholder="mon-école" required="required" type="text"/>
 </div>
 <label class="flex items-center gap-sm text-body-md h-fit">
 <input name="actif" th:checked="${site.actif}" type="checkbox" value="true"/>

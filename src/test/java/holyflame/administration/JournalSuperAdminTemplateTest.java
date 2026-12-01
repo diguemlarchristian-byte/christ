@@ -102,7 +102,7 @@ class JournalSuperAdminTemplateTest {
     void unJournalVideLeDitPlutotQueDAfficherUnTableauNu() {
         String html = rendre(List.of(), null);
 
-        assertTrue(html.contains("Aucune action enregistree pour l'instant"),
+        assertTrue(html.contains("Aucune action enregistrée pour l'instant"),
             "un tableau vide sans phrase laisse croire a une panne");
     }
 

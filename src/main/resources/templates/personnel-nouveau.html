@@ -76,7 +76,7 @@
 <div class="flex-1 p-gutter max-w-container-max mx-auto w-full">
 <div class="mb-lg">
 <h2 class="font-headline-lg text-headline-lg text-primary">Ajouter un Nouveau Membre du Personnel</h2>
-<p class="text-on-surface-variant font-body-md text-body-md">Veuillez remplir les informations ci-dessous pour creer le profil du personnel (enseignant, secretaire, tresorier, surveillant...).</p>
+<p class="text-on-surface-variant font-body-md text-body-md">Veuillez remplir les informations ci-dessous pour créer le profil du personnel (enseignant, secretaire, tresorier, surveillant...).</p>
 </div>
 
 <div th:if="${erreur}" class="mb-lg p-md rounded-lg bg-error-container text-on-error-container font-body-md text-body-md" th:text="${erreur}"></div>
@@ -94,7 +94,7 @@
 <input class="rounded-lg border-outline-variant focus:ring-2 focus:ring-primary focus:border-primary px-md py-sm font-body-md text-body-md" name="nom" placeholder="ex: Dupont" required="required" type="text"/>
 </div>
 <div class="flex flex-col gap-xs">
-<label class="font-label-md text-label-md text-on-surface-variant">Prenom</label>
+<label class="font-label-md text-label-md text-on-surface-variant">Prénom</label>
 <input class="rounded-lg border-outline-variant focus:ring-2 focus:ring-primary focus:border-primary px-md py-sm font-body-md text-body-md" name="prenom" placeholder="ex: Jean" required="required" type="text"/>
 </div>
 <div class="flex flex-col gap-xs">
@@ -181,7 +181,7 @@
 <div class="grid grid-cols-1 md:grid-cols-2 gap-md">
 <div class="flex flex-col gap-xs">
 <label class="font-label-md text-label-md text-on-surface-variant">Diplomes / Certifications</label>
-<textarea class="rounded-lg border-outline-variant focus:ring-2 focus:ring-primary focus:border-primary px-md py-sm font-body-md text-body-md" name="diplomes" placeholder="Doctorat en Mathematiques, Master en Pedagogie..." rows="3"></textarea>
+<textarea class="rounded-lg border-outline-variant focus:ring-2 focus:ring-primary focus:border-primary px-md py-sm font-body-md text-body-md" name="diplomes" placeholder="Doctorat en Mathématiques, Master en Pédagogie..." rows="3"></textarea>
 </div>
 <div class="flex flex-col gap-xs">
 <label class="font-label-md text-label-md text-on-surface-variant">Specialisations</label>
@@ -220,7 +220,7 @@
 </button>
 </div>
 <p class="font-label-sm text-label-sm text-on-surface-variant mb-md">
-                Si vous affectez au moins une classe, un compte de connexion enseignant sera automatiquement cree (avec un mot de passe temporaire affiche a la fin). Pour les autres fonctions (secretaire, tresorier, surveillant, directeur), le compte est cree automatiquement des qu'un email est renseigne.
+                Si vous affectez au moins une classe, un compte de connexion enseignant sera automatiquement créé (avec un mot de passe temporaire affiche a la fin). Pour les autres fonctions (secretaire, tresorier, surveillant, directeur), le compte est créé automatiquement des qu'un email est renseigne.
             </p>
 <div class="space-y-sm" id="liste-affectations">
 <div class="row-affectation grid grid-cols-1 md:grid-cols-12 gap-md items-center p-sm border border-surface-container-high rounded-lg bg-surface-container-lowest">

@@ -83,7 +83,7 @@
 <thead class="bg-gray-50 text-gray-500 uppercase text-xs">
 <tr>
 <th class="px-5 py-3">Établissement</th>
-<th class="px-5 py-3">Code d'acces</th>
+<th class="px-5 py-3">Code d'accès</th>
 <th class="px-5 py-3">Admin</th>
 <th class="px-5 py-3">Élèves</th>
 <th class="px-5 py-3">Personnel</th>
@@ -94,7 +94,7 @@
 </thead>
 <tbody class="divide-y divide-gray-100">
 <tr th:if="${etablissements.isEmpty()}">
-<td class="px-5 py-8 text-center text-gray-500" colspan="8">Aucun établissement enregistre.</td>
+<td class="px-5 py-8 text-center text-gray-500" colspan="8">Aucun établissement enregistré.</td>
 </tr>
 <tr th:each="e : ${etablissements}">
 <td class="px-5 py-3 font-medium" th:text="${e.nom}">Nom</td>
@@ -207,7 +207,7 @@
 <input class="w-full p-2 border border-gray-300 rounded-lg" name="adminNom" required="required" type="text"/>
 </div>
 <div>
-<label class="text-xs text-gray-500 block mb-1">Prenom</label>
+<label class="text-xs text-gray-500 block mb-1">Prénom</label>
 <input class="w-full p-2 border border-gray-300 rounded-lg" name="adminPrenom" required="required" type="text"/>
 </div>
 </div>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>EduSystem Pro - Inscription Élève - Etape 3</title>
+<title>EduSystem Pro - Inscription Élève - Étape 3</title>
 <link rel="stylesheet" href="/css/fonts.css">
 <script src="/js/tailwind.js"></script>
 <script id="tailwind-config" th:inline="javascript">
@@ -62,7 +62,7 @@
 <div class="w-full max-w-4xl">
 <div class="mb-lg">
 <h1 class="font-headline-lg text-headline-lg text-primary mb-xs">Parcours Scolaire</h1>
-<p class="font-body-md text-body-md text-secondary">Veuillez renseigner les details relatifs a la scolarité actuelle et passee de l'élève pour finaliser l'affectation.</p>
+<p class="font-body-md text-body-md text-secondary">Veuillez renseigner les détails relatifs a la scolarité actuelle et passee de l'élève pour finaliser l'affectation.</p>
 </div>
 
 <div th:if="${erreur}" class="mb-lg p-md rounded-lg bg-error-container text-on-error-container font-body-md text-body-md" th:text="${erreur}"></div>
@@ -92,7 +92,7 @@ Année Scolaire <span class="text-error">*</span>
 </div>
 
 <div class="space-y-sm">
-<label class="font-label-md text-label-md text-on-surface">Établissement precedent</label>
+<label class="font-label-md text-label-md text-on-surface">Établissement précédent</label>
 <div class="relative">
 <span class="material-symbols-outlined absolute left-3 top-3 text-outline">account_balance</span>
 <input class="w-full h-12 pl-10 pr-md bg-surface-container-low border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary/20 focus:border-primary outline-none font-body-md" name="ecoleProvenance" placeholder="Nom du college ou lycee d'origine" th:value="${donnees.ecoleProvenance}" type="text"/>
@@ -135,7 +135,7 @@ Année Scolaire <span class="text-error">*</span>
 <label class="flex items-center gap-md p-md bg-surface-container-lowest rounded-lg border border-outline-variant hover:border-primary cursor-pointer transition-all">
 <input class="w-5 h-5 rounded text-primary focus:ring-primary border-outline-variant" name="optionsSpecialites" th:checked="${donnees.optionsSpecialites != null and donnees.optionsSpecialites.contains('Mathematiques Expert')}" type="checkbox" value="Mathematiques Expert"/>
 <div class="flex flex-col">
-<span class="font-label-md text-label-md">Mathematiques Expert</span>
+<span class="font-label-md text-label-md">Mathématiques Expert</span>
 <span class="text-[11px] text-secondary">Optionnel - 3h / semaine</span>
 </div>
 </label>

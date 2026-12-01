@@ -123,7 +123,7 @@
 <span class="text-primary font-semibold">Nouveau Programme de Cours</span>
 </nav>
 <h2 class="font-headline-lg text-headline-lg text-primary">Créer un Nouveau Programme</h2>
-<p class="text-body-lg font-body-lg text-on-surface-variant">Definissez les parametres structurels et pedagogiques pour la nouvelle session de cours.</p>
+<p class="text-body-lg font-body-lg text-on-surface-variant">Definissez les paramètres structurels et pédagogiques pour la nouvelle session de cours.</p>
 </div>
 <div class="flex gap-md">
 <a th:href="@{/surveillance}" class="px-lg py-md border border-outline-variant text-secondary font-label-md text-label-md rounded-xl hover:bg-surface-container transition-colors">
@@ -149,7 +149,7 @@ Enregistrer le programme
 <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
 <div class="col-span-2">
 <label class="block text-label-md font-label-md text-on-surface mb-xs">Titre du Cours</label>
-<input class="w-full p-md bg-white border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary focus:border-primary" name="titre" placeholder="Ex: Mathematiques Avancees - Analyse Reelle" required="required" type="text"/>
+<input class="w-full p-md bg-white border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary focus:border-primary" name="titre" placeholder="Ex: Mathématiques Avancees - Analyse Reelle" required="required" type="text"/>
 </div>
 <div>
 <label class="block text-label-md font-label-md text-on-surface mb-xs">Niveau / Classe</label>
@@ -185,7 +185,7 @@ Enregistrer le programme
 <input class="w-full pl-xl pr-md py-md bg-white border border-outline-variant rounded-lg focus:ring-2 focus:ring-primary" id="filtre-enseignant" placeholder="Nom du professeur..." type="text"/>
 </div>
 <div class="flex-1 space-y-md overflow-y-auto max-h-48 pr-xs" id="liste-enseignants">
-<p class="text-body-md text-on-surface-variant" th:if="${enseignants.isEmpty()}">Aucun enseignant enregistre.</p>
+<p class="text-body-md text-on-surface-variant" th:if="${enseignants.isEmpty()}">Aucun enseignant enregistré.</p>
 <div class="enseignant-item flex items-center gap-md p-sm rounded-lg hover:bg-surface-container-low border border-transparent hover:border-primary-fixed cursor-pointer transition-all"
      th:attr="data-id=${p.id},data-nom=${p.prenom} + ' ' + ${p.nom}" th:each="p : ${enseignants}">
 <div class="w-10 h-10 bg-secondary-container rounded-full flex items-center justify-center shrink-0">
@@ -289,7 +289,7 @@ Enregistrer le programme
 </div>
 <div>
 <h4 class="text-label-md font-label-md text-primary">Aperçu de la conformite</h4>
-<p class="text-body-md font-body-md text-on-surface-variant">Ce programme sera enregistre en brouillon — vous pourrez le publier depuis la liste des programmes une fois relu.</p>
+<p class="text-body-md font-body-md text-on-surface-variant">Ce programme sera enregistré en brouillon — vous pourrez le publier depuis la liste des programmes une fois relu.</p>
 </div>
 </div>
 

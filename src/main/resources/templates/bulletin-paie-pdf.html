@@ -52,7 +52,7 @@
 
 <table class="identite">
 <tr>
-<td class="cle">Nom et prenom</td>
+<td class="cle">Nom et prénom</td>
 <td th:text="${personnel.nom} + ' ' + ${personnel.prenom}">Nom</td>
 <td class="cle">Matricule</td>
 <td th:text="${personnel.matricule != null and !#strings.isEmpty(personnel.matricule)} ? ${personnel.matricule} : '—'">—</td>
@@ -75,9 +75,9 @@
 
 <div class="section">Gains</div>
 <table class="lignes">
-<tr><th>Libelle</th><th class="m">Base</th><th class="m">Taux</th><th class="m">Montant</th></tr>
+<tr><th>Libellé</th><th class="m">Base</th><th class="m">Taux</th><th class="m">Montant</th></tr>
 <tr th:each="l : ${lignesGains}">
-<td th:text="${l.libelle}">Libelle</td>
+<td th:text="${l.libelle}">Libellé</td>
 <td class="m" th:text="${l.base != null} ? ${#numbers.formatDecimal(l.base, 0, 'WHITESPACE', 0, 'POINT')} : '—'">—</td>
 <td class="m" th:text="${l.taux != null and l.taux > 0} ? ${#numbers.formatDecimal(l.taux, 0, 2)} + ' %' : '—'">—</td>
 <td class="m" th:text="${#numbers.formatDecimal(l.montant, 0, 'WHITESPACE', 0, 'POINT')}">0</td>
@@ -88,12 +88,12 @@
 
 <div class="section">Retenues salariales</div>
 <table class="lignes">
-<tr><th>Libelle</th><th class="m">Base</th><th class="m">Taux</th><th class="m">Montant</th></tr>
+<tr><th>Libellé</th><th class="m">Base</th><th class="m">Taux</th><th class="m">Montant</th></tr>
 <tr th:if="${#lists.isEmpty(lignesRetenues)}">
 <td colspan="4" style="color:#9aa1b4">Aucune retenue sur cette période.</td>
 </tr>
 <tr th:each="l : ${lignesRetenues}">
-<td th:text="${l.libelle}">Libelle</td>
+<td th:text="${l.libelle}">Libellé</td>
 <td class="m" th:text="${l.base != null} ? ${#numbers.formatDecimal(l.base, 0, 'WHITESPACE', 0, 'POINT')} : '—'">—</td>
 <td class="m" th:text="${l.taux != null and l.taux > 0} ? ${#numbers.formatDecimal(l.taux, 0, 2)} + ' %' : '—'">—</td>
 <td class="m" th:text="${#numbers.formatDecimal(l.montant, 0, 'WHITESPACE', 0, 'POINT')}">0</td>
@@ -111,9 +111,9 @@
 
 <div class="section" th:if="${!#lists.isEmpty(lignesCharges)}">Charges patronales (a la charge de l'employeur)</div>
 <table class="lignes" th:if="${!#lists.isEmpty(lignesCharges)}">
-<tr><th>Libelle</th><th class="m">Base</th><th class="m">Taux</th><th class="m">Montant</th></tr>
+<tr><th>Libellé</th><th class="m">Base</th><th class="m">Taux</th><th class="m">Montant</th></tr>
 <tr th:each="l : ${lignesCharges}">
-<td th:text="${l.libelle}">Libelle</td>
+<td th:text="${l.libelle}">Libellé</td>
 <td class="m" th:text="${l.base != null} ? ${#numbers.formatDecimal(l.base, 0, 'WHITESPACE', 0, 'POINT')} : '—'">—</td>
 <td class="m" th:text="${l.taux != null and l.taux > 0} ? ${#numbers.formatDecimal(l.taux, 0, 2)} + ' %' : '—'">—</td>
 <td class="m" th:text="${#numbers.formatDecimal(l.montant, 0, 'WHITESPACE', 0, 'POINT')}">0</td>

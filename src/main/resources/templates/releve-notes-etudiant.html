@@ -66,15 +66,15 @@
 
 <div class="border border-amber-200 bg-amber-50 rounded-lg p-3 mb-5 text-sm text-amber-900"
      th:if="${releve.sansAucuneNote()}">
-Aucune note n'a encore ete saisie pour ce semestre. Les moyennes et les credits
-apparaitront des les premieres evaluations : ce releve ne conclut rien aujourd'hui.
+Aucune note n'a encore ete saisie pour ce semestre. Les moyennes et les crédits
+apparaitront des les premieres evaluations : ce relevé ne conclut rien aujourd'hui.
 </div>
 
 <table class="w-full text-sm border-collapse mb-6" th:if="${!releve.estVide()}">
 <thead>
 <tr class="bg-blue-900 text-white text-xs">
-<th class="px-3 py-2 text-left">Unite d'enseignement</th>
-<th class="px-3 py-2 text-center">Credits</th>
+<th class="px-3 py-2 text-left">Unité d'enseignement</th>
+<th class="px-3 py-2 text-center">Crédits</th>
 <th class="px-3 py-2 text-right">Moyenne</th>
 <th class="px-3 py-2 text-left">Obtention</th>
 <th class="px-3 py-2 text-center">Acquis</th>
@@ -146,7 +146,7 @@ apparaitront des les premieres evaluations : ce releve ne conclut rien aujourd'h
     th:text="${#numbers.formatDecimal(releve.moyenneCategorie('B'), 1, 2)} + ' / 20'">0</td>
 </tr>
 <tr>
-<td class="py-1 text-blue-900">Credits acquis</td>
+<td class="py-1 text-blue-900">Crédits acquis</td>
 <td class="py-1 text-right font-bold" th:text="${releve.creditsAcquis} + ' sur ' + ${releve.creditsPossibles}">0</td>
 </tr>
 <tr th:if="${releve.mention != null}">
@@ -187,7 +187,7 @@ apparaitront des les premieres evaluations : ce releve ne conclut rien aujourd'h
     th:text="${#numbers.formatDecimal(bilan.moyenneAnnuelleCategorie('B'), 1, 2)} + ' / 20'">0</td>
 </tr>
 <tr>
-<td class="py-1 text-gray-700">Credits acquis sur l'année</td>
+<td class="py-1 text-gray-700">Crédits acquis sur l'année</td>
 <td class="py-1 text-right font-bold" th:text="${bilan.creditsAcquis} + ' sur ' + ${bilan.creditsPossibles}">0</td>
 </tr>
 </table>
@@ -197,11 +197,11 @@ apparaitront des les premieres evaluations : ce releve ne conclut rien aujourd'h
 </div>
 
 <div class="text-center text-gray-500 py-8" th:if="${releve.estVide()}">
-Aucune unite d'enseignement n'est declaree pour ce semestre du parcours.
+Aucune unité d'enseignement n'est declaree pour ce semestre du parcours.
 </div>
 
 <p class="text-[10px] text-gray-400 mt-8 pt-3 border-t border-gray-200">
-Une unite est acquise lorsque sa moyenne atteint le seuil de validation. Elle peut etre
+Une unité est acquise lorsque sa moyenne atteint le seuil de validation. Elle peut etre
 compensee par la moyenne du semestre lorsque l'établissement l'autorise, sauf si sa note
 tombe sous la note eliminatoire.
 </p>

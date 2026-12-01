@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>EduSystem Pro - Fiche de controle</title>
+<title>EduSystem Pro - Fiche de contrôle</title>
 <link rel="stylesheet" href="/css/fonts.css">
 <script src="/js/tailwind.js"></script>
 <script id="tailwind-config" th:inline="javascript">
@@ -49,7 +49,7 @@
 <a class="text-secondary hover:text-primary transition-colors flex items-center gap-xs" th:href="@{/coordination}">
 <span class="material-symbols-outlined">arrow_back</span>
 </a>
-<span class="font-headline-sm text-headline-sm font-bold text-primary">Fiche de controle</span>
+<span class="font-headline-sm text-headline-sm font-bold text-primary">Fiche de contrôle</span>
 </div>
 <div class="flex items-center gap-sm">
 <button class="px-md py-sm border border-outline-variant rounded-lg font-label-md flex items-center gap-xs" onclick="window.print()" type="button">
@@ -65,7 +65,7 @@
 <div class="p-md md:p-lg space-y-lg max-w-container-max mx-auto w-full">
 
 <div class="bg-white border border-outline-variant rounded-xl shadow-sm p-lg">
-<h4 class="font-headline-sm text-primary mb-md">Ecole primaire Holy Flame — Fiche individuelle de controle</h4>
+<h4 class="font-headline-sm text-primary mb-md">École primaire Holy Flame — Fiche individuelle de contrôle</h4>
 <div class="grid grid-cols-2 md:grid-cols-5 gap-md text-body-md">
 <div><p class="text-label-sm text-secondary uppercase">Date</p><p class="font-medium" th:text="${#temporals.format(fiche.dateVisite, 'dd MMMM yyyy')}"></p></div>
 <div><p class="text-label-sm text-secondary uppercase">Classe</p><p class="font-medium" th:text="${fiche.classe != null ? fiche.classe.nom : '—'}"></p></div>

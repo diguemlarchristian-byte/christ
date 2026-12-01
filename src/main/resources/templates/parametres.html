@@ -90,7 +90,7 @@
 <div class="mb-lg flex flex-wrap justify-between items-end gap-md">
 <div>
 <h2 class="font-headline-lg text-headline-lg text-primary mb-1">Configuration Globale</h2>
-<p class="text-body-md text-on-surface-variant">Gerez les preferences de votre établissement et les acces administratifs.</p>
+<p class="text-body-md text-on-surface-variant">Gerez les preferences de votre établissement et les accès administratifs.</p>
 </div>
 <div class="flex flex-wrap gap-sm">
 <a class="flex items-center gap-xs px-lg py-sm rounded-lg border border-outline-variant text-secondary hover:bg-surface-container transition-all font-label-md text-label-md" th:href="@{/gestion-academique}">
@@ -122,7 +122,7 @@
 <div class="mb-lg bg-surface-container-lowest border border-outline-variant rounded-xl p-md sm:p-lg" th:if="${checklistFaites < checklistTotal}">
 <div class="flex items-center justify-between mb-md">
 <h4 class="font-headline-sm text-headline-sm text-on-surface">Mise en route de l'établissement</h4>
-<span class="font-label-md text-label-md text-secondary" th:text="${checklistFaites} + ' / ' + ${checklistTotal} + ' etapes'"></span>
+<span class="font-label-md text-label-md text-secondary" th:text="${checklistFaites} + ' / ' + ${checklistTotal} + ' étapes'"></span>
 </div>
 <div class="w-full h-2 bg-surface-container rounded-full overflow-hidden mb-md">
 <div class="h-full bg-primary rounded-full" th:style="'width:' + (${checklistTotal > 0 ? (checklistFaites * 100 / checklistTotal) : 0}) + '%'"></div>
@@ -211,7 +211,7 @@
 <input class="w-full p-md border border-outline-variant rounded-lg text-body-md" max="5" min="0" name="BONUS_PARTICIPATION_TP_MAX" step="0.25" th:value="${p.get('BONUS_PARTICIPATION_TP_MAX') ?: '1'}" type="number"/>
 </div>
 </div>
-<p class="text-label-sm text-on-surface-variant">Chaque note de Participation ou de Travaux Pratiques dont la valeur atteint le seuil ajoute ce bonus a la moyenne de la matière concernee, plafonne au maximum indique — jamais de malus si l'élève n'a pas (encore) de note dans ces categories.</p>
+<p class="text-label-sm text-on-surface-variant">Chaque note de Participation ou de Travaux Pratiques dont la valeur atteint le seuil ajoute ce bonus a la moyenne de la matière concernee, plafonne au maximum indique — jamais de malus si l'élève n'a pas (encore) de note dans ces catégories.</p>
 </div>
 </div>
 </div>
@@ -231,10 +231,10 @@
 <label class="font-label-md text-label-md text-on-surface-variant block">Mode de fonctionnement</label>
 <select class="w-full p-md border border-outline-variant rounded-lg text-body-md" id="regimeAcademique" name="regimeAcademique">
 <option th:selected="${etablissement == null or etablissement.regimeAcademique == null or etablissement.regimeAcademique == 'SCOLAIRE'}" value="SCOLAIRE">Scolaire — trimestres, matières a coefficient, bulletins</option>
-<option th:selected="${etablissement != null and etablissement.regimeAcademique == 'LMD'}" value="LMD">Universitaire (LMD) — semestres, unites d'enseignement, credits</option>
+<option th:selected="${etablissement != null and etablissement.regimeAcademique == 'LMD'}" value="LMD">Universitaire (LMD) — semestres, unités d'enseignement, crédits</option>
 </select>
-<p class="text-label-sm text-on-surface-variant">Le mode universitaire fait travailler l'établissement en semestres, unites d'enseignement et credits. Il ouvre l'ecran <b>Structure académique</b>, ou se declarent les parcours, leurs unites et leurs elements constitutifs, et masque les reglages propres au trimestre. Les notes deja saisies ne sont pas modifiees, et les bulletins restent disponibles.</p>
-<p class="text-label-sm text-on-surface-variant mt-sm">Les resultats se lisent alors dans <b>Releves de notes</b>, unite par unite, selon les seuils ci-dessous : chaque unite y est acquise, compensee ou non validee, et les credits obtenus sont totalises. Pour qu'un releve se construise, une classe doit indiquer le parcours qu'elle suit, et chaque element constitutif la matière qui porte ses notes.</p>
+<p class="text-label-sm text-on-surface-variant">Le mode universitaire fait travailler l'établissement en semestres, unités d'enseignement et crédits. Il ouvre l'ecran <b>Structure académique</b>, ou se declarent les parcours, leurs unités et leurs elements constitutifs, et masque les réglages propres au trimestre. Les notes déjà saisies ne sont pas modifiees, et les bulletins restent disponibles.</p>
+<p class="text-label-sm text-on-surface-variant mt-sm">Les resultats se lisent alors dans <b>Relevés de notes</b>, unité par unité, selon les seuils ci-dessous : chaque unité y est acquise, compensee ou non validee, et les crédits obtenus sont totalises. Pour qu'un relevé se construise, une classe doit indiquer le parcours qu'elle suit, et chaque element constitutif la matière qui porte ses notes.</p>
 </div>
 
 <!-- Regles de deliberation : n'ont de sens qu'en LMD -->
@@ -244,21 +244,21 @@
 
 <div class="grid grid-cols-1 md:grid-cols-2 gap-xl">
 <div class="space-y-1">
-<label class="font-label-md text-label-md text-on-surface-variant block">Moyenne exigee pour valider une unite (/20)</label>
+<label class="font-label-md text-label-md text-on-surface-variant block">Moyenne exigee pour valider une unité (/20)</label>
 <input class="w-full p-md border border-outline-variant rounded-lg text-body-md" max="20" min="0.5" name="seuilValidationUE" step="0.5" th:value="${etablissement != null and etablissement.seuilValidationUE != null ? etablissement.seuilValidationUE : 10}" type="number"/>
 </div>
 <div class="space-y-1">
-<label class="font-label-md text-label-md text-on-surface-variant block">Credits par semestre</label>
+<label class="font-label-md text-label-md text-on-surface-variant block">Crédits par semestre</label>
 <input class="w-full p-md border border-outline-variant rounded-lg text-body-md" max="120" min="1" name="creditsParSemestre" step="1" th:value="${etablissement != null and etablissement.creditsParSemestre != null ? etablissement.creditsParSemestre : 30}" type="number"/>
-<p class="text-label-sm text-on-surface-variant">Sert a controler la maquette pedagogique : la somme des credits des unites d'un semestre doit tomber juste.</p>
+<p class="text-label-sm text-on-surface-variant">Sert a controler la maquette pédagogique : la somme des crédits des unités d'un semestre doit tomber juste.</p>
 </div>
 </div>
 
 <label class="flex items-start gap-md cursor-pointer">
 <input class="mt-1 w-5 h-5 accent-primary" name="compensationSemestrielle" th:checked="${etablissement == null or etablissement.compensationSemestrielle}" type="checkbox" value="true"/>
 <span>
-<span class="font-label-md text-label-md text-on-surface block">Autoriser la compensation entre unites</span>
-<span class="text-label-sm text-on-surface-variant">Quand la moyenne du semestre atteint le seuil, les unites en dessous sont validees et leurs credits attribues. Le releve indique toujours qu'une unite a ete obtenue par compensation.</span>
+<span class="font-label-md text-label-md text-on-surface block">Autoriser la compensation entre unités</span>
+<span class="text-label-sm text-on-surface-variant">Quand la moyenne du semestre atteint le seuil, les unités en dessous sont validees et leurs crédits attribues. Le relevé indique toujours qu'une unité a ete obtenue par compensation.</span>
 </span>
 </label>
 
@@ -266,7 +266,7 @@
 <input class="mt-1 w-5 h-5 accent-primary" id="noteEliminatoireActive" name="noteEliminatoireActive" th:checked="${etablissement != null and etablissement.noteEliminatoire != null}" type="checkbox" value="true"/>
 <span class="flex-1">
 <span class="font-label-md text-label-md text-on-surface block">Appliquer une note eliminatoire</span>
-<span class="text-label-sm text-on-surface-variant block mb-2">Sous cette note, une unite ne peut plus etre compensee, meme si la moyenne du semestre est atteinte.</span>
+<span class="text-label-sm text-on-surface-variant block mb-2">Sous cette note, une unité ne peut plus etre compensee, meme si la moyenne du semestre est atteinte.</span>
 <input class="w-40 p-md border border-outline-variant rounded-lg text-body-md" max="20" min="0" name="noteEliminatoire" step="0.5" th:value="${etablissement != null and etablissement.noteEliminatoire != null ? etablissement.noteEliminatoire : 5}" type="number"/>
 </span>
 </label>
@@ -336,9 +336,9 @@
 <table class="w-full text-left text-body-md">
 <thead>
 <tr class="text-label-sm text-on-surface-variant uppercase border-b border-outline-variant">
-<th class="py-2 pr-md">Designation</th>
+<th class="py-2 pr-md">Désignation</th>
 <th class="py-2 pr-md">Type</th>
-<th class="py-2 pr-md">Echeance</th>
+<th class="py-2 pr-md">Échéance</th>
 <th class="py-2 pr-md text-right">Montant</th>
 <th class="py-2 pr-md">Niveau</th>
 <th class="py-2 pr-md text-center">Obligatoire</th>
@@ -347,11 +347,11 @@
 </thead>
 <tbody class="divide-y divide-outline-variant/50">
 <tr th:each="f : ${frais}">
-<td class="py-2 pr-md font-label-md" th:text="${f.designation}">Designation</td>
+<td class="py-2 pr-md font-label-md" th:text="${f.designation}">Désignation</td>
 <td class="py-2 pr-md">
 <span class="px-2 py-0.5 rounded-full text-[11px] font-bold uppercase bg-primary-fixed text-on-primary-fixed-variant" th:text="${f.typeFrais}">TYPE</span>
 </td>
-<td class="py-2 pr-md text-on-surface-variant" th:text="${f.echeance}">Echeance</td>
+<td class="py-2 pr-md text-on-surface-variant" th:text="${f.echeance}">Échéance</td>
 <td class="py-2 pr-md text-right font-bold" th:text="${#numbers.formatDecimal(f.montant, 0, 'COMMA', 0, 'POINT')} + ' F'">0 F</td>
 <td class="py-2 pr-md text-on-surface-variant" th:text="${f.niveauCible != null and !f.niveauCible.isEmpty() ? f.niveauCible : 'Tous niveaux'}">Niveau</td>
 <td class="py-2 pr-md text-center">
@@ -376,7 +376,7 @@
 
 <form class="grid grid-cols-1 md:grid-cols-6 gap-md items-end border-t border-outline-variant pt-lg" id="form-frais" method="post" th:action="@{/parametres/frais}">
 <div class="md:col-span-2">
-<label class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Designation</label>
+<label class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Désignation</label>
 <input class="w-full p-2 border border-outline-variant rounded-lg text-body-md" id="frais-designation" name="designation" placeholder="Ex: Frais de cantine" required="required" type="text"/>
 </div>
 <div>
@@ -394,7 +394,7 @@
 <input class="w-full p-2 border border-outline-variant rounded-lg text-body-md" id="frais-montant" min="0" name="montant" required="required" step="1" type="number"/>
 </div>
 <div>
-<label class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Echeance</label>
+<label class="font-label-sm text-label-sm text-on-surface-variant block mb-1">Échéance</label>
 <select class="w-full p-2 border border-outline-variant rounded-lg text-body-md" id="frais-echeance" name="echeance">
 <option value="ANNUEL">Annuel</option>
 <option value="T1">Trimestre 1</option>
@@ -481,7 +481,7 @@
 <span class="font-label-sm text-label-sm">Sombre</span>
 </label>
 </div>
-<p class="text-label-sm text-on-surface-variant mt-sm">Preference enregistree — l'application de ce theme sur toutes les pages arrive dans une prochaine mise a jour.</p>
+<p class="text-label-sm text-on-surface-variant mt-sm">Preference enregistrée — l'application de ce theme sur toutes les pages arrive dans une prochaine mise a jour.</p>
 </div>
 <div>
 <p class="text-body-md mb-md">Couleur d'accentuation</p>
@@ -527,7 +527,7 @@
 <span class="material-symbols-outlined text-outline-variant">expand_more</span>
 </summary>
 <div class="p-md border border-t-0 border-outline-variant rounded-b-lg space-y-lg">
-<p class="text-label-sm text-on-surface-variant">Verifiez l'identite d'un parent ou d'un membre du personnel de cet établissement pour lui generer un nouveau mot de passe temporaire.</p>
+<p class="text-label-sm text-on-surface-variant">Verifiez l'identite d'un parent ou d'un membre du personnel de cet établissement pour lui générer un nouveau mot de passe temporaire.</p>
 
 <!-- Verification parent -->
 <div class="space-y-sm">
@@ -535,8 +535,8 @@
 <div th:if="${verifParentErreur}" class="p-sm rounded-lg bg-error-container text-on-error-container text-label-sm" th:text="${verifParentErreur}"></div>
 <div th:if="${verifParentSuccess}" class="p-sm rounded-lg bg-success-container text-on-success-container text-label-sm break-all" th:text="${verifParentSuccess}"></div>
 <input class="w-full p-sm border border-outline-variant rounded-lg text-body-md" form="form-verif-parent" name="nomParent" placeholder="Nom du parent (pere ou mere)" required="required" type="text"/>
-<input class="w-full p-sm border border-outline-variant rounded-lg text-body-md" form="form-verif-parent" name="nomEnfant" placeholder="Nom (et prenom) de l'élève" required="required" type="text"/>
-<button class="w-full bg-primary text-on-primary py-sm rounded-lg font-label-md" form="form-verif-parent" type="submit">Verifier et generer un mot de passe</button>
+<input class="w-full p-sm border border-outline-variant rounded-lg text-body-md" form="form-verif-parent" name="nomEnfant" placeholder="Nom (et prénom) de l'élève" required="required" type="text"/>
+<button class="w-full bg-primary text-on-primary py-sm rounded-lg font-label-md" form="form-verif-parent" type="submit">Verifier et générer un mot de passe</button>
 </div>
 
 <!-- Verification personnel -->
@@ -545,8 +545,8 @@
 <div th:if="${verifPersonnelErreur}" class="p-sm rounded-lg bg-error-container text-on-error-container text-label-sm" th:text="${verifPersonnelErreur}"></div>
 <div th:if="${verifPersonnelSuccess}" class="p-sm rounded-lg bg-success-container text-on-success-container text-label-sm break-all" th:text="${verifPersonnelSuccess}"></div>
 <input class="w-full p-sm border border-outline-variant rounded-lg text-body-md" form="form-verif-personnel" name="nomPersonnel" placeholder="Nom" required="required" type="text"/>
-<input class="w-full p-sm border border-outline-variant rounded-lg text-body-md" form="form-verif-personnel" name="prenomPersonnel" placeholder="Prenom" required="required" type="text"/>
-<button class="w-full bg-primary text-on-primary py-sm rounded-lg font-label-md" form="form-verif-personnel" type="submit">Verifier et generer un mot de passe</button>
+<input class="w-full p-sm border border-outline-variant rounded-lg text-body-md" form="form-verif-personnel" name="prenomPersonnel" placeholder="Prénom" required="required" type="text"/>
+<button class="w-full bg-primary text-on-primary py-sm rounded-lg font-label-md" form="form-verif-personnel" type="submit">Verifier et générer un mot de passe</button>
 </div>
 </div>
 </details>
@@ -559,7 +559,7 @@
 </a>
 <div class="p-md border border-outline-variant rounded-lg flex items-center justify-between gap-md">
 <div>
-<p class="text-body-md">Deleguer le suivi pedagogique</p>
+<p class="text-body-md">Deleguer le suivi pédagogique</p>
 <p class="text-label-sm text-secondary">Permet a un membre du personnel avec la fonction "Directeur" d'acceder au suivi des enseignants, sans etre administrateur.</p>
 </div>
 <input class="w-10 h-5 rounded-full bg-surface-variant border-none checked:bg-primary appearance-none relative transition-colors before:content-[''] before:absolute before:w-4 before:h-4 before:bg-white before:rounded-full before:top-0.5 before:left-0.5 checked:before:left-5.5 before:transition-all shrink-0"
@@ -602,9 +602,9 @@
 </div>
 <h4 class="font-headline-sm text-headline-sm">Generation rapide des classes</h4>
 </div>
-<p class="text-label-sm text-secondary mb-lg">Cochez les niveaux proposes par votre établissement, enregistrez, puis generez en un clic les classes standards (Petite Section... Terminale) pour l'année active. Les classes deja existantes ne sont jamais dupliquees.</p>
+<p class="text-label-sm text-secondary mb-lg">Cochez les niveaux proposes par votre établissement, enregistrez, puis generez en un clic les classes standards (Petite Section... Terminale) pour l'année active. Les classes déjà existantes ne sont jamais dupliquees.</p>
 <div th:if="${classesGenerees != null}" class="mb-lg p-md rounded-lg bg-success-container text-on-success-container font-body-md text-body-md"
-     th:text="${classesGenerees > 0} ? (${classesGenerees} + ' classe(s) creee(s).') : 'Aucune nouvelle classe a creer : tout existe deja pour cette année.'"></div>
+     th:text="${classesGenerees > 0} ? (${classesGenerees} + ' classe(s) créée(s).') : 'Aucune nouvelle classe a créer : tout existe déjà pour cette année.'"></div>
 <form class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-md mb-lg" method="post" th:action="@{/parametres/update}">
 <input name="_tab" type="hidden" value="etablissement"/>
 <label class="flex items-center gap-xs font-body-md text-body-md text-on-surface-variant">
