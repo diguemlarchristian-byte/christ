@@ -23,7 +23,7 @@
 <span class="font-label-md text-label-md">Tableau de bord</span>
 </a>
 
-<p class="px-lg pt-md pb-xs font-label-sm text-label-sm uppercase tracking-widest text-on-tertiary-container/60">Pédagogie</p>
+<p class="px-lg pt-md pb-xs font-label-sm text-label-sm uppercase tracking-widest text-on-tertiary-container/85">Pédagogie</p>
 <a th:class="'flex items-center px-lg py-md gap-md cursor-pointer active:scale-95 transition-all duration-200 ' + (${activePage == 'gestion-academique'} ? 'text-on-primary-fixed border-l-4 border-primary-fixed bg-tertiary-container dark:bg-tertiary' : 'text-on-tertiary-container hover:text-on-tertiary hover:bg-tertiary-container/50')" th:if="${estUniversite != true and peutFaire.contains('ACADEMIQUE')}" href="/gestion-academique">
 <span class="material-symbols-outlined">school</span>
 <span class="font-label-md text-label-md">Gestion Académique</span>
@@ -66,7 +66,7 @@
 <span class="font-label-md text-label-md">Bulletins</span>
 </a>
 
-<p class="px-lg pt-md pb-xs font-label-sm text-label-sm uppercase tracking-widest text-on-tertiary-container/60" th:if="${peutFaire.contains('SECRETARIAT') or peutFaire.contains('PASSAGE') or peutFaire.contains('ABSENCES') or peutFaire.contains('INFIRMERIE')}">Élèves &amp; vie scolaire</p>
+<p class="px-lg pt-md pb-xs font-label-sm text-label-sm uppercase tracking-widest text-on-tertiary-container/85" th:if="${peutFaire.contains('SECRETARIAT') or peutFaire.contains('PASSAGE') or peutFaire.contains('ABSENCES') or peutFaire.contains('INFIRMERIE')}">Élèves &amp; vie scolaire</p>
 <a th:class="'flex items-center px-lg py-md gap-md cursor-pointer active:scale-95 transition-all duration-200 ' + (${activePage == 'secretariat'} ? 'text-on-primary-fixed border-l-4 border-primary-fixed bg-tertiary-container dark:bg-tertiary' : 'text-on-tertiary-container hover:text-on-tertiary hover:bg-tertiary-container/50')" th:if="${peutFaire.contains('SECRETARIAT')}" href="/secretariat">
 <span class="material-symbols-outlined">group</span>
 <span class="font-label-md text-label-md" th:text="${estUniversite} ? 'Etudiants' : 'Élèves'">Élèves</span>
@@ -98,7 +98,7 @@
 <span class="font-label-md text-label-md">Infirmerie</span>
 </a>
 
-<p class="px-lg pt-md pb-xs font-label-sm text-label-sm uppercase tracking-widest text-on-tertiary-container/60" th:if="${peutFaire.contains('PERSONNEL_CONSULTER') or peutFaire.contains('INVENTAIRE') or peutFinance}">RH &amp; Finances</p>
+<p class="px-lg pt-md pb-xs font-label-sm text-label-sm uppercase tracking-widest text-on-tertiary-container/85" th:if="${peutFaire.contains('PERSONNEL_CONSULTER') or peutFaire.contains('INVENTAIRE') or peutFinance}">RH &amp; Finances</p>
 <a th:class="'flex items-center px-lg py-md gap-md cursor-pointer active:scale-95 transition-all duration-200 ' + (${activePage == 'personnel'} ? 'text-on-primary-fixed border-l-4 border-primary-fixed bg-tertiary-container dark:bg-tertiary' : 'text-on-tertiary-container hover:text-on-tertiary hover:bg-tertiary-container/50')" th:if="${peutFaire.contains('PERSONNEL_CONSULTER')}" href="/personnel">
 <span class="material-symbols-outlined">badge</span>
 <span class="font-label-md text-label-md">Personnel</span>
@@ -112,7 +112,7 @@
 <span class="font-label-md text-label-md">Tresorerie</span>
 </a>
 
-<p class="px-lg pt-md pb-xs font-label-sm text-label-sm uppercase tracking-widest text-on-tertiary-container/60">Pilotage</p>
+<p class="px-lg pt-md pb-xs font-label-sm text-label-sm uppercase tracking-widest text-on-tertiary-container/85">Pilotage</p>
 <a th:class="'flex items-center px-lg py-md gap-md cursor-pointer active:scale-95 transition-all duration-200 ' + (${activePage == 'coordination'} ? 'text-on-primary-fixed border-l-4 border-primary-fixed bg-tertiary-container dark:bg-tertiary' : 'text-on-tertiary-container hover:text-on-tertiary hover:bg-tertiary-container/50')" th:if="${peutFaire.contains('COORDINATION')}" href="/coordination">
 <span class="material-symbols-outlined">fact_check</span>
 <span class="font-label-md text-label-md">Coordination</span>
