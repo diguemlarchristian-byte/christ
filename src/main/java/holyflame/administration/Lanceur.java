@@ -186,8 +186,12 @@ public final class Lanceur {
      * fonctionne plus.
      */
     static void noterLesIdentifiants(Path donnees, String motDePasse) throws IOException {
-        String texte = "HolyFlame - premier acces\r\n"
-            + "=============================\r\n\r\n"
+        // Le soulignement se deduit du titre. Ecrit a la main, il garde la longueur de
+        // l'ancien nom au premier changement de marque, et le fichier s'ouvre de travers
+        // sous les yeux de l'ecole — c'est exactement ce qui vient d'arriver.
+        String titre = "HolyFlame - premier acces";
+        String texte = titre + "\r\n"
+            + "=".repeat(titre.length()) + "\r\n\r\n"
             + "Adresse de connexion : admin@holyflame.com\r\n"
             + "Mot de passe         : " + motDePasse + "\r\n\r\n"
             + "Changez-le des votre premiere connexion, depuis votre fiche de compte.\r\n\r\n"
