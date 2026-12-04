@@ -413,7 +413,7 @@ class JeuDeTestComptableTest {
 
     private void ecrireJeuDeDonnees(int nbOperations, Balance annuelle, Balance mensuelle) throws IOException {
         StringBuilder sb = new StringBuilder();
-        sb.append("JEU DE TEST COMPTABLE — EduSystem Pro\n");
+        sb.append("JEU DE TEST COMPTABLE — HolyFlame\n");
         sb.append("=".repeat(72)).append("\n\n");
         sb.append("Etablissement  : ").append(ecole.getNom()).append("\n");
         sb.append("Code d'acces   : ").append(ecole.getCodeAcces()).append("\n");
@@ -495,7 +495,7 @@ class JeuDeTestComptableTest {
     private void ecrireLisezMoi(int nbOperations, Balance annuelle, Balance mensuelle) throws IOException {
         String projet = Paths.get("").toAbsolutePath().toString();
         String texte = """
-            DOSSIER TEST COMPTABLE — EduSystem Pro
+            DOSSIER TEST COMPTABLE — HolyFlame
             ========================================================================
 
             A quoi sert ce dossier
@@ -645,7 +645,7 @@ class JeuDeTestComptableTest {
             </style></head><body>
 
             <h1>Guide de la comptable</h1>
-            <p class="sous">EduSystem Pro — %s, annee %s</p>
+            <p class="sous">HolyFlame — %s, annee %s</p>
 
             <div class="encadre">
               <b>Ce guide est le votre.</b> Il decrit, dans l'ordre ou vous les rencontrerez,
@@ -739,7 +739,7 @@ class JeuDeTestComptableTest {
 
 
             <div class="pied">
-              EduSystem Pro — guide de la comptable. Le detail de chaque ecran figure dans le
+              HolyFlame — guide de la comptable. Le detail de chaque ecran figure dans le
               tutoriel d'utilisation du logiciel.
             </div>
             </body></html>

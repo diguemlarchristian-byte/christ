@@ -47,7 +47,7 @@ public class PasswordResetController {
 
             String lien = baseUrl + "/reinitialiser-mot-de-passe?token=" + token;
             String corpsHtml = "<p>Bonjour " + u.getPrenom() + ",</p>"
-                + "<p>Vous avez demande la reinitialisation de votre mot de passe EduSystem Pro.</p>"
+                + "<p>Vous avez demande la reinitialisation de votre mot de passe HolyFlame.</p>"
                 + "<p><a href=\"" + lien + "\">Cliquez ici pour choisir un nouveau mot de passe</a></p>"
                 + "<p>Ce lien est valable " + VALIDITE_HEURES + " heures. Si vous n'etes pas a l'origine de cette demande, ignorez cet email.</p>";
 

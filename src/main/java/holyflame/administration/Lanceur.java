@@ -91,7 +91,7 @@ public final class Lanceur {
     static Path dossierDesDonnees() {
         String windows = System.getenv("LOCALAPPDATA");
         if (windows != null && !windows.isBlank()) {
-            return Paths.get(windows, "EduSystem Pro", "donnees");
+            return Paths.get(windows, "HolyFlame", "donnees");
         }
         return Paths.get(System.getProperty("user.home"), ".edusystem-pro", "donnees");
     }
@@ -186,7 +186,7 @@ public final class Lanceur {
      * fonctionne plus.
      */
     static void noterLesIdentifiants(Path donnees, String motDePasse) throws IOException {
-        String texte = "EduSystem Pro - premier acces\r\n"
+        String texte = "HolyFlame - premier acces\r\n"
             + "=============================\r\n\r\n"
             + "Adresse de connexion : admin@holyflame.com\r\n"
             + "Mot de passe         : " + motDePasse + "\r\n\r\n"
@@ -214,7 +214,7 @@ public final class Lanceur {
     }
 
     static void noterLAdresse(Path donnees, int port) throws IOException {
-        String texte = "EduSystem Pro tourne sur cet ordinateur.\r\n\r\n"
+        String texte = "HolyFlame tourne sur cet ordinateur.\r\n\r\n"
             + "Adresse : http://localhost:" + port + "/\r\n\r\n"
             + "Depuis un autre appareil du meme reseau (telephone, tablette), remplacez\r\n"
             + "localhost par l'adresse IP de cet ordinateur.\r\n\r\n"

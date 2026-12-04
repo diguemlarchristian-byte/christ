@@ -65,7 +65,7 @@ public class GuideInitiationPdfService {
             .saut { page-break-before: always; }
             </style></head><body>
 
-            <h1>EduSystem Pro</h1>
+            <h1>HolyFlame</h1>
             <p class="sous">Guide de prise en main — %s%s</p>
 
             <div class="accroche">
@@ -74,7 +74,7 @@ public class GuideInitiationPdfService {
               le materiel — et un portail ou les parents suivent leur enfant. Chacun ouvre sa
               propre page et n'y voit que son travail.
             </div>
-            <p>EduSystem Pro fonctionne <b>sur le reseau de l'etablissement, sans connexion
+            <p>HolyFlame fonctionne <b>sur le reseau de l'etablissement, sans connexion
             Internet</b> : le logiciel, ses polices et ses documents sont servis par votre propre
             machine. Une coupure de reseau n'arrete ni une inscription, ni un encaissement, ni
             l'edition d'un bulletin.</p>
@@ -172,7 +172,7 @@ public class GuideInitiationPdfService {
             C'est la qu'on regarde quand une donnee a change sans qu'on sache comment.</p>
 
             <div class="pied">
-              EduSystem Pro — guide de prise en main de %s. Ce document presente l'outil et son
+              HolyFlame — guide de prise en main de %s. Ce document presente l'outil et son
               demarrage ; le detail de chaque ecran figure dans le tutoriel d'utilisation.
             </div>
             </body></html>

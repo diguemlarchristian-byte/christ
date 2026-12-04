@@ -23,7 +23,7 @@ param(
 $ErrorActionPreference = "Stop"
 $racine = Split-Path -Parent $PSScriptRoot
 $travail = Join-Path $env:TEMP "edusystem-paquet"
-$nom = "EduSystem Pro"
+$nom = "HolyFlame"
 
 function Etape($n, $texte) { Write-Host "`n[$n] $texte" -ForegroundColor Cyan }
 
@@ -65,7 +65,7 @@ try { & java Icone.java edusystem.ico } finally { Pop-Location }
 # basculer le logiciel sur une base en fichier, un port libre et l'ouverture du navigateur.
 Etape 3 "Assemblage avec un moteur Java reduit"
 & $jpackage --type app-image --name $nom --app-version 0.2 `
-    --vendor "EduSystem" --description "Administration scolaire hors connexion" `
+    --vendor "HolyFlame" --description "Administration scolaire hors connexion" `
     --icon (Join-Path $travail "edusystem.ico") `
     --input (Join-Path $travail "entree") --main-jar administration.jar `
     --main-class org.springframework.boot.loader.launch.JarLauncher `
@@ -76,7 +76,7 @@ Etape 3 "Assemblage avec un moteur Java reduit"
 if ($LASTEXITCODE -ne 0) { throw "jpackage a echoue." }
 
 Etape 4 "Compression"
-$zip = Join-Path $travail "EduSystemPro.zip"
+$zip = Join-Path $travail "HolyFlame.zip"
 Compress-Archive -Path (Join-Path $travail "sortie\$nom\*") -DestinationPath $zip -CompressionLevel Optimal
 
 # --- 5. Le programme d'installation -------------------------------------------------------
@@ -100,7 +100,7 @@ if (-not (Test-Path $nu)) { throw "La compilation du programme d'installation a 
 # fichier reste valide. Les seize derniers octets portent la longueur puis la signature, que
 # le programme relit pour retrouver l'archive.
 Etape 6 "Assemblage du fichier final"
-$final = Join-Path $Destination "Installer-EduSystem-Pro.exe"
+$final = Join-Path $Destination "Installer-HolyFlame.exe"
 Remove-Item $final -Force -ErrorAction SilentlyContinue
 $flux = [System.IO.File]::Create($final)
 try {

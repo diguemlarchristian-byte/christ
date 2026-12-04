@@ -54,7 +54,7 @@ public class DataInitializer implements CommandLineRunner {
         Etablissement defEtab = etablissementRepository.findByCodeAcces("HF-DEMO-001")
             .orElseGet(() -> {
                 Etablissement e = new Etablissement();
-                e.setNom("HolyFlame");
+                e.setNom("Groupe Scolaire Les Flamboyants");
                 e.setVille("Abidjan");
                 e.setCodeAcces("HF-DEMO-001");
                 e.setStatut("ACTIF");
@@ -67,7 +67,7 @@ public class DataInitializer implements CommandLineRunner {
         Long etabId = defEtab.getId();
 
         // 3. Utilisateurs démo liés à l'établissement par défaut (chaque vérification est indépendante)
-        saveAdmin("Admin", "HolyFlame", "ADMIN_EMAIL", "admin@holyflame.com",
+        saveAdmin("Admin", "Direction", "ADMIN_EMAIL", "admin@holyflame.com",
             "ADMIN_PASSWORD", "ADMIN", defEtab);
         if (utilisateurRepository.findByEmail("directeur@holyflame.com").isEmpty())
             saveUser("Kone",    "Ibrahim",   "directeur@holyflame.com",  "direct123", "DIRECTEUR",  defEtab);
@@ -125,7 +125,7 @@ public class DataInitializer implements CommandLineRunner {
         if (parametreRepository.count() == 0) {
             saveParam("ANNEE_SCOLAIRE",   "2025-2026",   "Année scolaire en cours",         "GENERAL",     etabId);
             saveParam("TRIMESTRE_ACTUEL", "1",           "Trimestre actuel",                "GENERAL",     etabId);
-            saveParam("NOM_ETABLISSEMENT","HolyFlame",   "Nom de l'établissement",          "GENERAL",     etabId);
+            saveParam("NOM_ETABLISSEMENT","Groupe Scolaire Les Flamboyants",   "Nom de l'établissement",          "GENERAL",     etabId);
             saveParam("VILLE",            "Abidjan",     "Ville de l'établissement",        "GENERAL",     etabId);
             saveParam("T1_DEBUT",         "01/10/2025",  "Début du 1er trimestre",          "CALENDRIER",  etabId);
             saveParam("T1_FIN",           "31/12/2025",  "Fin du 1er trimestre",            "CALENDRIER",  etabId);

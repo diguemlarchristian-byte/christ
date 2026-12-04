@@ -39,7 +39,7 @@ public class DashboardController {
         model.addAttribute("utilisateurConnecte", utilisateurConnecte);
         model.addAttribute("nomEtablissement",
             etablissementService.getCurrentEtablissement() != null
-                ? etablissementService.getCurrentEtablissement().getNom() : "EduSystem Pro");
+                ? etablissementService.getCurrentEtablissement().getNom() : "HolyFlame");
 
         // Alertes automatiques
         model.addAttribute("alertes", alerteService.getAlertes(etabId));

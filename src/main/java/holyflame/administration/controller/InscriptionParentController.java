@@ -117,10 +117,10 @@ public class InscriptionParentController {
 
         String lien = baseUrl + "/inscription-parent/confirmer?token=" + token;
         String corpsHtml = "<p>Bonjour" + (prenom.isBlank() ? "" : " " + prenom) + ",</p>"
-            + "<p>Une demande de creation de compte parent EduSystem Pro a ete faite avec cette adresse email.</p>"
+            + "<p>Une demande de creation de compte parent HolyFlame a ete faite avec cette adresse email.</p>"
             + "<p><a href=\"" + lien + "\">Cliquez ici pour confirmer et activer votre compte</a></p>"
             + "<p>Ce lien est valable " + VALIDITE_HEURES + " heures. Si vous n'etes pas a l'origine de cette demande, ignorez cet email : aucun compte ne sera active.</p>";
-        boolean envoye = emailService.envoyer(email, "Confirmez votre compte parent EduSystem Pro", corpsHtml);
+        boolean envoye = emailService.envoyer(email, "Confirmez votre compte parent HolyFlame", corpsHtml);
 
         model.addAttribute("succes", "Verifiez votre boite mail (" + email + ") et cliquez sur le lien de confirmation pour activer votre compte.");
         if (!envoye) {

@@ -1,7 +1,7 @@
 # Script à donner à une intelligence artificielle
 
 Ce fichier contient un **prompt** à copier-coller dans une IA (Claude, ChatGPT, Gemini…)
-pour qu'elle rédige le **tutoriel d'utilisation complet** d'EduSystem Pro.
+pour qu'elle rédige le **tutoriel d'utilisation complet** d'HolyFlame.
 
 Le guide de prise en main livré avec le logiciel présente l'outil et son démarrage. Le
 tutoriel, lui, décrit chaque écran, geste par geste. C'est un document long : le faire
@@ -21,7 +21,7 @@ rédiger par une IA à partir du script ci-dessous évite d'y passer des semaine
 
 RÔLE
 
-Tu rédiges le tutoriel d'utilisation d'EduSystem Pro, un logiciel de gestion scolaire
+Tu rédiges le tutoriel d'utilisation d'HolyFlame, un logiciel de gestion scolaire
 utilisé par des établissements en Afrique centrale (Tchad, Cameroun, Côte d'Ivoire).
 
 PUBLIC

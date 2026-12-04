@@ -77,7 +77,7 @@ class LanceurPosteTest {
             assertFalse(chemin.contains("program files"),
                 "les donnees iraient dans un dossier ou Windows refuse l'ecriture : " + donnees);
             assertTrue(donnees.isAbsolute(), "le chemin doit etre absolu : " + donnees);
-            assertTrue(chemin.contains("edusystem"),
+            assertTrue(chemin.contains("holyflame"),
                 "le dossier doit se reconnaitre au nom du logiciel : " + donnees);
         }
     }

@@ -265,14 +265,14 @@ public class PersonnelController {
                 messageErreur = "Aucune adresse email renseignee pour cet enseignant.";
             } else {
                 String corps = "<p>Bonjour " + nomComplet + ",</p>"
-                    + "<p>Votre compte EduSystem Pro a ete cree. Voici vos identifiants de connexion :</p>"
+                    + "<p>Votre compte HolyFlame a ete cree. Voici vos identifiants de connexion :</p>"
                     + "<table style=\"border-collapse:collapse;margin:16px 0;\">"
                     + "<tr><td style=\"padding:4px 12px 4px 0;color:#555;\">Identifiant (email)</td><td><strong>" + adminEmail + "</strong></td></tr>"
                     + "<tr><td style=\"padding:4px 12px 4px 0;color:#555;\">Mot de passe temporaire</td><td><strong>" + motDePasse + "</strong></td></tr>"
                     + "<tr><td style=\"padding:4px 12px 4px 0;color:#555;\">ID employe</td><td>" + codeAcces + "</td></tr>"
                     + "</table>"
                     + "<p>Merci de vous connecter et de changer ce mot de passe des que possible.</p>";
-                envoye = emailService.envoyer(adminEmail, "Vos identifiants EduSystem Pro", corps);
+                envoye = emailService.envoyer(adminEmail, "Vos identifiants HolyFlame", corps);
                 if (!envoye) messageErreur = "L'envoi par email a echoue.";
             }
         } else {

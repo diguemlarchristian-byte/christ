@@ -8,7 +8,7 @@ rem actif et les logs en WARN (voir application.properties).
 set "THYMELEAF_CACHE=false"
 set "LOG_LEVEL_THYMELEAF=DEBUG"
 set "LOG_LEVEL_WEB=DEBUG"
-echo Demarrage de l'application EduSystem Pro...
+echo Demarrage de l'application HolyFlame...
 echo Une fois prete, elle sera accessible sur http://localhost:8099
 echo.
 "C:\Program Files (x86)\Apache Maven\maven-mvnd-1.0.3-windows-amd64\bin\mvnd.exe" spring-boot:run

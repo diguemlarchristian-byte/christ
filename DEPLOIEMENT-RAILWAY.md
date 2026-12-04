@@ -1,4 +1,4 @@
-# Héberger EduSystem Pro sur Railway
+# Héberger HolyFlame sur Railway
 
 Une fois l'hébergement en place, le logiciel tourne chez Railway. Vous n'avez plus besoin
 de votre machine : l'école se connecte à une adresse sur Internet, depuis n'importe où.

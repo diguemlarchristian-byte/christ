@@ -158,7 +158,7 @@ public class AssistantService {
         }
         messages.add(MessageParam.builder().role(MessageParam.Role.USER).content(question).build());
 
-        String systeme = "Tu es l'assistant d'inscription d'EduSystem Pro, un logiciel de gestion scolaire. "
+        String systeme = "Tu es l'assistant d'inscription d'HolyFlame, un logiciel de gestion scolaire. "
                 + "Tu aides un visiteur pas encore connecte a remplir le formulaire de creation de son "
                 + "etablissement, en francais, de facon concise et bienveillante. Le formulaire comporte 4 etapes : "
                 + "(1) Informations generales — nom de l'ecole, categorie, niveaux enseignes, adresse, email, "
@@ -226,7 +226,7 @@ public class AssistantService {
         messages.add(MessageParam.builder().role(MessageParam.Role.USER).content(question).build());
 
         boolean estParent = "PARENT".equals(utilisateurConnecte.getRole());
-        String systeme = "Tu es l'assistant integre a EduSystem Pro, un logiciel de gestion scolaire, "
+        String systeme = "Tu es l'assistant integre a HolyFlame, un logiciel de gestion scolaire, "
                 + "pour l'etablissement « " + nomEtablissement + " ». "
                 + "Tu reponds a " + utilisateurConnecte.getPrenom() + " " + utilisateurConnecte.getNom()
                 + " (role " + utilisateurConnecte.getRole() + "), en francais, de facon concise et precise. "

@@ -70,7 +70,7 @@ public class DirectionController {
         model.addAttribute("utilisateurConnecte", currentUser);
         model.addAttribute("nomEtablissement",
             etablissementService.getCurrentEtablissement() != null
-                ? etablissementService.getCurrentEtablissement().getNom() : "EduSystem Pro");
+                ? etablissementService.getCurrentEtablissement().getNom() : "HolyFlame");
 
         return "direction/suivi";
     }

@@ -7,7 +7,7 @@ using System.Threading;
 using System.Windows.Forms;
 
 /// <summary>
-/// Installateur d'EduSystem Pro.
+/// Installateur d'HolyFlame.
 ///
 /// Le logiciel et son moteur Java sont colles a la fin de ce programme, apres le code. On les
 /// retrouve par une signature ecrite dans les seize derniers octets du fichier. Windows ignore
@@ -19,7 +19,7 @@ using System.Windows.Forms;
 /// </summary>
 internal static class Installateur
 {
-    private const string NOM = "EduSystem Pro";
+    private const string NOM = "HolyFlame";
     private static readonly byte[] SIGNATURE = { 0x45, 0x44, 0x55, 0x53, 0x59, 0x53, 0x30, 0x31 }; // EDUSYS01
 
     private static Form fenetre;

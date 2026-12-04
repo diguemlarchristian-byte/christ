@@ -26,7 +26,7 @@ public class SmsService {
     private static final String BREVO_SMS_API_URL = "https://api.brevo.com/v3/transactionalSMS/sms";
 
     @Value("${app.mail.brevo-api-key:}") private String apiKey;
-    @Value("${app.sms.expediteur:EduSystem}") private String expediteur;
+    @Value("${app.sms.expediteur:HolyFlame}") private String expediteur;
 
     private final HttpClient httpClient = HttpClient.newBuilder()
         .connectTimeout(Duration.ofSeconds(10))
