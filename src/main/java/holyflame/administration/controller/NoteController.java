@@ -370,10 +370,261 @@ public class NoteController {
             model.addAttribute("isEnseignant", false);
         }
 
+        // Toujours pose, meme a faux : le gabarit en fait des expressions composees du genre
+        // « eleves != null and modeGrille », et SpEL refuse de convertir null en booleen —
+        // l'ecran entier tombe alors sur une page blanche, au milieu du rendu.
+        boolean grille = estModeGrille(type);
+        model.addAttribute("modeGrille", grille);
+
         if (matiereId != null && classeId != null && trimestre != null) {
-            populerContexteSaisie(model, matiereId, classeId, trimestre, type, titre, coefficient, dateEvaluation);
+            if (grille) {
+                populerContexteGrille(model, matiereId, classeId, trimestre);
+            } else {
+                populerContexteSaisie(model, matiereId, classeId, trimestre, type, titre, coefficient, dateEvaluation);
+            }
         }
         return isEnseignant() ? "notes-saisie-enseignant" : "notes-saisie";
+    }
+
+    // ──────────────────────────────────────────────────────────────
+    // Saisie en grille : devoirs + composition sur un seul ecran
+    // ──────────────────────────────────────────────────────────────
+
+    /**
+     * Valeur du menu « Type d'evaluation » qui demande la grille plutot qu'une colonne seule.
+     * Ce n'est pas un type de note : aucune note ne porte jamais « GRILLE ».
+     */
+    public static final String TYPE_GRILLE = "GRILLE";
+
+    /**
+     * Sans type choisi, c'est la grille : c'est la saisie de tous les jours.
+     *
+     * Reserve a l'ecran enseignant, le seul qui sache dessiner la grille. L'ecran de
+     * l'administration garde la saisie d'une colonne a la fois ; l'y envoyer en grille
+     * ferait enregistrer des notes de type « GRILLE », qui n'existe pas.
+     */
+    private boolean estModeGrille(String type) {
+        if (!isEnseignant()) return false;
+        return type == null || type.isBlank() || TYPE_GRILLE.equalsIgnoreCase(type.trim());
+    }
+
+    /**
+     * Les colonnes de la grille, dans l'ordre ou l'enseignant les remplit.
+     *
+     * Deux ou trois devoirs selon NB_DEVOIRS_PAR_TRIMESTRE, puis la composition. La
+     * participation et les TP n'y sont pas : ce sont des notes occasionnelles, elles
+     * resteraient vides toute l'annee et pousseraient les colonnes utiles hors de l'ecran.
+     * L'enseignant les saisit en choisissant leur type dans le menu.
+     */
+    private List<Map<String, String>> colonnesGrille(Long etabId) {
+        int nbDevoirs = Math.max(1, Math.min(3, evaluationQuotaService.quotaDevoirs(etabId)));
+        List<Map<String, String>> colonnes = new ArrayList<>();
+        String[] typesDevoirs = { Note.TYPE_DEVOIR, Note.TYPE_DEVOIR2, Note.TYPE_DEVOIR3 };
+        for (int i = 0; i < nbDevoirs; i++) {
+            colonnes.add(Map.of("cle", typesDevoirs[i], "libelle", "Devoir " + (i + 1)));
+        }
+        // « Composition » est le mot employe dans les etablissements ; EXAMEN reste le code
+        // stocke, pour que les bulletins et les moyennes continuent de s'y retrouver.
+        colonnes.add(Map.of("cle", Note.TYPE_EXAMEN, "libelle", "Composition"));
+        return colonnes;
+    }
+
+    /**
+     * Charge la grille : les eleves de la classe et, pour chacun, la note deja saisie dans
+     * chaque colonne.
+     *
+     * Le rapprochement se fait sur le TYPE, pas sur la date comme en saisie d'une seule
+     * colonne. Une colonne EST une evaluation : « Devoir 1 de maths au premier trimestre »
+     * designe une evaluation et une seule, et l'enseignant qui revient corriger une note ne
+     * doit pas avoir a retrouver la date exacte a laquelle il l'avait saisie.
+     */
+    private void populerContexteGrille(Model model, Long matiereId, Long classeId, Integer trimestre) {
+        if (isEnseignant() && !isAutorise(matiereId, classeId)) {
+            model.addAttribute("erreurAuth", "Accès refusé pour cette matière ou classe.");
+            return;
+        }
+        Matiere matiere = matiereRepository.findById(matiereId).orElse(null);
+        Classe classe = classeRepository.findById(classeId).orElse(null);
+        verifierAppartenanceEtablissement(matiere, classe);
+        Long etabId = etablissementService.getCurrentEtablissementId();
+
+        List<Eleve> eleves = eleveRepository.findByClasseIdOrderByNomAsc(classeId);
+        List<Map<String, String>> colonnes = colonnesGrille(etabId);
+        Set<String> clesColonnes = colonnes.stream().map(c -> c.get("cle")).collect(Collectors.toSet());
+
+        // Une seule requete pour toute la classe, puis tri en memoire par eleve et par type.
+        Map<Long, Map<String, Note>> notesGrille = new HashMap<>();
+        Map<String, LocalDate> dateParType = new HashMap<>();
+        Map<String, Double> coefficientParType = new HashMap<>();
+        Map<String, String> titreParType = new HashMap<>();
+        Map<String, Integer> nbParType = new HashMap<>();
+        int doublons = 0;
+
+        for (Note n : noteRepository.findParMatiereClasseTrimestre(matiereId, classeId, trimestre)) {
+            String type = Note.normalizeType(n.getType());
+            if (!clesColonnes.contains(type) || n.getEleve() == null) continue;
+            Map<String, Note> parType = notesGrille.computeIfAbsent(n.getEleve().getId(), k -> new HashMap<>());
+            // Les notes arrivent par date croissante : la derniere ecrasee est la plus recente.
+            // Un doublon ne peut venir que de l'ancien ecran, qui distinguait les evaluations
+            // par leur date — on le signale plutot que de le faire disparaitre en silence.
+            if (parType.put(type, n) != null) doublons++;
+            if (n.getDateEvaluation() != null) dateParType.put(type, n.getDateEvaluation());
+            if (n.getCoefficient() != null) coefficientParType.put(type, n.getCoefficient());
+            if (n.getTitre() != null && !n.getTitre().isBlank()) titreParType.put(type, n.getTitre());
+            nbParType.merge(type, 1, Integer::sum);
+        }
+
+        double coefficientMatiere = matiere != null && matiere.getCoefficient() != null
+                ? matiere.getCoefficient() : 1.0;
+        LocalDate aujourdHui = horlogeService.aujourdHui();
+        for (Map<String, String> colonne : colonnes) {
+            String cle = colonne.get("cle");
+            dateParType.putIfAbsent(cle, aujourdHui);
+            coefficientParType.putIfAbsent(cle, coefficientMatiere);
+            nbParType.putIfAbsent(cle, 0);
+        }
+
+        model.addAttribute("modeGrille", true);
+        model.addAttribute("colonnesGrille", colonnes);
+        model.addAttribute("notesGrille", notesGrille);
+        model.addAttribute("dateParType", dateParType);
+        model.addAttribute("coefficientParType", coefficientParType);
+        model.addAttribute("titreParType", titreParType);
+        model.addAttribute("nbParType", nbParType);
+        model.addAttribute("eleves", eleves);
+        model.addAttribute("matiere", matiere);
+        model.addAttribute("classe", classe);
+        model.addAttribute("selectedMatiereId", matiereId);
+        model.addAttribute("selectedClasseId", classeId);
+        model.addAttribute("selectedTrimestre", trimestre);
+        model.addAttribute("selectedType", TYPE_GRILLE);
+        model.addAttribute("selectedCoefficient", coefficientMatiere);
+        model.addAttribute("selectedDate", aujourdHui);
+        if (doublons > 0) {
+            model.addAttribute("avertissementQuota", doublons + " note(s) en double ont été trouvées pour cette "
+                    + "matière ce trimestre (deux évaluations du même type à des dates différentes). "
+                    + "La grille affiche la plus récente ; vérifiez la liste des notes.");
+        }
+
+        long saisies = notesGrille.values().stream()
+                .flatMap(m -> m.values().stream()).filter(n -> n.getValeur() != null).count();
+        model.addAttribute("nbNotesSaisies", saisies);
+        model.addAttribute("nbCasesGrille", (long) eleves.size() * colonnes.size());
+    }
+
+    /**
+     * Enregistre la grille entiere : toutes les colonnes, tous les eleves, en une fois.
+     *
+     * Distinct de {@code /saisie/batch}, qui reste la saisie d'une colonne seule (participation,
+     * TP) et l'import Excel. Les deux pouvaient vivre dans la meme methode, mais la cle de
+     * rapprochement differe — type ici, date la-bas — et les melanger aurait fait des doublons.
+     */
+    @PostMapping("/saisie/grille")
+    public String saveGrille(
+            @RequestParam Long matiereId,
+            @RequestParam Long classeId,
+            @RequestParam Integer trimestre,
+            @RequestParam(defaultValue = "PUBLIE") String statut,
+            @RequestParam Map<String, String> allParams,
+            RedirectAttributes ra) {
+
+        if (isEnseignant() && !isAutorise(matiereId, classeId)) {
+            ra.addFlashAttribute("erreurAuth", "Accès refusé : vous n'êtes pas autorisé pour cette matière ou classe.");
+            return "redirect:/notes/saisie";
+        }
+        Matiere matiere = matiereRepository.findById(matiereId).orElseThrow();
+        Classe classe = classeRepository.findById(classeId).orElseThrow();
+        verifierAppartenanceEtablissement(matiere, classe);
+        Long etabId = etablissementService.getCurrentEtablissementId();
+        anneeScolaireService.verifierModifiable(classe.getAnneeScolaire(), etabId);
+
+        // Pas de controle de quota ici : la grille n'expose qu'une colonne par evaluation
+        // autorisee (NB_DEVOIRS_PAR_TRIMESTRE devoirs et une composition). Elle ne peut donc
+        // pas depasser le quota, et un avertissement a chaque enregistrement n'apprendrait
+        // rien a l'enseignant.
+        Utilisateur saisiePar = etablissementService.getCurrentUtilisateur();
+        LocalDateTime maintenant = horlogeService.maintenant();
+        List<Map<String, String>> colonnes = colonnesGrille(etabId);
+
+        // Les notes existantes de la classe, indexees eleve + type, pour ne pas relire la base
+        // a chaque case : une classe de soixante remplie sur quatre colonnes, c'est 240 cases.
+        Map<String, Note> existantes = new HashMap<>();
+        for (Note n : noteRepository.findParMatiereClasseTrimestre(matiereId, classeId, trimestre)) {
+            if (n.getEleve() == null) continue;
+            existantes.put(n.getEleve().getId() + ":" + Note.normalizeType(n.getType()), n);
+        }
+        Map<Long, Eleve> elevesParId = eleveRepository.findByClasseIdOrderByNomAsc(classeId).stream()
+                .collect(Collectors.toMap(Eleve::getId, e -> e));
+
+        int enregistrees = 0;
+        int ignoresSansAnnee = 0;
+        for (Map<String, String> colonne : colonnes) {
+            String type = colonne.get("cle");
+            LocalDate date = lireDate(allParams.get("date_" + type), horlogeService.aujourdHui());
+            Double coefficient = lireDecimal(allParams.get("coefficient_" + type), 1.0);
+            String titre = allParams.get("titre_" + type);
+
+            for (Map.Entry<Long, Eleve> entree : elevesParId.entrySet()) {
+                String brut = allParams.get("note_" + type + "_" + entree.getKey());
+                if (brut == null || brut.isBlank()) continue;
+                Double valeur = lireDecimal(brut, null);
+                if (valeur == null || valeur < 0 || valeur > 20) continue;
+
+                Eleve eleve = entree.getValue();
+                String anneeScolaire = eleve.getClasse() != null ? eleve.getClasse().getAnneeScolaire() : null;
+                if (anneeScolaire == null || anneeScolaire.isBlank()) {
+                    ignoresSansAnnee++;
+                    continue;
+                }
+
+                Note note = existantes.get(eleve.getId() + ":" + type);
+                if (note == null) note = new Note();
+                note.setEleve(eleve);
+                note.setMatiere(matiere);
+                note.setValeur(valeur);
+                note.setCoefficient(coefficient);
+                note.setType(type);
+                // Le commentaire n'est pas dans la grille : quatre colonnes de notes et quatre
+                // colonnes de commentaires ne tiennent sur aucun ecran. Celui qui existe deja
+                // est conserve plutot qu'efface.
+                if (titre != null && !titre.isBlank()) note.setTitre(titre);
+                note.setTrimestre(trimestre);
+                note.setAnneeScolaire(anneeScolaire);
+                note.setDateEvaluation(date);
+                note.setStatut(statut);
+                note.setSaisieAt(maintenant);
+                if (saisiePar != null) note.setSaisieParId(saisiePar.getId());
+                noteRepository.save(note);
+                enregistrees++;
+            }
+        }
+
+        if (ignoresSansAnnee > 0) {
+            ra.addFlashAttribute("erreurAuth", ignoresSansAnnee
+                    + " note(s) non enregistrée(s) : élève(s) sans classe ou sans année scolaire définie.");
+        }
+        return "redirect:/notes/saisie?matiereId=" + matiereId + "&classeId=" + classeId
+                + "&trimestre=" + trimestre + "&type=" + TYPE_GRILLE + "&saved=" + enregistrees;
+    }
+
+    /** Une date de formulaire, ou la valeur de repli si le navigateur n'a rien envoye. */
+    private LocalDate lireDate(String valeur, LocalDate parDefaut) {
+        if (valeur == null || valeur.isBlank()) return parDefaut;
+        try {
+            return LocalDate.parse(valeur.trim());
+        } catch (java.time.format.DateTimeParseException e) {
+            return parDefaut;
+        }
+    }
+
+    /** Un nombre de formulaire, virgule decimale acceptee comme on l'ecrit en francais. */
+    private Double lireDecimal(String valeur, Double parDefaut) {
+        if (valeur == null || valeur.isBlank()) return parDefaut;
+        try {
+            return Double.parseDouble(valeur.trim().replace(",", "."));
+        } catch (NumberFormatException e) {
+            return parDefaut;
+        }
     }
 
     /**
@@ -744,6 +995,10 @@ public class NoteController {
         model.addAttribute("utilisateurConnecte", etablissementService.getCurrentUtilisateur());
         model.addAttribute("matieres", matiereRepository.findByEtablissementIdOrderByNomAsc(etabId));
         model.addAttribute("classes", classeRepository.findByEtablissementId(etabId));
+        // L'import Excel porte toujours sur une seule evaluation. Pose explicitement a faux :
+        // sans cet attribut, les expressions composees du gabarit tombent sur un null que
+        // SpEL refuse de convertir en booleen, et l'apercu d'import n'apparait jamais.
+        model.addAttribute("modeGrille", false);
         String vue = isEnseignant() ? "notes-saisie-enseignant" : "notes-saisie";
 
         if (isEnseignant() && !isAutorise(matiereId, classeId)) {

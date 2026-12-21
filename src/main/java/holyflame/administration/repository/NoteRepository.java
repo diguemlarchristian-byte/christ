@@ -41,6 +41,19 @@ public interface NoteRepository extends JpaRepository<Note, Long> {
     List<Note> findTopByMatiereAndClasse(@Param("matiereId") Long matiereId,
                                          @Param("classeId") Long classeId);
 
+    /**
+     * Toutes les notes d'une classe pour une matiere et un trimestre, en une requete.
+     *
+     * La saisie en grille affiche Devoir 1, Devoir 2, Devoir 3 et composition cote a cote :
+     * interroger eleve par eleve ferait soixante requetes pour une classe de soixante, alors
+     * que l'enseignant attend la page devant lui.
+     */
+    @Query("SELECT n FROM Note n WHERE n.matiere.id = :matiereId AND n.eleve.classe.id = :classeId "
+         + "AND n.trimestre = :trimestre ORDER BY n.dateEvaluation ASC")
+    List<Note> findParMatiereClasseTrimestre(@Param("matiereId") Long matiereId,
+                                             @Param("classeId") Long classeId,
+                                             @Param("trimestre") Integer trimestre);
+
     // Notes saisies par un utilisateur
     List<Note> findBySaisieParIdOrderBySaisieAtDesc(Long saisieParId);
 

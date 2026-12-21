@@ -113,24 +113,25 @@
                         </div>
                         <div class="space-y-1">
                             <label class="font-label-sm text-on-surface-variant uppercase">Type</label>
-                            <select
+                            <select id="type-select-mobile"
                                 class="w-full bg-surface border border-outline-variant rounded-lg px-md py-2.5 text-sm"
                                 name="type" required="required">
-                                <option value="DEVOIR">Devoir 1</option>
-                                <option value="DEVOIR2">Devoir 2</option>
-                                <option value="DEVOIR3">Devoir 3</option>
-                                <option value="EXAMEN">Examen</option>
+                                <option value="GRILLE">Devoirs + composition</option>
+                                <option value="DEVOIR">Devoir 1 seul</option>
+                                <option value="DEVOIR2">Devoir 2 seul</option>
+                                <option value="DEVOIR3">Devoir 3 seul</option>
+                                <option value="EXAMEN">Composition seule</option>
                                 <option value="PARTICIPATION">Participation</option>
                                 <option value="TP">Travaux pratiques</option>
                             </select>
                         </div>
                     </div>
-                    <div class="space-y-1">
+                    <div class="space-y-1 champ-evaluation-unique">
                         <label class="font-label-sm text-on-surface-variant uppercase">Titre de l'évaluation</label>
                         <input class="w-full bg-surface border border-outline-variant rounded-lg px-md py-2.5 text-sm"
                             name="titre" placeholder="ex: Devoir Surveillé n°2" type="text" />
                     </div>
-                    <div class="grid grid-cols-2 gap-md">
+                    <div class="grid grid-cols-2 gap-md champ-evaluation-unique">
                         <div class="space-y-1">
                             <label class="font-label-sm text-on-surface-variant uppercase">Coefficient</label>
                             <input id="coefficient-input-mobile"
@@ -155,12 +156,34 @@
                     (function () {
                         var select = document.getElementById('matiere-select-mobile');
                         var coef = document.getElementById('coefficient-input-mobile');
-                        if (!select || !coef) return;
-                        select.addEventListener('change', function () {
-                            var opt = select.options[select.selectedIndex];
-                            var c = opt ? opt.getAttribute('data-coefficient') : null;
-                            if (c) coef.value = c;
-                        });
+                        if (select && coef) {
+                            select.addEventListener('change', function () {
+                                var opt = select.options[select.selectedIndex];
+                                var c = opt ? opt.getAttribute('data-coefficient') : null;
+                                if (c) coef.value = c;
+                            });
+                        }
+
+                        // Meme regle que sur grand ecran : un champ obligatoire masque bloque
+                        // l'envoi sans message visible.
+                        var type = document.getElementById('type-select-mobile');
+                        var champs = document.querySelectorAll('#notes-saisie-mobile-section .champ-evaluation-unique');
+                        function ajusterChamps() {
+                            var grille = !type || type.value === 'GRILLE';
+                            champs.forEach(function (champ) {
+                                champ.hidden = grille;
+                                champ.querySelectorAll('input').forEach(function (input) {
+                                    if (grille) {
+                                        if (input.required) input.dataset.etaitRequis = '1';
+                                        input.required = false;
+                                    } else if (input.dataset.etaitRequis) {
+                                        input.required = true;
+                                    }
+                                });
+                            });
+                        }
+                        if (type) type.addEventListener('change', ajusterChamps);
+                        ajusterChamps();
                     })();
                 </script>
             </div>
@@ -185,9 +208,9 @@
                             <p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Évaluation</p>
                             <p class="font-label-md flex items-center gap-xs"><span
                                     class="material-symbols-outlined text-primary text-[16px]">assignment</span><span
-                                    th:text="${selectedTitre != null ? selectedTitre : selectedType}">Eval</span></p>
+                                    th:text="${modeGrille == true} ? 'Devoirs + composition' : (${selectedTitre != null} ? ${selectedTitre} : ${selectedType})">Eval</span></p>
                         </div>
-                        <div>
+                        <div th:unless="${modeGrille}">
                             <p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Date</p>
                             <p class="font-label-md flex items-center gap-xs"><span
                                     class="material-symbols-outlined text-primary text-[16px]">event</span><span
@@ -200,18 +223,68 @@
                     </a>
                 </div>
 
-                <div class="bg-primary text-on-primary rounded-xl p-md">
+                <div class="bg-primary text-on-primary rounded-xl p-md"
+                    th:with="total=${modeGrille == true} ? ${nbCasesGrille} : ${eleves.size()}">
                     <p class="font-label-sm text-label-sm text-primary-fixed uppercase tracking-wider">Progression</p>
                     <p class="font-headline-sm text-headline-sm"
-                        th:text="${nbNotesSaisies} + ' / ' + ${eleves.size()} + ' notes'">0 / 0</p>
+                        th:text="${nbNotesSaisies} + ' / ' + ${total} + ' notes'">0 / 0</p>
                     <div class="w-full bg-white/20 h-1.5 rounded-full overflow-hidden mt-sm">
                         <div class="bg-white h-full"
-                            th:style="'width:' + (${eleves.size() > 0 ? (nbNotesSaisies * 100 / eleves.size()) : 0}) + '%'">
+                            th:style="'width:' + (${total > 0 ? (nbNotesSaisies * 100 / total) : 0}) + '%'">
                         </div>
                     </div>
                 </div>
 
-                <div class="relative">
+                <!-- ─────────────────────────────────────────────────────────────
+                     Grille sur telephone : une carte par eleve, les evaluations en
+                     ligne dessous. Un tableau de quatre colonnes ne se lit pas sur un
+                     ecran de telephone, et c'est souvent la que l'enseignant saisit.
+                     ───────────────────────────────────────────────────────────── -->
+                <form id="grille-form-mobile" method="post" th:action="@{/notes/saisie/grille}"
+                    th:if="${modeGrille}" class="space-y-sm">
+                    <input name="matiereId" th:value="${selectedMatiereId}" type="hidden" />
+                    <input name="classeId" th:value="${selectedClasseId}" type="hidden" />
+                    <input name="trimestre" th:value="${selectedTrimestre}" type="hidden" />
+
+                    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md space-y-sm">
+                        <p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Dates et coefficients</p>
+                        <div class="flex items-center gap-sm" th:each="col : ${colonnesGrille}">
+                            <span class="font-label-md text-sm w-28 shrink-0" th:text="${col.libelle}">Devoir</span>
+                            <input class="flex-1 min-w-0 bg-surface border border-outline-variant rounded px-2 py-1 text-xs"
+                                th:name="'date_' + ${col.cle}" th:value="${dateParType[col.cle]}" type="date" />
+                            <input class="w-16 shrink-0 bg-surface border border-outline-variant rounded px-2 py-1 text-xs text-center"
+                                min="0.5" step="0.5" type="number"
+                                th:name="'coefficient_' + ${col.cle}"
+                                th:value="${coefficientParType[col.cle]}" />
+                        </div>
+                    </div>
+
+                    <div class="bg-surface-container-lowest border border-outline-variant rounded-xl p-md"
+                        th:each="e, iStat : ${eleves}">
+                        <div class="flex items-center gap-sm mb-sm">
+                            <div class="w-9 h-9 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed-variant font-bold text-[13px] shrink-0"
+                                th:text="${#strings.isEmpty(e.prenom) ? '' : #strings.substring(e.prenom,0,1)} + ${#strings.isEmpty(e.nom) ? '' : #strings.substring(e.nom,0,1)}">
+                                --</div>
+                            <div class="flex-1 min-w-0">
+                                <p class="font-label-md text-sm truncate" th:text="${e.nom} + ' ' + ${e.prenom}">Nom</p>
+                                <p class="text-[11px] text-on-surface-variant" th:text="${e.matricule}">Matricule</p>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-sm">
+                            <label class="flex items-center gap-xs" th:each="col : ${colonnesGrille}">
+                                <span class="text-[11px] text-on-surface-variant flex-1 min-w-0 truncate"
+                                    th:text="${col.libelle}">Devoir</span>
+                                <input
+                                    class="w-14 shrink-0 bg-surface border border-outline-variant rounded-lg text-center font-bold py-1 text-sm"
+                                    max="20" min="0" step="0.5" type="number"
+                                    th:name="'note_' + ${col.cle} + '_' + ${e.id}"
+                                    th:value="${notesGrille[e.id] != null and notesGrille[e.id][col.cle] != null} ? ${notesGrille[e.id][col.cle].valeur} : ''" />
+                            </label>
+                        </div>
+                    </div>
+                </form>
+
+                <div class="relative" th:unless="${modeGrille}">
                     <span
                         class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
                     <input
@@ -220,14 +293,15 @@
                 </div>
                 <select
                     class="w-full bg-surface-container-lowest border border-outline-variant rounded-xl px-md py-2.5 text-sm"
-                    id="tri-select-mobile">
+                    id="tri-select-mobile" th:unless="${modeGrille}">
                     <option value="nom-asc">Nom (A-Z)</option>
                     <option value="nom-desc">Nom (Z-A)</option>
                     <option value="note-desc">Note (haute-basse)</option>
                     <option value="note-asc">Note (basse-haute)</option>
                 </select>
 
-                <form id="grades-form-mobile" method="post" th:action="@{/notes/saisie/batch}">
+                <form id="grades-form-mobile" method="post" th:action="@{/notes/saisie/batch}"
+                    th:unless="${modeGrille}">
                     <input name="matiereId" th:value="${selectedMatiereId}" type="hidden" />
                     <input name="classeId" th:value="${selectedClasseId}" type="hidden" />
                     <input name="trimestre" th:value="${selectedTrimestre}" type="hidden" />
@@ -278,9 +352,26 @@
             </div>
         </main>
 
+        <!-- Barre d'actions fixe, mode grille -->
+        <div class="fixed bottom-0 left-0 w-full z-30 bg-surface-container-lowest border-t border-outline-variant shadow-lg px-md py-sm space-y-sm"
+            th:if="${eleves != null and modeGrille == true}">
+            <div class="flex items-center gap-sm">
+                <button
+                    class="flex-1 flex items-center justify-center gap-xs px-2 py-2.5 border border-outline text-on-surface rounded-lg font-label-md text-xs"
+                    form="grille-form-mobile" name="statut" type="submit" value="BROUILLON">
+                    <span class="material-symbols-outlined text-[18px]">edit_note</span> Brouillon
+                </button>
+                <button
+                    class="flex-[2] flex items-center justify-center gap-xs px-2 py-2.5 bg-primary text-on-primary rounded-lg font-label-md text-xs"
+                    form="grille-form-mobile" name="statut" type="submit" value="PUBLIE">
+                    <span class="material-symbols-outlined text-[18px]">save</span> Enregistrer
+                </button>
+            </div>
+        </div>
+
         <!-- Barre d'actions fixe (etape 2) -->
         <div class="fixed bottom-0 left-0 w-full z-30 bg-surface-container-lowest border-t border-outline-variant shadow-lg px-md py-sm space-y-sm"
-            th:if="${eleves != null}">
+            th:if="${eleves != null and modeGrille != true}">
             <label th:if="${avertissementQuota}"
                 class="flex items-center gap-xs text-amber-900 bg-amber-50 rounded-lg px-sm py-xs text-[11px] font-label-sm cursor-pointer">
                 <input form="grades-form-mobile" name="confirmerQuota" type="checkbox" value="true" />
@@ -300,12 +391,12 @@
                 <button
                     class="flex-1 flex items-center justify-center gap-xs px-2 py-2.5 border border-outline text-on-surface rounded-lg font-label-md text-xs"
                     form="grades-form-mobile" name="statut" type="submit" value="BROUILLON">
-                    <span class="material-symbols-outlined text-[18px]">save</span> Brouillon
+                    <span class="material-symbols-outlined text-[18px]">edit_note</span> Brouillon
                 </button>
                 <button
                     class="flex-1 flex items-center justify-center gap-xs px-2 py-2.5 bg-primary text-on-primary rounded-lg font-label-md text-xs"
                     form="grades-form-mobile" name="statut" type="submit" value="PUBLIE">
-                    <span class="material-symbols-outlined text-[18px]">publish</span> Publier
+                    <span class="material-symbols-outlined text-[18px]">save</span> Enregistrer
                 </button>
             </div>
             <button
@@ -533,7 +624,7 @@
     </script>
     </div>
     <!-- ===================== VERSION DESKTOP ===================== -->
-    <div class="hidden md:contents">
+    <div class="hidden md:contents" id="notes-saisie-desktop-section">
         <!-- Menu lateral -->
         <aside class="w-sidebar-width h-screen fixed left-0 top-0 bg-tertiary flex flex-col py-lg z-50 overflow-y-auto">
             <div class="px-lg mb-xl">
@@ -682,30 +773,36 @@
                         </div>
                         <div class="space-y-1">
                             <label class="font-label-sm text-on-surface-variant uppercase">Type d'evaluation</label>
-                            <select
+                            <!-- La grille d'abord, et selectionnee : c'est la saisie de tous les jours.
+                                 Les types un par un restent dessous pour la participation et les TP,
+                                 que l'enseignant ne saisit qu'occasionnellement. -->
+                            <select id="type-select-desktop"
                                 class="w-full bg-surface border border-outline-variant rounded-lg px-md py-2 focus:ring-primary focus:border-primary outline-none"
                                 name="type" required="required">
-                                <option value="DEVOIR">Devoir 1</option>
-                                <option value="DEVOIR2">Devoir 2</option>
-                                <option value="DEVOIR3">Devoir 3</option>
-                                <option value="EXAMEN">Examen</option>
+                                <option value="GRILLE">Devoirs + composition (tout en une fois)</option>
+                                <option value="DEVOIR">Devoir 1 seul</option>
+                                <option value="DEVOIR2">Devoir 2 seul</option>
+                                <option value="DEVOIR3">Devoir 3 seul</option>
+                                <option value="EXAMEN">Composition seule</option>
                                 <option value="PARTICIPATION">Participation</option>
                                 <option value="TP">Travaux pratiques</option>
                             </select>
                         </div>
-                        <div class="space-y-1 md:col-span-2">
+                        <!-- Titre, coefficient et date ne concernent qu'une evaluation isolee. En
+                             grille, chaque colonne porte les siens : ces trois champs disparaissent. -->
+                        <div class="space-y-1 md:col-span-2 champ-evaluation-unique">
                             <label class="font-label-sm text-on-surface-variant uppercase">Titre de l'evaluation</label>
                             <input
                                 class="w-full bg-surface border border-outline-variant rounded-lg px-md py-2 focus:ring-primary focus:border-primary outline-none"
                                 name="titre" placeholder="ex: Devoir Surveille n°2" type="text" />
                         </div>
-                        <div class="space-y-1">
+                        <div class="space-y-1 champ-evaluation-unique">
                             <label class="font-label-sm text-on-surface-variant uppercase">Coefficient</label>
                             <input id="coefficient-input-desktop"
                                 class="w-full bg-surface border border-outline-variant rounded-lg px-md py-2 focus:ring-primary focus:border-primary outline-none"
                                 min="0.5" name="coefficient" step="0.5" type="number" value="1" />
                         </div>
-                        <div class="space-y-1">
+                        <div class="space-y-1 champ-evaluation-unique">
                             <label class="font-label-sm text-on-surface-variant uppercase">Date</label>
                             <input
                                 class="w-full bg-surface border border-outline-variant rounded-lg px-md py-2 focus:ring-primary focus:border-primary outline-none"
@@ -722,12 +819,35 @@
                         (function () {
                             var select = document.getElementById('matiere-select-desktop');
                             var coef = document.getElementById('coefficient-input-desktop');
-                            if (!select || !coef) return;
-                            select.addEventListener('change', function () {
-                                var opt = select.options[select.selectedIndex];
-                                var c = opt ? opt.getAttribute('data-coefficient') : null;
-                                if (c) coef.value = c;
-                            });
+                            if (select && coef) {
+                                select.addEventListener('change', function () {
+                                    var opt = select.options[select.selectedIndex];
+                                    var c = opt ? opt.getAttribute('data-coefficient') : null;
+                                    if (c) coef.value = c;
+                                });
+                            }
+
+                            // Un champ « required » masque empeche l'envoi du formulaire sans
+                            // que rien ne s'affiche : on retire l'obligation en meme temps
+                            // qu'on cache le champ.
+                            var type = document.getElementById('type-select-desktop');
+                            var champs = document.querySelectorAll('#notes-saisie-desktop-section .champ-evaluation-unique');
+                            function ajusterChamps() {
+                                var grille = !type || type.value === 'GRILLE';
+                                champs.forEach(function (champ) {
+                                    champ.hidden = grille;
+                                    champ.querySelectorAll('input').forEach(function (input) {
+                                        if (grille) {
+                                            if (input.required) input.dataset.etaitRequis = '1';
+                                            input.required = false;
+                                        } else if (input.dataset.etaitRequis) {
+                                            input.required = true;
+                                        }
+                                    });
+                                });
+                            }
+                            if (type) type.addEventListener('change', ajusterChamps);
+                            ajusterChamps();
                         })();
                     </script>
                 </div>
@@ -753,10 +873,12 @@
                                 <p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Evaluation</p>
                                 <p class="font-label-md text-label-md flex items-center gap-xs"><span
                                         class="material-symbols-outlined text-primary text-[18px]">assignment</span><span
-                                        th:text="${selectedTitre != null ? selectedTitre : selectedType}">Evaluation</span>
+                                        th:text="${modeGrille == true} ? 'Devoirs + composition' : (${selectedTitre != null} ? ${selectedTitre} : ${selectedType})">Evaluation</span>
                                 </p>
                             </div>
-                            <div>
+                            <!-- En grille, chaque colonne porte sa propre date : une date unique
+                                 en tete n'aurait aucun sens. -->
+                            <div th:unless="${modeGrille}">
                                 <p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Date</p>
                                 <p class="font-label-md text-label-md flex items-center gap-xs"><span
                                         class="material-symbols-outlined text-primary text-[18px]">event</span><span
@@ -767,23 +889,196 @@
                                 <span class="material-symbols-outlined text-[18px]">tune</span> Modifier les filtres
                             </a>
                         </div>
-                        <div class="bg-primary text-on-primary rounded-xl p-lg flex flex-col justify-center">
+                        <div class="bg-primary text-on-primary rounded-xl p-lg flex flex-col justify-center"
+                            th:with="total=${modeGrille == true} ? ${nbCasesGrille} : ${eleves.size()}">
                             <p class="font-label-sm text-label-sm text-primary-fixed uppercase tracking-wider">
                                 Progression de la saisie</p>
                             <p class="font-headline-lg text-headline-lg"
-                                th:text="${nbNotesSaisies} + ' / ' + ${eleves.size()} + ' notes'">0 / 0 notes</p>
+                                th:text="${nbNotesSaisies} + ' / ' + ${total} + ' notes'">0 / 0 notes</p>
                             <div class="w-full bg-white/20 h-1.5 rounded-full overflow-hidden mt-sm">
                                 <div class="bg-white h-full"
-                                    th:style="'width:' + (${eleves.size() > 0 ? (nbNotesSaisies * 100 / eleves.size()) : 0}) + '%'">
+                                    th:style="'width:' + (${total > 0 ? (nbNotesSaisies * 100 / total) : 0}) + '%'">
                                 </div>
                             </div>
                             <p class="font-label-sm text-label-sm text-primary-fixed mt-xs"
-                                th:text="${eleves.size() > 0 ? (nbNotesSaisies * 100 / eleves.size()) : 0} + '% complete'">
-                                0% complete</p>
+                                th:text="${total > 0 ? (nbNotesSaisies * 100 / total) : 0} + '% complété'">
+                                0% complété</p>
                         </div>
                     </div>
 
-                    <div
+                    <!-- ─────────────────────────────────────────────────────────────
+                         Saisie en grille : toutes les evaluations du trimestre cote a cote.
+
+                         Les enseignants remplissaient une colonne, revenaient au filtre,
+                         changeaient le type, recommencaient — trois ou quatre allers-retours
+                         par matiere et par classe. Ils voient maintenant Devoir 1, Devoir 2
+                         (Devoir 3 si l'etablissement en autorise trois) et la composition sur
+                         la meme ligne que l'eleve.
+                         ───────────────────────────────────────────────────────────── -->
+                    <div th:if="${modeGrille}"
+                        class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm overflow-hidden">
+                        <div class="px-lg py-md border-b border-outline-variant flex items-center justify-between flex-wrap gap-md">
+                            <div class="flex items-center gap-md flex-wrap">
+                                <h2 class="font-headline-sm text-headline-sm">Liste des élèves</h2>
+                                <span class="bg-secondary-container text-on-surface-variant px-sm py-xs rounded-full font-label-sm text-label-sm"
+                                    th:text="'Coeff. matière ' + ${selectedCoefficient}">Coeff. matière 1</span>
+                            </div>
+                            <p class="font-label-sm text-label-sm text-on-surface-variant">
+                                Laissez vide ce qui n'est pas encore noté.
+                            </p>
+                        </div>
+                        <form id="grille-form" method="post" th:action="@{/notes/saisie/grille}">
+                            <input name="matiereId" th:value="${selectedMatiereId}" type="hidden" />
+                            <input name="classeId" th:value="${selectedClasseId}" type="hidden" />
+                            <input name="trimestre" th:value="${selectedTrimestre}" type="hidden" />
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left zebra-table">
+                                    <thead class="bg-surface-container-high">
+                                        <tr>
+                                            <th class="px-lg py-md font-label-sm text-label-sm text-on-surface-variant uppercase">
+                                                #</th>
+                                            <th class="px-lg py-md font-label-sm text-label-sm text-on-surface-variant uppercase">
+                                                Élève</th>
+                                            <!-- Chaque colonne porte sa date et son coefficient : un devoir
+                                                 et une composition ne se passent pas le meme jour et ne
+                                                 pesent pas le meme poids dans la moyenne. -->
+                                            <th class="px-md py-sm align-top" th:each="col : ${colonnesGrille}">
+                                                <p class="font-label-sm text-label-sm text-on-surface uppercase text-center"
+                                                    th:text="${col.libelle}">Devoir</p>
+                                                <div class="flex flex-col gap-1 mt-1 items-center">
+                                                    <input class="w-32 bg-surface border border-outline-variant rounded px-1 py-0.5 text-[11px] text-center"
+                                                        th:name="'date_' + ${col.cle}"
+                                                        th:value="${dateParType[col.cle]}" type="date" />
+                                                    <input class="w-20 bg-surface border border-outline-variant rounded px-1 py-0.5 text-[11px] text-center"
+                                                        min="0.5" step="0.5" type="number"
+                                                        th:name="'coefficient_' + ${col.cle}"
+                                                        th:value="${coefficientParType[col.cle]}"
+                                                        th:title="'Coefficient de ' + ${col.libelle}" />
+                                                </div>
+                                            </th>
+                                            <th class="px-lg py-md font-label-sm text-label-sm text-on-surface-variant uppercase text-center">
+                                                Moyenne</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-outline-variant">
+                                        <tr class="hover:bg-primary-fixed/5 transition-colors"
+                                            th:each="e, iStat : ${eleves}">
+                                            <td class="px-lg py-sm text-on-surface-variant"
+                                                th:text="${#numbers.formatInteger(iStat.count,2)}">01</td>
+                                            <td class="px-lg py-sm">
+                                                <p class="font-label-md text-label-md text-on-surface"
+                                                    th:text="${e.nom} + ' ' + ${e.prenom}">Nom Élève</p>
+                                                <p class="text-[12px] text-on-surface-variant"
+                                                    th:text="'Matricule : ' + ${e.matricule}">Matricule</p>
+                                            </td>
+                                            <td class="px-md py-sm" th:each="col : ${colonnesGrille}">
+                                                <div class="flex justify-center">
+                                                    <input
+                                                        class="note-grille w-16 bg-surface-container-lowest border border-outline-variant focus:ring-2 focus:ring-primary focus:border-primary rounded-lg text-center font-bold py-1 outline-none"
+                                                        max="20" min="0" step="0.5" type="number"
+                                                        th:name="'note_' + ${col.cle} + '_' + ${e.id}"
+                                                        th:value="${notesGrille[e.id] != null and notesGrille[e.id][col.cle] != null} ? ${notesGrille[e.id][col.cle].valeur} : ''"
+                                                        th:attr="data-eleve=${e.id}" />
+                                                </div>
+                                            </td>
+                                            <!-- Calculee par le navigateur pendant la frappe : l'enseignant
+                                                 repere une note aberrante avant d'enregistrer, pas apres. -->
+                                            <td class="px-lg py-sm text-center font-bold text-primary"
+                                                th:attr="data-moyenne-eleve=${e.id}">—</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </form>
+                    </div>
+
+                    <div class="h-24" th:if="${modeGrille}"></div>
+                    <div th:if="${modeGrille}"
+                        class="fixed bottom-0 right-0 left-[260px] z-30 bg-surface-container-lowest border-t border-outline-variant shadow-lg px-lg py-md flex items-center justify-between flex-wrap gap-md">
+                        <div class="flex items-center gap-sm text-on-surface-variant">
+                            <span class="material-symbols-outlined text-[20px]" id="statut-icon-grille">cloud_done</span>
+                            <p class="text-label-sm font-label-sm" id="statut-modifications-grille">Aucune modification
+                                non enregistrée.</p>
+                        </div>
+                        <div class="flex items-center gap-sm">
+                            <button
+                                class="flex items-center gap-xs px-md py-2 border border-outline text-on-surface hover:bg-surface-container-high transition-all rounded-lg font-label-md"
+                                form="grille-form" name="statut" type="submit" value="BROUILLON">
+                                <span class="material-symbols-outlined text-[20px]">edit_note</span> Garder en brouillon
+                            </button>
+                            <button
+                                class="flex items-center gap-xs px-lg py-2 bg-primary text-on-primary hover:opacity-90 transition-all rounded-lg font-label-md"
+                                form="grille-form" name="statut" type="submit" value="PUBLIE">
+                                <span class="material-symbols-outlined text-[20px]">save</span> Enregistrer
+                            </button>
+                        </div>
+                    </div>
+
+                    <script th:if="${modeGrille}">
+                        (function () {
+                            var form = document.getElementById('grille-form');
+                            if (!form) return;
+                            var cases = form.querySelectorAll('.note-grille');
+                            var modifiees = 0;
+
+                            function moyenne(eleveId) {
+                                var cellule = document.querySelector('[data-moyenne-eleve="' + eleveId + '"]');
+                                if (!cellule) return;
+                                var somme = 0, poids = 0;
+                                form.querySelectorAll('.note-grille[data-eleve="' + eleveId + '"]').forEach(function (input) {
+                                    var v = parseFloat(String(input.value).replace(',', '.'));
+                                    if (isNaN(v)) return;
+                                    // Le coefficient de la colonne vit dans l'en-tete de son tableau.
+                                    var entete = form.querySelector('[name="coefficient_' + input.name.split('_')[1] + '"]');
+                                    var c = entete ? parseFloat(entete.value) : 1;
+                                    if (isNaN(c) || c <= 0) c = 1;
+                                    somme += v * c;
+                                    poids += c;
+                                });
+                                cellule.textContent = poids > 0 ? (somme / poids).toFixed(2) : '—';
+                            }
+
+                            function etat() {
+                                var txt = document.getElementById('statut-modifications-grille');
+                                var icone = document.getElementById('statut-icon-grille');
+                                if (!txt || !icone) return;
+                                if (modifiees > 0) {
+                                    txt.textContent = modifiees + ' modification(s) non enregistrée(s).';
+                                    icone.textContent = 'cloud_off';
+                                } else {
+                                    txt.textContent = 'Aucune modification non enregistrée.';
+                                    icone.textContent = 'cloud_done';
+                                }
+                            }
+
+                            cases.forEach(function (input) {
+                                input.dataset.origine = input.value;
+                                input.addEventListener('input', function () {
+                                    modifiees = 0;
+                                    cases.forEach(function (c) {
+                                        if (c.value !== c.dataset.origine) modifiees++;
+                                    });
+                                    etat();
+                                    moyenne(input.dataset.eleve);
+                                });
+                                // Entree passe a l'eleve suivant dans la meme colonne : on saisit
+                                // une colonne de haut en bas, pas une ligne de gauche a droite.
+                                input.addEventListener('keydown', function (ev) {
+                                    if (ev.key !== 'Enter') return;
+                                    ev.preventDefault();
+                                    var liste = Array.prototype.slice.call(
+                                        form.querySelectorAll('[name^="note_' + input.name.split('_')[1] + '_"]'));
+                                    var i = liste.indexOf(input);
+                                    if (i > -1 && liste[i + 1]) liste[i + 1].focus();
+                                });
+                            });
+                            document.querySelectorAll('[data-moyenne-eleve]').forEach(function (cellule) {
+                                moyenne(cellule.getAttribute('data-moyenne-eleve'));
+                            });
+                        })();
+                    </script>
+
+                    <div th:unless="${modeGrille}"
                         class="bg-surface-container-lowest border border-outline-variant rounded-xl shadow-sm overflow-hidden">
                         <div
                             class="px-lg py-md border-b border-outline-variant flex items-center justify-between flex-wrap gap-md">
@@ -802,7 +1097,7 @@
                                             style="font-variation-settings: 'FILL' 1">edit_note</span> Brouillon</span>
                                     <span class="flex items-center gap-1"><span
                                             class="material-symbols-outlined text-green-600 text-[16px]"
-                                            style="font-variation-settings: 'FILL' 1">check_circle</span> Publiee</span>
+                                            style="font-variation-settings: 'FILL' 1">check_circle</span> Enregistrée</span>
                                 </div>
                             </div>
                             <div class="flex items-center gap-sm">
@@ -901,8 +1196,8 @@
                         </form>
                     </div>
 
-                    <div class="h-24"></div>
-                    <div
+                    <div class="h-24" th:unless="${modeGrille}"></div>
+                    <div th:unless="${modeGrille}"
                         class="fixed bottom-0 right-0 left-[260px] z-30 bg-surface-container-lowest border-t border-outline-variant shadow-lg px-lg py-md flex items-center justify-between flex-wrap gap-md">
                         <div class="flex items-center gap-sm text-on-surface-variant">
                             <span class="material-symbols-outlined text-[20px]"
@@ -945,12 +1240,15 @@
                             <button
                                 class="flex items-center gap-xs px-md py-2 border border-outline text-on-surface hover:bg-surface-container-high transition-all rounded-lg font-label-md"
                                 form="grades-form" name="statut" type="submit" value="BROUILLON">
-                                <span class="material-symbols-outlined text-[20px]">save</span> Enregistrer le brouillon
+                                <span class="material-symbols-outlined text-[20px]">edit_note</span> Garder en brouillon
                             </button>
+                            <!-- « Enregistrer », plus « Publier » : depuis que l'administration decide
+                                 ce que voient les familles, publier n'est plus le geste de l'enseignant.
+                                 Il enregistre sa note, un point c'est tout. -->
                             <button
-                                class="flex items-center gap-xs px-md py-2 bg-primary text-on-primary hover:opacity-90 transition-all rounded-lg font-label-md"
+                                class="flex items-center gap-xs px-lg py-2 bg-primary text-on-primary hover:opacity-90 transition-all rounded-lg font-label-md"
                                 form="grades-form" name="statut" type="submit" value="PUBLIE">
-                                <span class="material-symbols-outlined text-[20px]">publish</span> Publier les notes
+                                <span class="material-symbols-outlined text-[20px]">save</span> Enregistrer
                             </button>
                         </div>
                     </div>

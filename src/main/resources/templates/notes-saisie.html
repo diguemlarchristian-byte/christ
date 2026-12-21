@@ -419,12 +419,14 @@
                     <button
                         class="flex items-center gap-xs px-md py-2 border border-outline text-on-surface hover:bg-surface-container-high transition-all rounded-lg font-label-md"
                         form="grades-form" name="statut" type="submit" value="BROUILLON">
-                        <span class="material-symbols-outlined text-[20px]">save</span> Enregistrer en brouillon
+                        <span class="material-symbols-outlined text-[20px]">edit_note</span> Garder en brouillon
                     </button>
+                    <!-- « Enregistrer » et non « Publier » : ce que les familles voient est
+                         decide ailleurs, sur l'ecran des notes, par l'administration. -->
                     <button
-                        class="flex items-center gap-xs px-md py-2 bg-primary text-on-primary hover:opacity-90 transition-all rounded-lg font-label-md"
+                        class="flex items-center gap-xs px-lg py-2 bg-primary text-on-primary hover:opacity-90 transition-all rounded-lg font-label-md"
                         form="grades-form" name="statut" type="submit" value="PUBLIE">
-                        <span class="material-symbols-outlined text-[20px]">publish</span> Publier les notes
+                        <span class="material-symbols-outlined text-[20px]">save</span> Enregistrer
                     </button>
                 </div>
             </div>
