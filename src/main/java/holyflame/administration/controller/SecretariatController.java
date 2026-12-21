@@ -415,13 +415,18 @@ public class SecretariatController {
         public String mereTelephone;
         public String mereEmail;
         public boolean valide;
-        public String statut; // VALIDE, NOM_MANQUANT, CLASSE_MANQUANTE, CLASSE_INTROUVABLE, DATE_INVALIDE
+        public String statut; // VALIDE, NOM_MANQUANT, CLASSE_MANQUANTE, CLASSE_INTROUVABLE, CLASSE_AMBIGUE, DATE_INVALIDE
     }
 
     @GetMapping("/eleves/import")
     public String importForm(Model model) {
         Long etabId = etablissementService.getCurrentEtablissementId();
-        model.addAttribute("classes", classeRepository.findByEtablissementId(etabId));
+        List<Classe> classes = classeRepository.findByEtablissementId(etabId);
+        model.addAttribute("classes", classes);
+        // Les noms attendus s'affichent avant le televersement, pas seulement apres l'echec :
+        // mieux vaut un fichier juste du premier coup qu'un diagnostic apres coup.
+        model.addAttribute("nomsDeClasses",
+            nomsDeClasses(classes, etablissementService.getAnneeScolaireActive()));
         model.addAttribute("utilisateurConnecte", etablissementService.getCurrentUtilisateur());
         return "secretariat-eleves-import";
     }
@@ -453,15 +458,49 @@ public class SecretariatController {
             sheet.setColumnWidth(i, 20 * 256);
         }
 
+        // Les classes de l'ecole, pas une classe inventee. Le modele livrait « 6eme A » en
+        // exemple : une classe qui n'existe nulle part, que la secretaire televersait telle
+        // quelle et qui revenait « introuvable » sans explication. Pire, le jour ou le nom
+        // tombait juste, c'est une eleve fictive qui entrait dans le registre.
+        List<String> nomsClasses = nomsDeClasses(
+            classeRepository.findByEtablissementId(etablissementService.getCurrentEtablissementId()),
+            etablissementService.getAnneeScolaireActive());
+
         Row exemple = sheet.createRow(1);
         String[] valeursExemple = {
-            "KONE", "Awa", "12/05/2013", "F", "6eme A",
+            "EXEMPLE — supprimez cette ligne", "Awa", "12/05/2013", "F",
+            nomsClasses.isEmpty() ? "" : nomsClasses.get(0),
             "0700000000", "parent@example.com", "Abidjan, Cocody",
             "Kone Ibrahim", "0701000000", "pere@example.com",
             "Kone Fatou", "0702000000", "mere@example.com"
         };
         for (int i = 0; i < valeursExemple.length; i++) {
             exemple.createCell(i).setCellValue(valeursExemple[i]);
+        }
+
+        // Une feuille qui porte les noms exacts, et une liste deroulante sur la colonne Classe :
+        // la secretaire choisit au lieu de deviner l'orthographe, et le fichier est juste avant
+        // meme d'etre televerse.
+        if (!nomsClasses.isEmpty()) {
+            var feuilleClasses = wb.createSheet("Classes");
+            Row titre = feuilleClasses.createRow(0);
+            Cell celluleTitre = titre.createCell(0);
+            celluleTitre.setCellValue("Classes de l'établissement — à recopier tel quel");
+            celluleTitre.setCellStyle(headerStyle);
+            feuilleClasses.setColumnWidth(0, 40 * 256);
+            for (int i = 0; i < nomsClasses.size(); i++) {
+                feuilleClasses.createRow(i + 1).createCell(0).setCellValue(nomsClasses.get(i));
+            }
+
+            var aide = new org.apache.poi.xssf.usermodel.XSSFDataValidationHelper(sheet);
+            var contrainte = aide.createFormulaListConstraint(
+                "Classes!$A$2:$A$" + (nomsClasses.size() + 1));
+            var plage = new org.apache.poi.ss.util.CellRangeAddressList(1, 500, 4, 4);
+            var validation = aide.createValidation(contrainte, plage);
+            validation.setShowErrorBox(true);
+            validation.createErrorBox("Classe inconnue",
+                "Choisissez une classe dans la liste. Un nom saisi à la main sera refusé à l'import.");
+            sheet.addValidationData(validation);
         }
 
         response.setContentType("application/vnd.openxmlformats-officedocument.spreadsheetml.sheet");
@@ -473,6 +512,10 @@ public class SecretariatController {
     @PostMapping("/eleves/import")
     public String importerElevesApercu(@RequestParam MultipartFile fichier, HttpSession session, Model model) {
         Long etabId = etablissementService.getCurrentEtablissementId();
+        // Les classes sont chargees une seule fois, avant la boucle : le rapprochement se fait
+        // ensuite en memoire, sans une requete par ligne du fichier.
+        List<Classe> classesDeLEtablissement = classeRepository.findByEtablissementId(etabId);
+        String anneeActive = etablissementService.getAnneeScolaireActive();
 
         List<LigneImportEleve> apercu = new ArrayList<>();
         String erreurFichier = null;
@@ -500,7 +543,12 @@ public class SecretariatController {
 
                     boolean ligneVide = (nom == null || nom.isBlank()) && (prenom == null || prenom.isBlank())
                         && (classeNom == null || classeNom.isBlank());
-                    if (ligneVide) continue;
+                    // La ligne d'exemple du modele est ignoree, jamais importee. Elle porte
+                    // desormais une classe reelle de l'ecole : laissee en place, elle passerait
+                    // tous les controles et inscrirait un eleve qui n'existe pas.
+                    boolean ligneExemple = nom != null
+                        && nom.toUpperCase(java.util.Locale.FRENCH).startsWith("EXEMPLE");
+                    if (ligneVide || ligneExemple) continue;
 
                     LigneImportEleve ligne = new LigneImportEleve();
                     ligne.nom = nom;
@@ -533,13 +581,19 @@ public class SecretariatController {
                         ligne.valide = false;
                         ligne.statut = "CLASSE_MANQUANTE";
                     } else {
-                        Classe classe = classeRepository.findByNomIgnoreCaseAndEtablissementId(classeNom.trim(), etabId).orElse(null);
-                        if (classe == null) {
+                        List<Classe> trouvees = classesCorrespondantes(classeNom, classesDeLEtablissement, anneeActive);
+                        if (trouvees.isEmpty()) {
                             ligne.valide = false;
                             ligne.statut = "CLASSE_INTROUVABLE";
+                        } else if (trouvees.size() > 1) {
+                            // Deux classes portent ce nom dans la meme annee. Choisir au hasard
+                            // rattacherait des eleves a la mauvaise, et personne ne s'en
+                            // apercevrait avant les bulletins.
+                            ligne.valide = false;
+                            ligne.statut = "CLASSE_AMBIGUE";
                         } else {
-                            ligne.classe = classe;
-                            ligne.classeId = classe.getId();
+                            ligne.classe = trouvees.get(0);
+                            ligne.classeId = trouvees.get(0).getId();
                             ligne.valide = true;
                             ligne.statut = "VALIDE";
                         }
@@ -554,7 +608,10 @@ public class SecretariatController {
         List<LigneImportEleve> validesUniquement = apercu.stream().filter(l -> l.valide).toList();
         session.setAttribute(SESSION_IMPORT_ELEVES_KEY, new ArrayList<>(validesUniquement));
 
-        model.addAttribute("classes", classeRepository.findByEtablissementId(etabId));
+        model.addAttribute("classes", classesDeLEtablissement);
+        // Les noms exacts attendus. Sans eux, « classe introuvable » est un cul-de-sac : la
+        // secretaire ne peut pas deviner si la classe s'appelle « 6ème A », « 6e A » ou « 6EME A ».
+        model.addAttribute("nomsDeClasses", nomsDeClasses(classesDeLEtablissement, anneeActive));
         model.addAttribute("erreurImport", erreurFichier);
         model.addAttribute("importFichierNom", fichier != null ? fichier.getOriginalFilename() : null);
         model.addAttribute("importApercu", apercu);
@@ -616,11 +673,76 @@ public class SecretariatController {
         return sb.toString();
     }
 
+    /**
+     * Les classes de l'etablissement qui portent le nom saisi dans le fichier.
+     *
+     * Le rapprochement se fait en memoire plutot que par une requete, pour trois raisons.
+     * Il ne depend plus de la collation de la base : MySQL rapproche « 6eme A » de « 6ème A »,
+     * H2 — celui de la version installee sur un poste de secretariat — ne le fait pas, et le
+     * meme fichier serait accepte en ligne puis refuse sur le poste. Il ne lance plus une
+     * requete par ligne. Et il distingue les cas au lieu de lever une exception quand plusieurs
+     * classes repondent, exception que l'import rattrapait en annoncant « Fichier illisible »
+     * alors que le fichier n'avait rien.
+     *
+     * L'annee scolaire active l'emporte toujours. Un nom de classe se reconduit d'une annee
+     * sur l'autre — « 6ème A » existe chaque annee —, et sans ce tri les nouveaux eleves
+     * seraient rattaches a la classe de l'an dernier.
+     */
+    List<Classe> classesCorrespondantes(String nomSaisi, List<Classe> classes, String anneeActive) {
+        String cherche = clePourRapprochement(nomSaisi);
+        if (cherche.isEmpty()) return List.of();
+
+        List<Classe> memeNom = classes.stream()
+            .filter(c -> clePourRapprochement(c.getNom()).equals(cherche))
+            .toList();
+        List<Classe> anneeEnCours = memeNom.stream()
+            .filter(c -> anneeActive != null && anneeActive.equals(c.getAnneeScolaire()))
+            .toList();
+        return anneeEnCours.isEmpty() ? memeNom : anneeEnCours;
+    }
+
+    /**
+     * La forme sous laquelle deux noms de classe se comparent : sans accents, sans casse,
+     * sans espaces ni ponctuation. « 6eme A », « 6ème A », « 6EME A » et « 6emeA » designent
+     * la meme classe pour la personne qui remplit le fichier, et doivent la designer aussi
+     * pour le logiciel.
+     */
+    static String clePourRapprochement(String nom) {
+        if (nom == null) return "";
+        String sansAccent = java.text.Normalizer.normalize(nom, java.text.Normalizer.Form.NFD)
+            .replaceAll("\\p{M}", "");
+        return sansAccent.toLowerCase().replaceAll("[^a-z0-9]", "");
+    }
+
+    /** Les noms de classe a proposer a l'ecole : ceux de l'annee en cours, par ordre alphabetique. */
+    private List<String> nomsDeClasses(List<Classe> classes, String anneeActive) {
+        List<String> anneeEnCours = classes.stream()
+            .filter(c -> anneeActive == null || anneeActive.equals(c.getAnneeScolaire()))
+            .map(Classe::getNom).distinct().sorted().toList();
+        return anneeEnCours.isEmpty()
+            ? classes.stream().map(Classe::getNom).distinct().sorted().toList()
+            : anneeEnCours;
+    }
+
+    /**
+     * Nettoie une cellule de tableur.
+     *
+     * Un copier-coller depuis un site, un PDF ou un autre logiciel ramene des espaces
+     * insecables, invisibles a l'ecran. « 6eme A » et « 6eme&#160;A » sont alors deux chaines
+     * differentes, et la classe devient introuvable sans que personne ne puisse comprendre
+     * pourquoi en regardant son fichier.
+     */
+    static String nettoyerTexteImporte(String valeur) {
+        if (valeur == null) return null;
+        String propre = valeur.replace(' ', ' ').replace(' ', ' ')
+            .replaceAll("\\s+", " ").trim();
+        return propre.isEmpty() ? null : propre;
+    }
+
     private String lireCelluleTexteEleve(Cell cell) {
         if (cell == null) return null;
         if (cell.getCellType() == CellType.STRING) {
-            String v = cell.getStringCellValue().trim();
-            return v.isEmpty() ? null : v;
+            return nettoyerTexteImporte(cell.getStringCellValue());
         }
         if (cell.getCellType() == CellType.NUMERIC) {
             if (org.apache.poi.ss.usermodel.DateUtil.isCellDateFormatted(cell)) {
