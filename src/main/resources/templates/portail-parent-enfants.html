@@ -98,7 +98,9 @@
 <div class="flex-grow grid grid-cols-2 sm:grid-cols-4 gap-4">
 <div class="p-4 bg-surface-container-low rounded-xl border border-transparent hover:border-primary-fixed transition-colors">
 <p class="font-label-sm text-label-sm text-on-surface-variant">Moyenne</p>
-<p class="font-headline-sm text-headline-sm text-primary mt-1" th:text="${carte.moyenneGenerale} + '/20'">0/20</p>
+<p th:if="${carte.aDesNotesVisibles}" class="font-headline-sm text-headline-sm text-primary mt-1" th:text="${carte.moyenneGenerale} + '/20'">0/20</p>
+<p th:unless="${carte.aDesNotesVisibles}" class="font-body-md text-body-md text-on-surface-variant mt-1"
+   th:text="${carte.notesEnAttenteDePublication} ? 'Pas encore publiée' : 'Aucune note'">—</p>
 </div>
 <div class="p-4 bg-surface-container-low rounded-xl border border-transparent hover:border-primary-fixed transition-colors">
 <p class="font-label-sm text-label-sm text-on-surface-variant">Absences</p>
@@ -134,10 +136,14 @@
 </div>
 <div class="px-lg py-3 bg-surface-container flex justify-between items-center group-hover:bg-primary-container transition-colors">
 <span class="font-label-md text-label-md text-on-surface-variant group-hover:text-on-primary-container" th:text="${carte.eleve.compteEmail != null ? 'Portail élève actif' : 'Aucun compte portail élève'}">—</span>
-<a class="flex items-center gap-1 text-primary group-hover:text-on-primary-container font-bold text-sm" th:href="@{/bulletins/{id}(id=${carte.eleve.id})}">
+<a th:if="${carte.bulletinPublie}" class="flex items-center gap-1 text-primary group-hover:text-on-primary-container font-bold text-sm" th:href="@{/bulletins/{id}(id=${carte.eleve.id},trimestre=${carte.trimestreBulletin})}">
 <span>Bulletin</span>
 <span class="material-symbols-outlined">chevron_right</span>
 </a>
+<span th:unless="${carte.bulletinPublie}" class="flex items-center gap-1 text-on-surface-variant font-label-md text-sm">
+<span class="material-symbols-outlined text-base">hourglass_top</span>
+<span>Bulletin à venir</span>
+</span>
 </div>
 </div>
 </div>

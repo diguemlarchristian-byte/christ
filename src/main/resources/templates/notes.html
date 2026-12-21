@@ -45,7 +45,10 @@
         <div th:if="${erreurAuth}" class="mb-lg p-md rounded-lg bg-red-100 text-red-800 font-medium"
             th:text="${erreurAuth}"></div>
 
-        <form class="bg-white border border-gray-200 rounded-xl p-lg mb-lg flex items-end gap-md" method="get">
+        <div th:if="${succesPublication}" class="mb-lg p-md rounded-lg bg-green-100 text-green-900 font-medium"
+            role="status" th:text="${succesPublication}"></div>
+
+        <form class="bg-white border border-gray-200 rounded-xl p-lg mb-lg flex items-end gap-md flex-wrap" method="get">
             <div>
                 <label class="text-xs text-gray-500 block mb-1">Trimestre</label>
                 <select class="p-2 border border-gray-300 rounded-lg" name="trimestre" onchange="this.form.submit()">
@@ -55,7 +58,76 @@
                     <option th:selected="${trimestreFiltre == 3}" value="3">Trimestre 3</option>
                 </select>
             </div>
+            <!-- Ce filtre manquait : la methode acceptait deja classeId et ne s'en servait pas,
+                 donc rien ne permettait de choisir une classe. -->
+            <div>
+                <label class="text-xs text-gray-500 block mb-1">Classe</label>
+                <select class="p-2 border border-gray-300 rounded-lg" name="classeId" onchange="this.form.submit()">
+                    <option value="">Toutes</option>
+                    <option th:each="c : ${classes}" th:value="${c.id}"
+                        th:selected="${classeFiltre != null and classeFiltre == c.id}"
+                        th:text="${c.nom}"></option>
+                </select>
+            </div>
         </form>
+
+        <!-- ─────────────────────────────────────────────────────────────────────
+             Ce que les parents voient.
+
+             « PUBLIE » est la valeur par defaut d'une note neuve : toute note saisie
+             partait donc chez les parents dans la seconde, sans decision de personne.
+             Ce reglage appartient a l'administration — l'enseignant saisit, l'ecole
+             decide de montrer.
+             ───────────────────────────────────────────────────────────────────── -->
+        <div class="bg-white border border-gray-200 rounded-xl mb-lg" th:if="${peutPublierLesNotes}">
+            <div class="px-lg py-md border-b border-gray-200">
+                <h4 class="font-bold text-blue-900">Notes visibles par les parents</h4>
+                <p class="text-sm text-gray-500 mt-1">
+                    Choisissez quelles évaluations les familles peuvent consulter. Tant qu'une
+                    évaluation n'est pas publiée, ses notes restent invisibles dans le portail
+                    des parents — même saisies.
+                </p>
+            </div>
+
+            <div class="px-lg py-lg" th:if="${classeChoisie == null or trimestreFiltre == null}">
+                <p class="text-gray-500 text-sm">
+                    Choisissez une <strong>classe</strong> et un <strong>trimestre</strong> ci-dessus
+                    pour décider des évaluations à publier.
+                </p>
+            </div>
+
+            <div class="px-lg py-lg" th:if="${classeChoisie != null and trimestreFiltre != null}">
+                <p class="text-xs text-gray-500 uppercase tracking-wider mb-md">
+                    <span th:text="${classeChoisie.nom}">Classe</span>
+                    · <span th:text="'Trimestre ' + ${trimestreFiltre}">Trimestre</span>
+                    <span th:if="${anneeScolaireActive != null}" th:text="' · ' + ${anneeScolaireActive}"></span>
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-md">
+                    <div th:each="etat : ${publicationParType}"
+                        class="border border-gray-200 rounded-lg p-md flex flex-col gap-2">
+                        <p class="font-medium text-gray-900" th:text="${typesEvaluation.get(etat.key)}">Évaluation</p>
+
+                        <p th:if="${etat.value}" class="text-xs text-green-700 font-medium">
+                            Visible par les parents
+                        </p>
+                        <p th:unless="${etat.value}" class="text-xs text-gray-500">
+                            Pas encore publiée
+                        </p>
+
+                        <form method="post" th:action="@{/notes/publication}">
+                            <input type="hidden" name="classeId" th:value="${classeChoisie.id}"/>
+                            <input type="hidden" name="trimestre" th:value="${trimestreFiltre}"/>
+                            <input type="hidden" name="type" th:value="${etat.key}"/>
+                            <button type="submit"
+                                th:class="${etat.value}
+                                    ? 'w-full px-3 py-1.5 border border-gray-300 text-gray-600 text-sm rounded-lg hover:bg-gray-50 transition-colors'
+                                    : 'w-full px-3 py-1.5 bg-blue-900 text-white text-sm rounded-lg hover:bg-blue-800 transition-colors'"
+                                th:text="${etat.value} ? 'Retirer aux parents' : 'Publier aux parents'">Publier</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
 
         <div class="bg-white border border-gray-200 rounded-xl overflow-hidden">
             <table class="w-full text-left text-sm hidden md:table">

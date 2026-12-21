@@ -7,6 +7,11 @@ import java.time.LocalDate;
 @Table(name = "devoirs")
 public class Devoir {
 
+    public static final String TYPE_DEVOIR = "DEVOIR";
+    public static final String TYPE_EXERCICE = "EXERCICE";
+    public static final String TYPE_TD = "TD";
+    public static final String TYPE_TP = "TP";
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -33,6 +38,19 @@ public class Devoir {
     private String priorite; // HAUTE, MOYENNE, BASSE
     private String statut;   // BROUILLON, PUBLIE
 
+    /**
+     * DEVOIR, EXERCICE, TD ou TP.
+     *
+     * Ce qu'un enseignant donne n'est pas toujours un devoir a la maison : les exercices,
+     * les travaux diriges et les travaux pratiques se distinguaient jusqu'ici par le seul
+     * titre, ce qui laissait aux parents une liste de libelles sans categorie.
+     *
+     * Null sur les lignes anterieures a ce champ : {@link #typeNormalise()} les traite
+     * comme des devoirs, ce qu'elles etaient.
+     */
+    @Column(length = 32)
+    private String type;
+
     private String pieceJointePath;
     private String pieceJointeNomOriginal;
 
@@ -40,8 +58,30 @@ public class Devoir {
 
     public Devoir() {}
 
+    /** Le type, ramene a une valeur connue. Une ligne sans type est un devoir. */
+    public String typeNormalise() {
+        if (type == null || type.isBlank()) return TYPE_DEVOIR;
+        String t = type.trim().toUpperCase();
+        return switch (t) {
+            case TYPE_EXERCICE, TYPE_TD, TYPE_TP, TYPE_DEVOIR -> t;
+            default -> TYPE_DEVOIR;
+        };
+    }
+
+    /** Ce que lisent l'enseignant et le parent. */
+    public String libelleType() {
+        return switch (typeNormalise()) {
+            case TYPE_EXERCICE -> "Exercices";
+            case TYPE_TD -> "Travaux dirigés";
+            case TYPE_TP -> "Travaux pratiques";
+            default -> "Devoir à la maison";
+        };
+    }
+
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
+    public String getType() { return type; }
+    public void setType(String type) { this.type = type; }
     public String getTitre() { return titre; }
     public void setTitre(String titre) { this.titre = titre; }
     public String getDescription() { return description; }

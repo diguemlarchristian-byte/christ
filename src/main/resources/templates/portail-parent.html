@@ -73,7 +73,10 @@
 <div class="grid grid-cols-2 gap-sm">
 <div class="bg-surface-container-low p-sm rounded-lg text-center">
 <p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Moyenne</p>
-<p class="font-headline-sm text-headline-sm text-primary" th:text="${carte.moyenneGenerale} + '/20'">0/20</p>
+<!-- Distinguer « rien de publie » de « 0/20 ». Un zero muet se lit comme une note
+     catastrophique, alors que l'ecole n'a simplement pas encore ouvert les notes. -->
+<p th:if="${carte.aDesNotesVisibles}" class="font-headline-sm text-headline-sm text-primary" th:text="${carte.moyenneGenerale} + '/20'">0/20</p>
+<p th:unless="${carte.aDesNotesVisibles}" class="font-body-md text-body-md text-on-surface-variant">Non publiée</p>
 </div>
 <div class="bg-surface-container-low p-sm rounded-lg text-center">
 <p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Assiduité</p>
@@ -109,6 +112,21 @@
 <p class="font-body-md text-body-md text-on-surface-variant text-center py-sm" th:if="${#lists.isEmpty(prochainsEvenements)}">Rien de prévu pour le moment.</p>
 </div>
 </section>
+<!-- Travaux donnes par les enseignants : exercices, TD, TP, devoirs a la maison.
+     Visibles des que l'enseignant publie, sans attendre l'administration — un exercice
+     a rendre jeudi n'a aucun interet s'il attend une validation. -->
+<a class="bg-surface-container-lowest border border-outline-variant p-md rounded-xl flex items-center justify-between mb-lg hover:bg-surface-container-low transition-colors" th:href="@{/portail-parent/travaux}">
+<div class="flex items-center gap-md">
+<div class="w-11 h-11 rounded-full bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined">assignment</span>
+</div>
+<div>
+<p class="font-label-md text-label-md text-on-surface">Travaux et devoirs</p>
+<p class="font-label-sm text-label-sm text-on-surface-variant">Exercices, TD, TP donnés par les enseignants</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant">chevron_right</span>
+</a>
 <!-- Messagerie -->
 <a class="bg-primary text-on-primary p-md rounded-xl flex items-center justify-between shadow-md mb-lg" th:href="@{/portail-parent/messages}">
 <div class="flex items-center gap-md">
@@ -179,6 +197,10 @@
 <a class="flex items-center px-lg py-md text-on-primary-container border-l-4 border-primary bg-primary-container/10 transition-colors duration-200" th:href="@{/portail-parent}">
 <span class="material-symbols-outlined mr-md">family_restroom</span>
 <span class="font-label-md text-label-md">Mes Enfants</span>
+</a>
+<a class="flex items-center px-lg py-md text-on-tertiary-container hover:text-on-tertiary hover:bg-tertiary-container transition-colors duration-200" th:href="@{/portail-parent/travaux}">
+<span class="material-symbols-outlined mr-md">assignment</span>
+<span class="font-label-md text-label-md">Travaux et devoirs</span>
 </a>
 <a class="flex items-center px-lg py-md text-on-tertiary-container hover:text-on-tertiary hover:bg-tertiary-container transition-colors duration-200" th:href="@{/portail-parent/calendrier}">
 <span class="material-symbols-outlined mr-md">calendar_today</span>
@@ -258,10 +280,18 @@ Ajouter un profil
 <div class="grid grid-cols-2 gap-md mb-lg">
 <div class="p-md bg-background border border-outline-variant rounded-lg">
 <p class="font-label-sm text-label-sm text-on-surface-variant mb-xs">Moyenne Generale</p>
-<div class="flex items-baseline space-x-sm">
+<div class="flex items-baseline space-x-sm" th:if="${carte.aDesNotesVisibles}">
 <span class="font-headline-md text-headline-md text-primary" th:text="${carte.moyenneGenerale}">0</span>
 <span class="font-label-sm text-label-sm text-on-surface-variant">/20</span>
 </div>
+<!-- Deux messages distincts : « rien n'est encore saisi » et « c'est saisi mais l'ecole ne
+     l'a pas encore publie » n'appellent pas le meme coup de telephone au secretariat.
+     Texte laisse en HTML plutot que dans une expression : une apostrophe doublee dans un
+     th:text fait tomber la page entiere. -->
+<p th:if="${!carte.aDesNotesVisibles and carte.notesEnAttenteDePublication}"
+   class="font-body-md text-body-md text-on-surface-variant">Notes pas encore publiées</p>
+<p th:if="${!carte.aDesNotesVisibles and !carte.notesEnAttenteDePublication}"
+   class="font-body-md text-body-md text-on-surface-variant">Aucune note pour l'instant</p>
 </div>
 <div class="p-md bg-background border border-outline-variant rounded-lg">
 <p class="font-label-sm text-label-sm text-on-surface-variant mb-xs">Taux d'assiduite</p>
@@ -288,9 +318,15 @@ Ajouter un profil
 </div>
 </div>
 <div class="mt-auto pt-md flex space-x-md border-t border-outline-variant">
-<a class="flex-1 py-sm border border-primary text-primary font-label-md text-label-md rounded hover:bg-primary-fixed-dim transition-colors flex justify-center items-center" th:href="@{/bulletins/{id}(id=${carte.eleve.id})}">
+<!-- Le bouton n'apparait que si l'etablissement a publie le bulletin. Un bouton qui mene
+     a « pas encore disponible » est pire qu'un bouton absent : le parent le presse,
+     recommence le lendemain, puis appelle le secretariat. -->
+<a th:if="${carte.bulletinPublie}" class="flex-1 py-sm border border-primary text-primary font-label-md text-label-md rounded hover:bg-primary-fixed-dim transition-colors flex justify-center items-center" th:href="@{/bulletins/{id}(id=${carte.eleve.id},trimestre=${carte.trimestreBulletin})}">
 <span class="material-symbols-outlined mr-sm">description</span> Voir Bulletin
 </a>
+<span th:unless="${carte.bulletinPublie}" class="flex-1 py-sm border border-outline-variant text-on-surface-variant font-label-md text-label-md rounded flex justify-center items-center cursor-default" title="L'établissement publiera le bulletin à l'issue du conseil de classe.">
+<span class="material-symbols-outlined mr-sm">hourglass_top</span> Bulletin à venir
+</span>
 <a class="flex-1 py-sm bg-primary text-on-primary font-label-md text-label-md rounded hover:opacity-90 transition-opacity flex justify-center items-center" th:href="'mailto:' + (${etablissement != null and etablissement.email != null} ? ${etablissement.email} : 'contact@holyflame.com') + '?subject=' + ${#strings.escapeXml('A propos de ' + carte.eleve.prenom + ' ' + carte.eleve.nom)}">
 <span class="material-symbols-outlined mr-sm">mail</span> Contacter
 </a>

@@ -58,6 +58,8 @@ public class NoteController {
     private holyflame.administration.service.HorlogeService horlogeService;
     @Autowired
     private JournalService journalService;
+    @Autowired
+    private holyflame.administration.service.PublicationNotesService publicationNotesService;
 
     // ──────────────────────────────────────────────────────────────
     // Helpers pour les autorisations enseignant
@@ -122,6 +124,15 @@ public class NoteController {
             final int t = trimestre;
             notes = notes.stream().filter(n -> t == n.getTrimestre()).collect(Collectors.toList());
         }
+        // classeId etait accepte par la methode et jamais utilise : choisir une classe dans
+        // le filtre ne changeait rien a la liste affichee.
+        if (classeId != null) {
+            final Long c = classeId;
+            notes = notes.stream()
+                    .filter(n -> n.getEleve() != null && n.getEleve().getClasse() != null
+                            && c.equals(n.getEleve().getClasse().getId()))
+                    .collect(Collectors.toList());
+        }
         notes.sort((a, b) -> b.getDateEvaluation().compareTo(a.getDateEvaluation()));
 
         // Enseignant : filtrer les notes de ses classes autorisées
@@ -139,7 +150,71 @@ public class NoteController {
         model.addAttribute("matieres", matiereRepository.findByEtablissementIdOrderByNomAsc(etabId));
         model.addAttribute("classes", classeRepository.findByEtablissementId(etabId));
         model.addAttribute("trimestreFiltre", trimestre);
+        model.addAttribute("classeFiltre", classeId);
+
+        // Le reglage de visibilite appartient a l'administration : l'enseignant saisit, elle
+        // decide de montrer. Il lui faut une classe ET un trimestre, sinon la decision n'a
+        // pas d'objet — « publier le Devoir 1 » ne veut rien dire sans dire de quelle classe.
+        model.addAttribute("peutPublierLesNotes", !isEnseignant());
+        if (!isEnseignant() && classeId != null && trimestre != null) {
+            model.addAttribute("typesEvaluation",
+                holyflame.administration.service.PublicationNotesService.TYPES);
+            model.addAttribute("publicationParType", publicationNotesService.etatParType(
+                etabId, classeId, trimestre, etablissementService.getAnneeScolaireActive()));
+            model.addAttribute("classeChoisie", classeRepository.findById(classeId).orElse(null));
+        }
+        model.addAttribute("anneeScolaireActive", etablissementService.getAnneeScolaireActive());
         return "notes";
+    }
+
+    /**
+     * L'administration montre ou retire aux parents les notes d'une evaluation.
+     *
+     * Reserve a l'administration : {@code Note.statut} reste la main de l'enseignant sur son
+     * travail, ce bouton-ci est la main de l'ecole sur ce que voient les familles. Si
+     * l'enseignant pouvait l'actionner, la decision ne serait plus celle de l'etablissement.
+     */
+    @PostMapping("/publication")
+    public String basculerPublicationNotes(@RequestParam Long classeId,
+                                           @RequestParam Integer trimestre,
+                                           @RequestParam String type,
+                                           RedirectAttributes ra) {
+        if (isEnseignant()) {
+            throw new org.springframework.web.server.ResponseStatusException(
+                org.springframework.http.HttpStatus.FORBIDDEN,
+                "La publication des notes aux parents est decidee par l'administration.");
+        }
+        Long etabId = etablissementService.getCurrentEtablissementId();
+
+        // L'identifiant vient du formulaire, donc du navigateur : il peut avoir ete remplace
+        // par celui d'une classe d'une autre ecole.
+        Classe classe = classeRepository.findById(classeId)
+                .filter(c -> etabId != null && etabId.equals(c.getEtablissementId()))
+                .orElse(null);
+        if (classe == null) {
+            ra.addFlashAttribute("erreurAuth", "Classe introuvable.");
+            return "redirect:/notes";
+        }
+        String typeNormalise = Note.normalizeType(type);
+        if (trimestre == null || trimestre < 1 || trimestre > 3
+                || !holyflame.administration.service.PublicationNotesService.TYPES.containsKey(typeNormalise)) {
+            ra.addFlashAttribute("erreurAuth", "Évaluation ou trimestre invalide.");
+            return "redirect:/notes?classeId=" + classeId;
+        }
+
+        Utilisateur utilisateur = etablissementService.getCurrentUtilisateur();
+        boolean publieMaintenant = publicationNotesService.basculer(
+                etabId, classeId, trimestre, typeNormalise,
+                etablissementService.getAnneeScolaireActive(),
+                utilisateur != null ? utilisateur.getId() : null);
+
+        String libelle = publicationNotesService.libelle(typeNormalise);
+        ra.addFlashAttribute("succesPublication", publieMaintenant
+                ? "Les notes de « " + libelle + " » (trimestre " + trimestre + ", " + classe.getNom()
+                  + ") sont maintenant visibles par les parents."
+                : "Les notes de « " + libelle + " » (trimestre " + trimestre + ", " + classe.getNom()
+                  + ") ne sont plus visibles par les parents.");
+        return "redirect:/notes?classeId=" + classeId + "&trimestre=" + trimestre;
     }
 
     @PostMapping

@@ -4,6 +4,7 @@ import holyflame.administration.model.Absence;
 import holyflame.administration.model.AvisParent;
 import holyflame.administration.model.Classe;
 import holyflame.administration.model.Conduite;
+import holyflame.administration.model.Devoir;
 import holyflame.administration.model.Eleve;
 import holyflame.administration.model.Etablissement;
 import holyflame.administration.model.EvenementCalendrier;
@@ -15,6 +16,7 @@ import holyflame.administration.model.Utilisateur;
 import holyflame.administration.repository.AbsenceRepository;
 import holyflame.administration.repository.AvisParentRepository;
 import holyflame.administration.repository.ConduiteRepository;
+import holyflame.administration.repository.DevoirRepository;
 import holyflame.administration.repository.EleveRepository;
 import holyflame.administration.repository.EvenementCalendrierRepository;
 import holyflame.administration.repository.EvenementEcoleRepository;
@@ -26,6 +28,8 @@ import holyflame.administration.service.EtablissementService;
 import holyflame.administration.service.FinanceParentService;
 import holyflame.administration.service.LimiteurTentativesService;
 import holyflame.administration.service.MessagerieService;
+import holyflame.administration.service.PublicationBulletinService;
+import holyflame.administration.service.PublicationNotesService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.security.core.Authentication;
@@ -56,6 +60,12 @@ public class PortailParentController {
     private EleveRepository eleveRepository;
     @Autowired
     private LimiteurTentativesService limiteurTentatives;
+    @Autowired
+    private DevoirRepository devoirRepository;
+    @Autowired
+    private PublicationNotesService publicationNotesService;
+    @Autowired
+    private PublicationBulletinService publicationBulletinService;
     @Autowired
     private UtilisateurRepository utilisateurRepository;
     @Autowired
@@ -205,9 +215,23 @@ public class PortailParentController {
     private Map<String, Object> construireCarteEnfant(Eleve enfant) {
         Classe classe = enfant.getClasse();
 
-        List<Note> notesPubliees = noteRepository.findByEleveOrderByDateEvaluationDesc(enfant).stream()
-                .filter(n -> "PUBLIE".equals(n.getStatut()))
-                .toList();
+        // Deux conditions, pas une : l'enseignant a saisi la note (son statut de travail), et
+        // l'administration a publie ce type d'evaluation pour cette classe et ce trimestre.
+        //
+        // Avant, seul le statut comptait — et « PUBLIE » est la valeur par defaut d'une note
+        // neuve. Toute note saisie etait donc visible des parents dans la seconde, sans que
+        // personne ne l'ait decide, ce que les etablissements refusaient.
+        List<Note> toutesLesNotes = noteRepository.findByEleveOrderByDateEvaluationDesc(enfant);
+        List<Note> notesPubliees = publicationNotesService.notesVisiblesParLeParent(
+                toutesLesNotes, enfant.getEtablissementId(),
+                classe != null ? classe.getId() : null,
+                etablissementService.getAnneeScolaireActive());
+
+        // L'ecran doit distinguer « aucune note publiee » de « aucune note saisie ». Sans
+        // cela, un parent voit un zero et croit a un probleme, alors que l'ecole n'a
+        // simplement pas encore ouvert les notes.
+        boolean desNotesExistent = toutesLesNotes.stream().anyMatch(n -> "PUBLIE".equals(n.getStatut()));
+
         double moyenne = 0;
         double somme = 0, totalCoef = 0;
         for (Note n : notesPubliees) {
@@ -260,7 +284,88 @@ public class PortailParentController {
         carte.put("nbDevoirsRecents", nbDevoirsRecents);
         carte.put("prochainExamen", prochainExamen);
         carte.put("derniereConduite", derniereConduite);
+
+        // De quoi ecrire la bonne phrase a l'ecran plutot qu'un zero muet.
+        carte.put("aDesNotesVisibles", !notesPubliees.isEmpty());
+        carte.put("notesEnAttenteDePublication", notesPubliees.isEmpty() && desNotesExistent);
+
+        // Le bouton « Bulletin » ne doit pas s'afficher s'il mene a une page d'attente : une
+        // porte qu'on pousse pour rien est pire qu'une porte absente. Le trimestre en cours
+        // sert de reference, c'est celui que le bouton ouvrirait.
+        Integer trimestreCourant = trimestreCourant();
+        carte.put("trimestreBulletin", trimestreCourant);
+        carte.put("bulletinPublie", classe != null && publicationBulletinService.estPublie(
+                enfant.getEtablissementId(), classe.getId(), trimestreCourant,
+                etablissementService.getAnneeScolaireActive()));
         return carte;
+    }
+
+    /**
+     * Le trimestre vers lequel pointent les liens du portail parent.
+     *
+     * Le decoupage reel de l'annee vit dans les periodes du calendrier scolaire ; a defaut,
+     * on retombe sur le mois, qui suffit pour choisir quel bulletin proposer : septembre a
+     * decembre le premier, janvier a mars le deuxieme, le reste le troisieme.
+     */
+    private Integer trimestreCourant() {
+        int mois = horlogeService.aujourdHui().getMonthValue();
+        if (mois >= 9) return 1;    // septembre a decembre
+        if (mois <= 3) return 2;    // janvier a mars
+        return 3;                   // avril a aout
+    }
+
+    /**
+     * Les travaux donnes par les enseignants : devoirs a la maison, exercices, TD et TP.
+     *
+     * Le tableau de bord affichait bien un compteur de « devoirs recents », mais calcule a
+     * partir des NOTES de type devoir — c'est-a-dire du travail deja corrige. Les travaux
+     * eux-memes, ceux que l'enfant doit faire, ne remontaient nulle part chez les parents :
+     * seul le portail eleve les montrait.
+     *
+     * Aucune coche de l'administration ici, contrairement aux notes et aux bulletins :
+     * l'enseignant publie, et c'est visible. Un exercice a rendre jeudi n'a aucun interet
+     * s'il attend une validation administrative.
+     */
+    @GetMapping("/travaux")
+    public String travaux(Authentication auth, Model model) {
+        String email = auth != null ? auth.getName() : "";
+        List<Eleve> enfants = eleveRepository.findAllByParentEmailAnyOrderByNomAsc(email);
+        LocalDate aujourdHui = horlogeService.aujourdHui();
+
+        List<Map<String, Object>> parEnfant = new ArrayList<>();
+        int totalAVenir = 0;
+        for (Eleve enfant : enfants) {
+            Classe classe = enfant.getClasse();
+            List<Devoir> travaux = classe == null ? List.of()
+                : devoirRepository.findByClasseIdAndStatutOrderByDateEcheanceAsc(classe.getId(), "PUBLIE");
+
+            // Les echeances passees restent consultables mais descendent : ce qui compte pour
+            // un parent, c'est ce que l'enfant doit encore rendre.
+            List<Devoir> aVenir = travaux.stream()
+                    .filter(d -> d.getDateEcheance() == null || !d.getDateEcheance().isBefore(aujourdHui))
+                    .toList();
+            List<Devoir> passes = travaux.stream()
+                    .filter(d -> d.getDateEcheance() != null && d.getDateEcheance().isBefore(aujourdHui))
+                    .sorted(Comparator.comparing(Devoir::getDateEcheance).reversed())
+                    .limit(10)
+                    .toList();
+
+            Map<String, Object> bloc = new LinkedHashMap<>();
+            bloc.put("eleve", enfant);
+            bloc.put("classe", classe);
+            bloc.put("aVenir", aVenir);
+            bloc.put("passes", passes);
+            parEnfant.add(bloc);
+            totalAVenir += aVenir.size();
+        }
+
+        model.addAttribute("travauxParEnfant", parEnfant);
+        model.addAttribute("totalAVenir", totalAVenir);
+        model.addAttribute("aujourdHui", aujourdHui);
+        model.addAttribute("nomParent", nomAffichageParent(email));
+        model.addAttribute("etablissement", etablissementService.getCurrentEtablissement());
+        model.addAttribute("utilisateurConnecte", etablissementService.getCurrentUtilisateur());
+        return "portail-parent-travaux";
     }
 
     private String nomAffichageParent(String email) {

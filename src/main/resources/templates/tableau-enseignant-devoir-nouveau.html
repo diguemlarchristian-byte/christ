@@ -80,6 +80,17 @@ ici aussitot.
 <option value="BASSE">Basse</option>
 </select>
 </div>
+<!-- Le type manquait : exercices, TD et TP ne se distinguaient que par le titre, et les
+     parents n'auraient vu qu'une liste de libelles sans categorie. -->
+<div>
+<label class="text-xs text-gray-500 block mb-1">Nature du travail</label>
+<select class="w-full p-2 border border-gray-300 rounded-lg" name="type">
+<option selected="selected" value="DEVOIR">Devoir à la maison</option>
+<option value="EXERCICE">Exercices</option>
+<option value="TD">Travaux dirigés</option>
+<option value="TP">Travaux pratiques</option>
+</select>
+</div>
 </div>
 
 <div>
@@ -89,7 +100,7 @@ ici aussitot.
 
 <div class="flex items-center gap-2">
 <input id="publierImmediatement" name="publierImmediatement" type="checkbox" value="true"/>
-<label class="text-sm text-gray-700" for="publierImmediatement">Publier immediatement (visible par les élèves de la classe)</label>
+<label class="text-sm text-gray-700" for="publierImmediatement">Publier immédiatement (visible par les élèves de la classe <strong>et par leurs parents</strong>)</label>
 </div>
 
 <div class="flex justify-end gap-3 pt-4">

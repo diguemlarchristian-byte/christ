@@ -91,6 +91,7 @@ public class DevoirEnseignantController {
             @RequestParam(required = false) Long matiereId,
             @RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dateEcheance,
             @RequestParam(defaultValue = "MOYENNE") String priorite,
+            @RequestParam(defaultValue = Devoir.TYPE_DEVOIR) String type,
             @RequestParam(required = false) MultipartFile pieceJointe,
             @RequestParam(required = false) boolean publierImmediatement,
             RedirectAttributes ra) throws IOException {
@@ -111,6 +112,7 @@ public class DevoirEnseignantController {
         devoir.setDateEcheance(dateEcheance);
         devoir.setDatePublication(horlogeService.aujourdHui());
         devoir.setPriorite(priorite);
+        devoir.setType(type);
         devoir.setStatut(publierImmediatement ? "PUBLIE" : "BROUILLON");
         devoir.setEtablissementId(etabId);
         devoir.setEnseignantId(moi != null ? moi.getId() : null);
