@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Bulletin pas encore disponible - HolyFlame</title>
+<link rel="stylesheet" href="/css/fonts.css">
+<script src="/js/tailwind.js"></script>
+<style>
+    body { font-family: 'Inter', sans-serif; background-color: #f7f9fb; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; vertical-align: middle; }
+</style>
+</head>
+<!--
+  Ce que voit le parent quand l'ecole n'a pas encore publie le bulletin.
+
+  Deliberement ni rouge ni « acces refuse » : ce n'est pas une erreur, et ce n'est pas un
+  refus. Le parent a le droit de voir ce bulletin, simplement pas encore. Un ecran d'erreur
+  ici serait lu comme une panne, et le secretariat recevrait l'appel.
+-->
+<body class="bg-gray-50 text-gray-900 min-h-screen flex items-center justify-center p-4">
+<div class="max-w-md w-full bg-white border border-gray-200 rounded-xl p-8 text-center">
+
+<span class="material-symbols-outlined text-blue-900 text-[56px] mb-4">hourglass_top</span>
+
+<h1 class="text-xl font-bold text-gray-900 mb-2">Bulletin pas encore disponible</h1>
+
+<p class="text-gray-600 mb-2">
+  Le bulletin du
+  <span class="font-semibold" th:text="'trimestre ' + ${trimestre}">trimestre 1</span>
+  <span th:if="${eleve != null}">
+    de <span class="font-semibold" th:text="${eleve.prenom + ' ' + eleve.nom}">votre enfant</span>
+  </span>
+  n'a pas encore été publié.
+</p>
+
+<p class="text-gray-500 text-sm mb-6">
+  L'établissement le rend disponible à l'issue du conseil de classe, une fois toutes les
+  notes saisies et vérifiées. Vous n'avez aucune démarche à faire : il apparaîtra ici
+  dès qu'il sera prêt.
+</p>
+
+<a class="inline-flex items-center gap-2 px-6 py-2.5 bg-blue-900 text-white rounded-lg font-medium hover:bg-blue-800 transition-colors"
+   th:href="@{/portail-parent}">
+  <span class="material-symbols-outlined text-[18px]">arrow_back</span>
+  Retour à mon espace
+</a>
+
+<p class="text-gray-400 text-xs mt-6" th:if="${nomEtab != null}">
+  Pour toute question, contactez le secrétariat de
+  <span th:text="${nomEtab}">l'établissement</span>.
+</p>
+
+</div>
+</body>
+</html>

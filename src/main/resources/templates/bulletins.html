@@ -85,6 +85,19 @@
 <main class="pt-16 ml-0 md:ml-sidebar-width min-h-screen">
 <div class="max-w-container-max mx-auto p-md md:p-lg">
 
+<!-- Cet écran n'affichait aucun message : une publication réussie ne disait rien, et
+     une classe introuvable non plus. L'école cliquait sans savoir si c'était fait. -->
+<div class="mb-lg px-lg py-md rounded-xl bg-primary-fixed text-on-primary-fixed-variant flex items-center gap-2"
+     role="status" th:if="${succes}">
+  <span class="material-symbols-outlined">check_circle</span>
+  <span class="text-body-md" th:text="${succes}">Message</span>
+</div>
+<div class="mb-lg px-lg py-md rounded-xl bg-error-container flex items-center gap-2"
+     role="alert" th:if="${erreur}">
+  <span class="material-symbols-outlined">error</span>
+  <span class="text-body-md" th:text="${erreur}">Message</span>
+</div>
+
 <div class="flex flex-col md:flex-row md:items-center justify-between mb-xl gap-md">
 <div>
 <h2 class="font-headline-lg text-headline-lg text-primary">Bulletins</h2>
@@ -116,6 +129,70 @@
 <h3 class="font-headline-md text-headline-md text-on-surface" th:text="${classes.size()}">0</h3>
 </div>
 </div>
+</div>
+
+<!-- ─────────────────────────────────────────────────────────────────────────
+     Visibilité des bulletins pour les parents.
+
+     Les parents ont un lien vers /bulletins/{eleve} depuis leur portail. Sans ce
+     réglage, ils ouvraient le bulletin en pleine saisie des notes : des matières
+     manquantes, une moyenne qui changeait d'un jour à l'autre, un rang qui ne
+     voulait rien dire. L'école décide désormais du moment.
+     ───────────────────────────────────────────────────────────────────────── -->
+<div class="bg-surface-container-lowest border border-outline-variant rounded-xl mb-xl"
+     th:if="${utilisateurConnecte == null or utilisateurConnecte.role != 'PARENT'}">
+  <div class="px-lg py-md border-b border-outline-variant">
+    <h4 class="font-headline-sm text-headline-sm text-primary flex items-center gap-2">
+      <span class="material-symbols-outlined">visibility</span>
+      Visibilité pour les parents
+    </h4>
+    <p class="text-body-sm text-secondary mt-1">
+      Tant qu'un trimestre n'est pas publié, les parents ne peuvent pas ouvrir le bulletin
+      de leur enfant. Publiez-le après le conseil de classe.
+    </p>
+  </div>
+
+  <!-- Pas de publication « tout l'établissement » : la décision se prend classe par
+       classe, parce que les conseils de classe n'ont pas lieu le même jour. -->
+  <div class="px-lg py-lg" th:if="${classeChoisie == null}">
+    <p class="text-body-md text-secondary flex items-center gap-2">
+      <span class="material-symbols-outlined text-outline">info</span>
+      Choisissez une classe dans la liste ci-dessous pour gérer la visibilité de ses bulletins.
+    </p>
+  </div>
+
+  <div class="px-lg py-lg" th:if="${classeChoisie != null}">
+    <p class="text-label-sm text-secondary uppercase tracking-wider mb-md">
+      <span th:text="${classeChoisie.nom}">Classe</span>
+      <span th:if="${anneeScolaireActive != null}" th:text="'— ' + ${anneeScolaireActive}">— année</span>
+    </p>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-md">
+      <div th:each="etat : ${publicationParTrimestre}"
+           class="border border-outline-variant rounded-lg p-md flex flex-col gap-sm">
+        <p class="font-label-md text-label-md text-on-surface"
+           th:text="'Trimestre ' + ${etat.key}">Trimestre</p>
+
+        <p th:if="${etat.value}" class="text-label-sm text-primary flex items-center gap-1">
+          <span class="material-symbols-outlined text-base">check_circle</span>
+          Visible par les parents
+        </p>
+        <p th:unless="${etat.value}" class="text-label-sm text-secondary flex items-center gap-1">
+          <span class="material-symbols-outlined text-base">lock</span>
+          Pas encore publié
+        </p>
+
+        <form method="post" th:action="@{/bulletins/publication}">
+          <input type="hidden" name="classeId" th:value="${classeChoisie.id}"/>
+          <input type="hidden" name="trimestre" th:value="${etat.key}"/>
+          <button type="submit"
+                  th:class="${etat.value}
+                    ? 'w-full px-md py-2 border border-outline text-secondary font-label-sm rounded-lg hover:bg-surface-container-high transition-colors'
+                    : 'w-full px-md py-2 bg-primary text-on-primary font-label-sm rounded-lg hover:shadow-lg transition-all'"
+                  th:text="${etat.value} ? 'Retirer aux parents' : 'Publier aux parents'">Publier</button>
+        </form>
+      </div>
+    </div>
+  </div>
 </div>
 
 <div class="bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden">

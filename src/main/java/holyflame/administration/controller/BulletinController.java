@@ -42,6 +42,30 @@ public class BulletinController {
     @Autowired private BulletinService bulletinService;
     @Autowired private BulletinPdfService bulletinPdfService;
     @Autowired private holyflame.administration.service.HorlogeService horlogeService;
+    @Autowired private holyflame.administration.service.PublicationBulletinService publicationBulletinService;
+
+    /**
+     * Ce parent a-t-il le droit de voir ce bulletin maintenant ?
+     *
+     * Deux conditions distinctes, qu'il ne faut pas confondre : c'est bien son enfant
+     * (verifie par l'appelant), et l'ecole a publie le bulletin de cette classe pour ce
+     * trimestre. La seconde manquait : un parent pouvait ouvrir le bulletin en pleine
+     * saisie des notes, avec des matieres absentes et une moyenne qui bougeait encore.
+     *
+     * Un eleve sans classe n'a pas de bulletin publiable : la reponse est non, ce qui est
+     * le sens prudent.
+     */
+    private boolean bulletinVisibleParLeParent(Eleve eleve, Integer trimestre, Long etabId) {
+        Long classeId = eleve.getClasse() != null ? eleve.getClasse().getId() : null;
+        return publicationBulletinService.estPublie(
+            etabId, classeId, trimestre, etablissementService.getAnneeScolaireActive());
+    }
+
+    /** Le nom de l'ecole, ou le nom du logiciel tant qu'aucun n'a ete saisi. */
+    private String nomEtablissement() {
+        holyflame.administration.model.Etablissement etab = etablissementService.getCurrentEtablissement();
+        return etab != null && etab.getNom() != null && !etab.getNom().isBlank() ? etab.getNom() : "HolyFlame";
+    }
 
     /** En-tete etablissement (parametres reels) partage entre l'affichage HTML et le PDF. */
     private Map<String, Object> buildEnTeteEtablissement(Long etabId) {
@@ -96,7 +120,68 @@ public class BulletinController {
         model.addAttribute("classeId", classeId);
         model.addAttribute("q", q);
         model.addAttribute("utilisateurConnecte", etablissementService.getCurrentUtilisateur());
+
+        // Les boutons de publication ne concernent que le personnel, et n'ont de sens que
+        // pour une classe precise : publier « tout l'etablissement » d'un clic serait une
+        // decision trop lourde pour un bouton qu'on presse par erreur.
+        if (!estParent && classeId != null) {
+            model.addAttribute("publicationParTrimestre",
+                publicationBulletinService.etatParTrimestre(
+                    etabId, classeId, etablissementService.getAnneeScolaireActive()));
+            model.addAttribute("classeChoisie",
+                classeRepository.findById(classeId).orElse(null));
+        }
+        model.addAttribute("anneeScolaireActive", etablissementService.getAnneeScolaireActive());
         return "bulletins";
+    }
+
+    /**
+     * L'ecole ouvre ou ferme les bulletins d'une classe pour un trimestre.
+     *
+     * Un seul bouton qui bascule, plutot que « publier » et « depublier » separes : l'ecran
+     * montre l'etat actuel, et l'action disponible est toujours l'inverse. Deux boutons dont
+     * un seul agit invitent a cliquer sur le mauvais.
+     */
+    @PostMapping("/publication")
+    public String basculerPublication(@RequestParam Long classeId,
+                                      @RequestParam Integer trimestre,
+                                      RedirectAttributes ra) {
+        Long etabId = etablissementService.getCurrentEtablissementId();
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+        boolean estParent = auth != null && auth.getAuthorities().stream()
+            .anyMatch(a -> "ROLE_PARENT".equals(a.getAuthority()));
+        if (estParent) {
+            // Un parent a la fonctionnalite BULLETINS par defaut : sans ce controle, il
+            // pourrait publier le bulletin de son propre enfant.
+            throw new org.springframework.web.server.ResponseStatusException(
+                org.springframework.http.HttpStatus.FORBIDDEN, "Action reservee au personnel de l'etablissement.");
+        }
+
+        // La classe doit appartenir a cette ecole : l'identifiant vient du formulaire, donc
+        // du navigateur, donc de quelqu'un qui peut le remplacer par celui d'une autre ecole.
+        holyflame.administration.model.Classe classe = classeRepository.findById(classeId)
+            .filter(c -> etabId != null && etabId.equals(c.getEtablissementId()))
+            .orElse(null);
+        if (classe == null) {
+            ra.addFlashAttribute("erreur", "Classe introuvable.");
+            return "redirect:/bulletins";
+        }
+        if (trimestre == null || !holyflame.administration.service.PublicationBulletinService.TRIMESTRES.contains(trimestre)) {
+            ra.addFlashAttribute("erreur", "Trimestre invalide.");
+            return "redirect:/bulletins?classeId=" + classeId;
+        }
+
+        holyflame.administration.model.Utilisateur utilisateur = etablissementService.getCurrentUtilisateur();
+        boolean publieMaintenant = publicationBulletinService.basculer(
+            etabId, classeId, trimestre, etablissementService.getAnneeScolaireActive(),
+            utilisateur != null ? utilisateur.getId() : null);
+
+        ra.addFlashAttribute("succes", publieMaintenant
+            ? "Les bulletins du trimestre " + trimestre + " de la classe " + classe.getNom()
+              + " sont maintenant visibles par les parents."
+            : "Les bulletins du trimestre " + trimestre + " de la classe " + classe.getNom()
+              + " ne sont plus visibles par les parents.");
+        return "redirect:/bulletins?classeId=" + classeId;
     }
 
     // ── Hub des options d'impression (individuelle / par classe / etablissement) ──
@@ -188,8 +273,18 @@ public class BulletinController {
                 || email.equalsIgnoreCase(eleve.getPereEmail())
                 || email.equalsIgnoreCase(eleve.getMereEmail());
             if (!estMonEnfant) {
-                ra.addFlashAttribute("erreur", "Vous n'avez pas accès au bulletin de cet élève.");
+                ra.addFlashAttribute("erreurMsg", "Vous n'avez pas accès au bulletin de cet élève.");
                 return "redirect:/portail-parent";
+            }
+            // L'ecole n'a pas encore publie ce bulletin. Ce n'est pas un refus d'acces mais
+            // une attente : on l'explique au lieu de renvoyer une erreur que le parent
+            // prendrait pour une panne, et qui le ferait telephoner au secretariat.
+            if (!bulletinVisibleParLeParent(eleve, trimestre, etabId)) {
+                model.addAttribute("eleve", eleve);
+                model.addAttribute("trimestre", trimestre);
+                model.addAttribute("nomEtab", nomEtablissement());
+                model.addAttribute("utilisateurConnecte", etablissementService.getCurrentUtilisateur());
+                return "bulletin-indisponible";
             }
         }
 
@@ -246,6 +341,13 @@ public class BulletinController {
                 || email.equalsIgnoreCase(eleve.getMereEmail());
             if (!estMonEnfant) {
                 response.sendError(HttpServletResponse.SC_FORBIDDEN);
+                return;
+            }
+            // Le PDF contourne la vue HTML : sans ce controle, il suffisait d'ajouter
+            // « /pdf » a l'adresse pour recuperer un bulletin non publie.
+            if (!bulletinVisibleParLeParent(eleve, trimestre, etabId)) {
+                response.sendError(HttpServletResponse.SC_FORBIDDEN,
+                    "Ce bulletin n'a pas encore ete publie par l'etablissement.");
                 return;
             }
         }
