@@ -109,7 +109,21 @@ public class SecurityConfig {
                     // Site vitrine public d'un etablissement (active depuis l'espace MARKETING) —
                     // accessible sans compte, comme n'importe quel site web d'ecole.
                     "/ecole/**",
-                    "/h2-console/**", "/css/**", "/js/**", "/fonts/**", "/images/**", "/uploads/**", "/webjars/**", "/assets/**").permitAll()
+                    "/h2-console/**", "/css/**", "/js/**", "/fonts/**", "/images/**", "/webjars/**", "/assets/**",
+                    // Les seuls fichiers televerses qui doivent s'afficher sans compte : le logo
+                    // de l'ecole (page de connexion, en-tete du site vitrine, courriels) et les
+                    // images du site vitrine lui-meme. Tout le reste de /uploads tombe plus bas
+                    // dans anyRequest().authenticated().
+                    //
+                    // « /uploads/** » etait ouvert en entier. UploadController sert n'importe
+                    // quel chemin, donc bulletins de paie du personnel, justificatifs d'absence,
+                    // dossiers d'inscription et pieces jointes de messagerie etaient lisibles par
+                    // quiconque connaissait l'URL, sans aucun compte. Les noms en UUID les
+                    // rendaient difficiles a deviner, mais une URL qui fuite — un cache, un
+                    // historique, un lien transfere — restait un laissez-passer definitif, que
+                    // rien ne permettait de revoquer. Sur une application mobile, qui met ces
+                    // URL en cache sur le telephone, c'etait pire encore.
+                    "/uploads/logos/**", "/uploads/site-public/**").permitAll()
                 .requestMatchers("/super-admin/**").hasRole("SUPER_ADMIN")
 
                 // ── Espaces personnels ───────────────────────────────────────────────

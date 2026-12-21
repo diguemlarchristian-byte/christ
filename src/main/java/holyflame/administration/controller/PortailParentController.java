@@ -24,6 +24,7 @@ import holyflame.administration.repository.RappelParentRepository;
 import holyflame.administration.repository.UtilisateurRepository;
 import holyflame.administration.service.EtablissementService;
 import holyflame.administration.service.FinanceParentService;
+import holyflame.administration.service.LimiteurTentativesService;
 import holyflame.administration.service.MessagerieService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.format.annotation.DateTimeFormat;
@@ -53,6 +54,8 @@ public class PortailParentController {
 
     @Autowired
     private EleveRepository eleveRepository;
+    @Autowired
+    private LimiteurTentativesService limiteurTentatives;
     @Autowired
     private UtilisateurRepository utilisateurRepository;
     @Autowired
@@ -281,22 +284,44 @@ public class PortailParentController {
 
         String email = auth != null ? auth.getName() : "";
         String code = codeAcces != null ? codeAcces.trim().toUpperCase() : "";
+
+        // Cinq essais, puis quinze minutes. Le code fait 8 caracteres tires au hasard parmi
+        // 32, soit mille milliards de combinaisons : impossible a deviner a la main. Mais la
+        // recherche porte sur TOUTES les ecoles a la fois, donc chaque essai a une chance de
+        // tomber sur le code de n'importe quel eleve de la plateforme — une chance qui grandit
+        // a chaque ecole ajoutee. Sans compteur, un automate disposait de toutes les nuits
+        // qu'il voulait pour la saisir.
+        String cleTentatives = "ajout-profil:" + email;
+        long attente = limiteurTentatives.minutesAvantReessai(cleTentatives);
+        if (attente > 0) {
+            ra.addFlashAttribute("erreurMsg",
+                    "Trop d'essais. Réessayez dans " + attente + " minute" + (attente > 1 ? "s" : "")
+                    + ", ou contactez le secrétariat de l'établissement.");
+            return "redirect:/portail-parent";
+        }
+
         Eleve eleve = code.isBlank() ? null : eleveRepository.findByPereCodeAccesOrMereCodeAcces(code).orElse(null);
 
         if (eleve == null) {
+            limiteurTentatives.enregistrerEchec(cleTentatives);
             ra.addFlashAttribute("erreurMsg", "Ce code d'accès est invalide. Contactez le secrétariat de l'établissement.");
             return "redirect:/portail-parent";
         }
         if (eleve.getEmailParent() != null && !eleve.getEmailParent().isBlank()
                 && !eleve.getEmailParent().equalsIgnoreCase(email)) {
+            // Compte aussi comme un essai rate : le code etait bon. Ne rien compter ici
+            // offrirait a un automate un moyen de verifier gratuitement qu'un code existe,
+            // ce qui est exactement ce que le compteur doit empecher.
+            limiteurTentatives.enregistrerEchec(cleTentatives);
             ra.addFlashAttribute("erreurMsg",
-                    "Cet eleve est deja rattache a un autre compte parent. Contactez le secretariat.");
+                    "Cet élève est déjà rattaché à un autre compte parent. Contactez le secrétariat.");
             return "redirect:/portail-parent";
         }
         eleve.setEmailParent(email);
         eleveRepository.save(eleve);
+        limiteurTentatives.reinitialiser(cleTentatives);
         ra.addFlashAttribute("successMsg",
-                eleve.getPrenom() + " " + eleve.getNom() + " a ete rattache(e) a votre compte.");
+                eleve.getPrenom() + " " + eleve.getNom() + " a été rattaché(e) à votre compte.");
         return "redirect:/portail-parent";
     }
 
